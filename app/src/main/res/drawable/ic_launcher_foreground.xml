@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Geçici simge: elif çizgisi. -->
+<!-- Elif ve be harfleri; çizgiler Amiri yazı tipinden (SIL OFL 1.1). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M54,32 L54,76"
-        android:strokeWidth="8"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M32.93 60.37Q30.78 57.7 32.22 53.58Q32.53 52.75 33.1 51.85Q33.67 50.95 34.5 49.99Q35.12 49.33 35.55 49.77Q36.04 50.21 35.42 50.82Q33.85 52.49 34.11 53.93Q34.94 58.97 47.26 58.97Q52.47 58.97 56.79 58.03Q61.1 57.09 64.52 55.16Q64.13 53.49 62.59 52.18Q62.2 51.78 62.42 51.13L63.69 47.27Q64.08 46.04 65.05 47.53Q67.28 51 66.45 56.04Q66.01 58.49 64.57 59.41Q60.97 61.69 56.61 62.98Q52.25 64.27 47.08 64.54Q36.74 65.06 32.93 60.37ZM49.32 69.45Q49.58 69.09 50.06 69.23Q50.94 69.53 51.75 70.02Q52.56 70.5 53.26 71.11Q53.61 71.46 53.39 71.9L51.29 75.23Q50.98 75.67 50.5 75.32Q50.06 74.97 47.34 73.35Q46.86 73.04 47.17 72.6Z M73.63 33.29Q74.51 31.41 74.77 34.17L75.82 44.86Q77.14 59.23 75.21 62.96Q74.77 63.75 74.38 63.62Q73.94 63.49 73.98 61.51Q74.03 59.85 73.63 56.01Q73.24 52.18 72.45 46.26L71.53 38.99Q71.4 38.07 71.79 37.19Z" />
 </vector>

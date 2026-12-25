@@ -22,8 +22,14 @@ Son kontrol: 25 Aralık 2026. Burada "kullanılıyor" olarak yer almayan hiçbir
 |---|---|---|---|---|---|
 | AndroidX, Jetpack Compose | https://developer.android.com/jetpack/androidx | Apache 2.0 | Lisans metni | Evet | Evet |
 | Kotlin, kotlinx.serialization | https://kotlinlang.org | Apache 2.0 | Lisans metni | Evet | Evet |
+| Material Symbols simgeleri | https://github.com/google/material-design-icons | Apache 2.0 | Lisans metni | Evet | Evet |
 
-JUnit yalnızca testlerde kullanılır, APK'ya girmez.
+Uygulamanın içindeki kaynaklar **Ayarlar → Kaynaklar ve lisanslar** ekranında, Apache 2.0 metniyle birlikte gösterilir.
+JUnit ve Robolectric yalnızca testlerde kullanılır, APK'ya girmez.
+
+### Uygulama simgesi
+
+Elif ve be harflerinin çizgileri [Amiri](https://github.com/aliftype/amiri) yazı tipinden (SIL OFL 1.1) alındı. Yazı tipinin kendisi henüz APK'da yoktur.
 
 ### Ders metinleri
 

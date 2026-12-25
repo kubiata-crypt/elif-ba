@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ألف باء</string>
-    <string name="lessons_coming">الدروس قيد الإعداد</string>
+    <string name="section_start">ابدأ الدروس</string>
+    <string name="section_letters">تعلّم الحروف</string>
+    <string name="section_audio">التعليم الصوتي</string>
+    <string name="section_tajwid">دروس التجويد</string>
+    <string name="section_tests">الاختبارات</string>
+    <string name="section_progress">تقدّمي</string>
+    <string name="section_language">اللغة</string>
+    <string name="section_settings">الإعدادات</string>
+    <string name="section_preparing">هذا القسم قيد الإعداد.</string>
+    <string name="back">رجوع</string>
+    <string name="language_system">لغة الهاتف</string>
+    <string name="theme_title">المظهر</string>
+    <string name="theme_system">مثل الهاتف</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="text_size_title">حجم الخط</string>
+    <string name="text_size_normal">عادي</string>
+    <string name="text_size_large">كبير</string>
+    <string name="text_size_extra_large">كبير جدًا</string>
+    <string name="sources_title">المصادر والتراخيص</string>
     <string name="quran_text_source">نص القرآن: مشروع تنزيل</string>
+    <string name="license_text">نص ترخيص Apache 2.0</string>
 </resources>

@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Elif Ba</string>
-    <string name="lessons_coming">Die Lektionen werden vorbereitet</string>
+    <string name="section_start">Lektionen starten</string>
+    <string name="section_letters">Buchstaben lernen</string>
+    <string name="section_audio">Hörlektionen</string>
+    <string name="section_tajwid">Tadschwid lernen</string>
+    <string name="section_tests">Tests</string>
+    <string name="section_progress">Mein Fortschritt</string>
+    <string name="section_language">Sprache</string>
+    <string name="section_settings">Einstellungen</string>
+    <string name="section_preparing">Dieser Bereich wird vorbereitet.</string>
+    <string name="back">Zurück</string>
+    <string name="language_system">Sprache des Telefons</string>
+    <string name="theme_title">Darstellung</string>
+    <string name="theme_system">Wie das Telefon</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="text_size_title">Schriftgröße</string>
+    <string name="text_size_normal">Normal</string>
+    <string name="text_size_large">Groß</string>
+    <string name="text_size_extra_large">Sehr groß</string>
+    <string name="sources_title">Quellen und Lizenzen</string>
     <string name="quran_text_source">Korantext: Tanzil Project</string>
+    <string name="license_text">Lizenztext Apache 2.0</string>
 </resources>

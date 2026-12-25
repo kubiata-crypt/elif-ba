@@ -2,11 +2,23 @@ package org.elifba.app
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.view.View
+import androidx.annotation.StringRes
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.SdkSuppress
 import org.elifba.content.QuranText
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -17,14 +29,46 @@ class AppLaunchTest {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 
-    @Test
-    fun opensAndShowsAppName() {
-        compose.onNodeWithText(compose.activity.getString(R.string.app_name)).assertIsDisplayed()
+    @After
+    fun resetLanguage() {
+        compose.runOnUiThread { AppLanguage.select(null) }
     }
 
     @Test
-    fun showsQuranTextSource() {
-        compose.onNodeWithText("tanzil.net", substring = true).assertIsDisplayed()
+    fun everySectionOpensAndReturnsHome() {
+        for (section in Section.entries) {
+            open(section.title)
+            compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+            compose.onNodeWithText(text(R.string.app_name)).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun choosingArabicSwitchesTextAndDirection() {
+        open(R.string.section_language)
+        compose.onNodeWithText(AppLanguage.ARABIC.nativeName).performScrollTo().performClick()
+
+        // Dil değişince ekran yeniden kurulur.
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText("اللغة").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText(AppLanguage.ARABIC.nativeName).performScrollTo().assertIsSelected()
+        assertEquals(View.LAYOUT_DIRECTION_RTL, compose.activity.resources.configuration.layoutDirection)
+    }
+
+    /** Ekran okuyucu etiketleri, dokunma alanları ve renk karşıtlığı. */
+    @Test
+    @SdkSuppress(minSdkVersion = 34)
+    fun screensPassAccessibilityChecks() {
+        compose.enableAccessibilityChecks()
+        compose.onRoot().tryPerformAccessibilityChecks()
+        open(R.string.section_language)
+        compose.onRoot().tryPerformAccessibilityChecks()
+        compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+        open(R.string.section_settings)
+        compose.onRoot().tryPerformAccessibilityChecks()
+        open(R.string.sources_title)
+        compose.onRoot().tryPerformAccessibilityChecks()
     }
 
     @Test
@@ -40,4 +84,10 @@ class AppLaunchTest {
             compose.activity.checkSelfPermission(Manifest.permission.INTERNET),
         )
     }
+
+    private fun open(@StringRes title: Int) {
+        compose.onNodeWithText(text(title)).performScrollTo().performClick()
+    }
+
+    private fun text(@StringRes id: Int) = compose.activity.getString(id)
 }

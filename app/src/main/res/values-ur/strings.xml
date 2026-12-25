@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">الف با</string>
-    <string name="lessons_coming">اسباق تیار کیے جا رہے ہیں</string>
+    <string name="section_start">اسباق شروع کریں</string>
+    <string name="section_letters">حروف سیکھیں</string>
+    <string name="section_audio">صوتی اسباق</string>
+    <string name="section_tajwid">تجوید کے اسباق</string>
+    <string name="section_tests">ٹیسٹ</string>
+    <string name="section_progress">میری پیش رفت</string>
+    <string name="section_language">زبان</string>
+    <string name="section_settings">ترتیبات</string>
+    <string name="section_preparing">یہ حصہ تیار کیا جا رہا ہے۔</string>
+    <string name="back">واپس</string>
+    <string name="language_system">فون کی زبان</string>
+    <string name="theme_title">ظاہری شکل</string>
+    <string name="theme_system">فون کے مطابق</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">گہرا</string>
+    <string name="text_size_title">متن کا سائز</string>
+    <string name="text_size_normal">عام</string>
+    <string name="text_size_large">بڑا</string>
+    <string name="text_size_extra_large">بہت بڑا</string>
+    <string name="sources_title">ماخذ اور لائسنس</string>
     <string name="quran_text_source">قرآن کا متن: Tanzil Project</string>
+    <string name="license_text">Apache 2.0 لائسنس کا متن</string>
 </resources>

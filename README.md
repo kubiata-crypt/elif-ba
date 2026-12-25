@@ -3,7 +3,7 @@
 Kur'an okumayı öğreten ücretsiz, reklamsız ve çevrimdışı Android uygulaması.
 Hesap istemez; ilerleme yalnızca cihazda saklanır.
 
-**Durum:** 3. aşama (müfredat). Ders içeriği hazır ama uzman onayı bekliyor; ders ekranları henüz yok.
+**Durum:** 4. aşama (ana ekran). Ana ekran, dil seçimi ve ayarlar çalışır. Ders içeriği uzman onayı bekliyor; ders ekranları henüz yok.
 
 ## Derleme
 
@@ -11,7 +11,7 @@ JDK 21 ve Android SDK gerekir. Android Studio ile açın ya da:
 
 ```sh
 ./gradlew assembleDebug                      # app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest lintDebug        # birim testleri ve lint
+./gradlew testDebugUnitTest lintDebug        # birim testleri ve lint; ekran görüntüleri: app/build/screenshots
 ./gradlew :app:connectedDebugAndroidTest     # bağlı telefon veya öykünücü gerekir
 ```
 
@@ -21,14 +21,14 @@ GitHub her gönderimde APK'yı derler: **Actions → son çalışma → Artifact
 
 | Modül | Görev |
 |---|---|
-| `app` | Giriş noktası, gezinme |
+| `app` | Giriş noktası, gezinme, ana ekran, dil ve ayarlar |
 | `core-ui` | Tema ve ortak arayüz parçaları |
 | `core-data` | İlerleme ve ayarlar (Room, DataStore) |
 | `core-audio` | Ses çalma (Media3) |
 | `content` | Ders içeriği ve Kur'an metni |
 | `feature-*` | Dersler, harfler, testler, ilerleme ekranları |
 
-`app`, `core-ui` ve `content` dışındaki modüller şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
+`core-audio` ve `feature-*` modülleri şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
 
 ## Ders içeriği
 

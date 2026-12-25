@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Elif Ba</string>
-    <string name="lessons_coming">Dersler hazırlanıyor</string>
+    <string name="section_start">Derslere başla</string>
+    <string name="section_letters">Harfleri öğren</string>
+    <string name="section_audio">Sesli eğitim</string>
+    <string name="section_tajwid">Tecvid dersleri</string>
+    <string name="section_tests">Testler</string>
+    <string name="section_progress">İlerlemem</string>
+    <string name="section_language">Dil seçimi</string>
+    <string name="section_settings">Ayarlar</string>
+    <string name="section_preparing">Bu bölüm hazırlanıyor.</string>
+    <string name="back">Geri</string>
+    <string name="language_system">Telefonun dili</string>
+    <string name="theme_title">Görünüm</string>
+    <string name="theme_system">Telefonla aynı</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="text_size_title">Yazı boyutu</string>
+    <string name="text_size_normal">Normal</string>
+    <string name="text_size_large">Büyük</string>
+    <string name="text_size_extra_large">Çok büyük</string>
+    <string name="sources_title">Kaynaklar ve lisanslar</string>
     <string name="quran_text_source">Kur\'an metni: Tanzil Project</string>
+    <string name="license_text">Apache 2.0 lisans metni</string>
 </resources>

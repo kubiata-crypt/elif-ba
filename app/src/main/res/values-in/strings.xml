@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Elif Ba</string>
-    <string name="lessons_coming">Pelajaran sedang disiapkan</string>
+    <string name="section_start">Mulai pelajaran</string>
+    <string name="section_letters">Belajar huruf</string>
+    <string name="section_audio">Pelajaran audio</string>
+    <string name="section_tajwid">Pelajaran tajwid</string>
+    <string name="section_tests">Tes</string>
+    <string name="section_progress">Kemajuan saya</string>
+    <string name="section_language">Bahasa</string>
+    <string name="section_settings">Pengaturan</string>
+    <string name="section_preparing">Bagian ini sedang disiapkan.</string>
+    <string name="back">Kembali</string>
+    <string name="language_system">Bahasa ponsel</string>
+    <string name="theme_title">Tampilan</string>
+    <string name="theme_system">Sama dengan ponsel</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="text_size_title">Ukuran teks</string>
+    <string name="text_size_normal">Normal</string>
+    <string name="text_size_large">Besar</string>
+    <string name="text_size_extra_large">Sangat besar</string>
+    <string name="sources_title">Sumber dan lisensi</string>
     <string name="quran_text_source">Teks Al-Qur\'an: Tanzil Project</string>
+    <string name="license_text">Teks lisensi Apache 2.0</string>
 </resources>

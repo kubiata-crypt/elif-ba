@@ -1,68 +1,45 @@
 package org.elifba.app
 
+import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.elifba.core.data.ThemeChoice
 import org.elifba.core.ui.ElifBaTheme
 
-class MainActivity : ComponentActivity() {
+// AppCompatActivity: Android 12 ve altında uygulama dilini değiştirebilmek için gerekir.
+class MainActivity : AppCompatActivity() {
+    private val viewModel: MainViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen().setKeepOnScreenCondition { viewModel.settings.value == null }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            ElifBaTheme {
-                WelcomeScreen()
+            val settings = viewModel.settings.collectAsStateWithLifecycle().value ?: return@setContent
+            val dark = when (settings.theme) {
+                ThemeChoice.SYSTEM -> isSystemInDarkTheme()
+                ThemeChoice.LIGHT -> false
+                ThemeChoice.DARK -> true
             }
-        }
-    }
-}
-
-/** Geçici ekran; 4. aşamada ana ekranla değiştirilecek. */
-@Composable
-private fun WelcomeScreen() {
-    Scaffold { insets ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(insets)
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.displayMedium,
-                color = MaterialTheme.colorScheme.primary,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                text = stringResource(R.string.lessons_coming),
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center,
-            )
-            // Tanzil'in kullanım koşulu: kaynak ve bağlantı uygulamada görünmeli.
-            val uriHandler = LocalUriHandler.current
-            TextButton(onClick = { uriHandler.openUri("https://tanzil.net") }) {
-                Text(
-                    text = stringResource(R.string.quran_text_source) + "\ntanzil.net",
-                    style = MaterialTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Center,
+            DisposableEffect(dark) {
+                val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+                onDispose {}
+            }
+            ElifBaTheme(darkTheme = dark, textScale = settings.textSize.scale) {
+                ElifBaNavigation(
+                    settings = settings,
+                    onThemeChange = viewModel::setTheme,
+                    onTextSizeChange = viewModel::setTextSize,
                 )
             }
         }

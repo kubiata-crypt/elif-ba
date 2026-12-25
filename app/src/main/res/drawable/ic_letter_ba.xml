@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Be harfi; çizgiler Amiri yazı tipinden (SIL OFL 1.1). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M2.27 11.57Q0.98 9.97 1.85 7.5Q2.03 7 2.37 6.46Q2.72 5.92 3.21 5.34Q3.58 4.95 3.85 5.21Q4.13 5.47 3.77 5.84Q2.82 6.84 2.98 7.71Q3.48 10.73 10.86 10.73Q13.98 10.73 16.57 10.16Q19.16 9.6 21.21 8.44Q20.97 7.44 20.05 6.66Q19.82 6.42 19.95 6.03L20.71 3.71Q20.95 2.98 21.52 3.87Q22.86 5.95 22.36 8.97Q22.1 10.44 21.23 10.99Q19.08 12.36 16.47 13.13Q13.85 13.91 10.75 14.06Q4.55 14.38 2.27 11.57ZM12.09 17.01Q12.25 16.8 12.54 16.87Q13.07 17.06 13.55 17.35Q14.04 17.64 14.46 18Q14.67 18.21 14.54 18.48L13.28 20.47Q13.09 20.74 12.8 20.53Q12.54 20.32 10.91 19.34Q10.62 19.16 10.81 18.9Z" />
+</vector>
