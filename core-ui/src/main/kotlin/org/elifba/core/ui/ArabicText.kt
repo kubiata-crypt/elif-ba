@@ -106,7 +106,7 @@ data class LetterTile(val id: String, val char: String, val name: String?)
 @Composable
 fun LetterGrid(letters: List<LetterTile>, selectedId: String? = null, onOpen: (String) -> Unit) {
     BoxWithConstraints {
-        val columns = (maxWidth / (76.dp * LocalDensity.current.fontScale)).toInt().coerceIn(2, 6)
+        val columns = (maxWidth / (76.dp * LocalDensity.current.fontScale)).toInt().coerceIn(2, 8)
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (row in letters.chunked(columns)) {

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -36,17 +37,17 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Bütün ekranların ortak çerçevesi. Başlık içerikle birlikte kayar; böylece çok büyük
- * yazıda bile kesilmez ve ekranı kaplamaz.
+ * yazıda bile kesilmez ve ekranı kaplamaz. İçerik saat ve pil simgelerinin altına girmez.
  */
 @Composable
 fun Screen(title: String?, onBack: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
     Scaffold { insets ->
         Box(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(insets),
+            modifier = Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
             contentAlignment = Alignment.TopCenter,
         ) {
             Column(
-                modifier = Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                modifier = Modifier.widthIn(max = 840.dp).fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 if (onBack != null) {

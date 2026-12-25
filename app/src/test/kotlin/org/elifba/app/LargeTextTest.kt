@@ -48,13 +48,17 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Dar bir telefonda her dilde, normal ve iki kat yazıda hiçbir metin kesilmemeli. */
-abstract class ReadableScreens(private val language: String, private val fontScale: Float) {
+abstract class ReadableScreens(
+    private val language: String,
+    private val fontScale: Float,
+    private val sideways: Boolean = false,
+) {
     private val compose = createAndroidComposeRule<MainActivity>()
 
     @get:Rule
     val rules: RuleChain = RuleChain.outerRule(object : TestWatcher() {
         override fun starting(description: Description) {
-            RuntimeEnvironment.setQualifiers("$language-w360dp-h740dp-xhdpi")
+            RuntimeEnvironment.setQualifiers("$language-" + if (sideways) "w740dp-h360dp-land-xhdpi" else "w360dp-h740dp-xhdpi")
             RuntimeEnvironment.setFontScale(fontScale)
         }
     }).around(compose)
@@ -278,7 +282,7 @@ abstract class ReadableScreens(private val language: String, private val fontSca
     }
 
     private fun screenshot(name: String) {
-        val file = File("build/screenshots/$name-$language-$fontScale.png").apply { parentFile?.mkdirs() }
+        val file = File("build/screenshots/$name-$language-$fontScale${if (sideways) "-yan" else ""}.png").apply { parentFile?.mkdirs() }
         file.outputStream().use {
             compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
@@ -304,6 +308,18 @@ class LargeTextTest(language: String) : ReadableScreens(language, fontScale = 2f
         @JvmStatic
         @Parameters(name = "{0}")
         fun parameters() = testedLanguages()
+    }
+}
+
+/** Telefon yan çevrilince; en uzun kelimeli ve sağdan sola yazılan dil de denenir. */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36])
+class SidewaysTest(language: String) : ReadableScreens(language, fontScale = 1f, sideways = true) {
+    companion object {
+        @JvmStatic
+        @Parameters(name = "{0}")
+        fun parameters() = listOf("tr", "de", "ar")
     }
 }
 

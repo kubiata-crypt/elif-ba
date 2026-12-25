@@ -47,38 +47,43 @@ enum class Section(@param:StringRes val title: Int, @param:DrawableRes val icon:
 fun HomeScreen(onOpen: (Section) -> Unit) {
     Screen(title = stringResource(R.string.app_name), onBack = null) {
         BoxWithConstraints {
-            // Yazı büyüdükçe iki sütun daralır; sığmayacaksa bölümler alt alta dizilir.
-            val twoColumns = maxWidth / LocalDensity.current.fontScale >= 300.dp
+            // Yazı büyüdükçe sütunlar daralır; sığmayacaksa bölümler alt alta dizilir.
+            val width = maxWidth / LocalDensity.current.fontScale
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                WideTile(Section.START, onOpen, highlighted = true)
-                TilePair(Section.LETTERS, Section.AUDIO, twoColumns, onOpen)
-                TilePair(Section.TAJWID, Section.TESTS, twoColumns, onOpen)
-                WideTile(Section.PROGRESS, onOpen)
-                TilePair(Section.LANGUAGE, Section.SETTINGS, twoColumns, onOpen)
+                when {
+                    // Yan çevrilmiş telefonda bütün bölümler kaydırmadan görünür.
+                    width >= 600.dp -> {
+                        TileRow(onOpen, Section.START, Section.LETTERS, Section.AUDIO, Section.TAJWID)
+                        TileRow(onOpen, Section.TESTS, Section.PROGRESS, Section.LANGUAGE, Section.SETTINGS)
+                    }
+                    width >= 300.dp -> {
+                        WideTile(Section.START, onOpen)
+                        TileRow(onOpen, Section.LETTERS, Section.AUDIO)
+                        TileRow(onOpen, Section.TAJWID, Section.TESTS)
+                        WideTile(Section.PROGRESS, onOpen)
+                        TileRow(onOpen, Section.LANGUAGE, Section.SETTINGS)
+                    }
+                    else -> Section.entries.forEach { WideTile(it, onOpen) }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun TilePair(first: Section, second: Section, sideBySide: Boolean, onOpen: (Section) -> Unit) {
-    if (sideBySide) {
-        Row(
-            modifier = Modifier.height(IntrinsicSize.Min),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            TallTile(first, onOpen, Modifier.weight(1f))
-            TallTile(second, onOpen, Modifier.weight(1f))
-        }
-    } else {
-        WideTile(first, onOpen)
-        WideTile(second, onOpen)
+private fun TileRow(onOpen: (Section) -> Unit, vararg sections: Section) {
+    Row(
+        modifier = Modifier.height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        for (section in sections) TallTile(section, onOpen, Modifier.weight(1f))
     }
 }
 
 @Composable
-private fun WideTile(section: Section, onOpen: (Section) -> Unit, highlighted: Boolean = false) {
-    TileSurface(section, onOpen, Modifier.fillMaxWidth(), highlighted) {
+private fun WideTile(section: Section, onOpen: (Section) -> Unit) {
+    val highlighted = section == Section.START
+    TileSurface(section, onOpen, Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.heightIn(min = if (highlighted) 104.dp else 80.dp).padding(20.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -97,7 +102,7 @@ private fun WideTile(section: Section, onOpen: (Section) -> Unit, highlighted: B
 private fun TallTile(section: Section, onOpen: (Section) -> Unit, modifier: Modifier) {
     TileSurface(section, onOpen, modifier.fillMaxHeight()) {
         Column(
-            modifier = Modifier.heightIn(min = 128.dp).padding(horizontal = 12.dp, vertical = 16.dp),
+            modifier = Modifier.heightIn(min = 116.dp).padding(horizontal = 12.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Icon(painterResource(section.icon), contentDescription = null, Modifier.size(40.dp))
@@ -111,10 +116,10 @@ private fun TileSurface(
     section: Section,
     onOpen: (Section) -> Unit,
     modifier: Modifier,
-    highlighted: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val highlighted = section == Section.START
     Surface(
         onClick = { onOpen(section) },
         modifier = modifier.semantics { role = Role.Button },
