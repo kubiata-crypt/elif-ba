@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -54,6 +56,15 @@ private fun WelcomeScreen() {
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
             )
+            // Tanzil'in kullanım koşulu: kaynak ve bağlantı uygulamada görünmeli.
+            val uriHandler = LocalUriHandler.current
+            TextButton(onClick = { uriHandler.openUri("https://tanzil.net") }) {
+                Text(
+                    text = stringResource(R.string.quran_text_source) + "\ntanzil.net",
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }

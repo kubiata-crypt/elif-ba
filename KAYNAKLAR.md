@@ -1,0 +1,53 @@
+# Kaynaklar ve lisanslar
+
+Son kontrol: 25 Aralık 2026. Burada "kullanılıyor" olarak yer almayan hiçbir metin, ses veya yazı tipi uygulamaya eklenmez.
+
+## Uygulamada kullanılanlar
+
+### Tanzil Kur'an metni (Osmanî, 1.1)
+
+| | |
+|---|---|
+| Adres | https://tanzil.net/download/ |
+| Dosya | `content/src/main/assets/quran/tanzil-uthmani-1.1.txt` |
+| Lisans | Creative Commons Attribution 3.0 ve Tanzil'in kendi koşulları ([metin](https://tanzil.net/docs/text_license), sitesinden okundu) |
+| Atıf | Zorunlu: "Tanzil Project" adı ve tanzil.net bağlantısı uygulamada görünür |
+| Ticari kullanım | CC BY 3.0 izin verir; Tanzil koşullarında ayrıca bir yasak yazmıyor |
+| Çevrimdışı dağıtım | Serbest; metin **değiştirilemez**, telif notu dosyada kalır |
+| Doğrulama | [docs/kuran-metni-dogrulama.md](docs/kuran-metni-dogrulama.md) |
+
+### Yazılım kütüphaneleri
+
+| Kaynak | Adres | Lisans | Atıf | Ticari | Çevrimdışı dağıtım |
+|---|---|---|---|---|---|
+| AndroidX, Jetpack Compose | https://developer.android.com/jetpack/androidx | Apache 2.0 | Lisans metni | Evet | Evet |
+| Kotlin | https://kotlinlang.org | Apache 2.0 | Lisans metni | Evet | Evet |
+
+JUnit yalnızca testlerde kullanılır, APK'ya girmez.
+
+## Lisansı uygun, sonraki aşamalarda eklenecekler
+
+| Kaynak | Adres | Lisans | Atıf | Ticari | Çevrimdışı dağıtım |
+|---|---|---|---|---|---|
+| Amiri Quran yazı tipi | https://github.com/aliftype/amiri | SIL OFL 1.1 | Lisans metni | Evet, tek başına satılamaz | Evet |
+| Scheherazade New yazı tipi | https://software.sil.org/scheherazade/ | SIL OFL 1.1 | Lisans metni | Evet, tek başına satılamaz | Evet |
+| Noto yazı tipleri | https://github.com/notofonts | SIL OFL 1.1 | Lisans metni | Evet, tek başına satılamaz | Evet |
+| quran-tajweed işaretleri | https://github.com/cpfair/quran-tajweed | CC BY 4.0 | Zorunlu | Evet | Evet; bakımı bırakılmış, uzman kontrolü şart |
+
+## Ses adayları (hiçbiri onaylı değil)
+
+| Kaynak | Adres | Etiketteki lisans | Atıf | Ticari | Çevrimdışı dağıtım | Engel |
+|---|---|---|---|---|---|---|
+| Mahreç sesleri | https://archive.org/details/tajweed_AEAE | CC0 | Gerekmez | Evet | Evet | Dinlenmedi; hak sahipliği ve okuyucu belirsiz |
+| The Arabic Alphabet 2 | https://archive.org/details/TheArabicAlphabet2_201603 | CC0 | Gerekmez | Evet | Evet | Dinlenmedi; tek parça kayıt |
+| Commons kısa sureler | https://commons.wikimedia.org | Dosyaya göre CC0 veya CC BY-SA 4.0 | Dosyaya göre | Evet | Evet | Okuyucu doğrulanmış bir kâri değil |
+| Husarî, öğretmen kaydı | https://archive.org/details/dhikr-alhuda-alhusary-hafs | CC BY 4.0 | Zorunlu | Evet | Evet | Etiketi yükleyen koymuş; hak sahibi olduğu kanıtlanmadı |
+
+## Kullanılmayanlar
+
+| Kaynak | Neden |
+|---|---|
+| QuranicAudio | Yalnızca kişisel kullanım izni |
+| EveryAyah | Lisans koşulları doğrulanamadı |
+| Kral Fahd Kompleksi yazı tipleri ve metni | Çoğaltma için yazılı izin gerektiği görünüyor; metin yalnızca karşılaştırmada kullanıldı, depoda yoktur |
+| Yapay ses | Harf ve Kur'an telaffuzunda güvenilir değil |

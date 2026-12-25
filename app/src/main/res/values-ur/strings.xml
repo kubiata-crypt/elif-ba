@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">الف با</string>
     <string name="lessons_coming">اسباق تیار کیے جا رہے ہیں</string>
+    <string name="quran_text_source">قرآن کا متن: Tanzil Project</string>
 </resources>

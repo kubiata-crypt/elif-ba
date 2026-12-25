@@ -19,6 +19,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":content"))
     implementation(project(":core-ui"))
     implementation(project(":feature-lessons"))
     implementation(project(":feature-letters"))

@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">Elif Ba</string>
     <string name="lessons_coming">Dersler hazırlanıyor</string>
+    <string name="quran_text_source">Kur\'an metni: Tanzil Project</string>
 </resources>

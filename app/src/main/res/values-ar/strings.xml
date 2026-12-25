@@ -2,4 +2,5 @@
 <resources>
     <string name="app_name">ألف باء</string>
     <string name="lessons_coming">الدروس قيد الإعداد</string>
+    <string name="quran_text_source">نص القرآن: مشروع تنزيل</string>
 </resources>
