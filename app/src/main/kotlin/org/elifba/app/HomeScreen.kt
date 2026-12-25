@@ -97,7 +97,7 @@ private fun WideTile(section: Section, onOpen: (Section) -> Unit, highlighted: B
 private fun TallTile(section: Section, onOpen: (Section) -> Unit, modifier: Modifier) {
     TileSurface(section, onOpen, modifier.fillMaxHeight()) {
         Column(
-            modifier = Modifier.heightIn(min = 128.dp).padding(16.dp),
+            modifier = Modifier.heightIn(min = 128.dp).padding(horizontal = 12.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Icon(painterResource(section.icon), contentDescription = null, Modifier.size(40.dp))

@@ -19,6 +19,8 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // Normal ve büyük yazı testleri aynı anda çalışır.
+        unitTests.all { it.maxParallelForks = 2 }
     }
 }
 

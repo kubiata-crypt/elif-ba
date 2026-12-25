@@ -1,0 +1,1099 @@
+{
+  "language": "es",
+  "sources": {
+    "makharij": "المقدمة الجزرية: باب مخارج الحروف",
+    "sifat": "المقدمة الجزرية: باب صفات الحروف",
+    "qalqalah": "المقدمة الجزرية: باب صفات الحروف (القلقلة)",
+    "ra": "المقدمة الجزرية: باب الراءات",
+    "lam-allah": "المقدمة الجزرية: باب اللامات",
+    "waqf": "المقدمة الجزرية: باب معرفة الوقف والابتداء",
+    "wasl": "المقدمة الجزرية: باب همز الوصل",
+    "nun-sakinah": "تحفة الأطفال: أحكام النون الساكنة والتنوين",
+    "mim-sakinah": "تحفة الأطفال: أحكام الميم الساكنة",
+    "ghunnah": "تحفة الأطفال: حكم النون والميم المشددتين",
+    "lam-al": "تحفة الأطفال: حكم لام أل ولام الفعل",
+    "madd": "تحفة الأطفال: أقسام المد وأحكامه",
+    "basmala": "— (uzman belirtmeli / to be named by the reviewer)"
+  },
+  "levels": {
+    "letters": "Letras",
+    "forms": "Formas de las letras",
+    "vowels": "Vocales breves",
+    "signs": "Sukun, shadda y vocales largas",
+    "reading": "Leer palabras",
+    "tajwid": "Tajwid",
+    "quran": "Leer el Corán"
+  },
+  "items": {
+    "lesson.letters-intro": {
+      "title": "Para empezar",
+      "body": [
+        "El árabe se escribe y se lee de derecha a izquierda.",
+        "El alfabeto tiene 28 letras. No hay mayúsculas. La hamza (ء) se aprende aparte.",
+        "La mayoría de las letras se distinguen por sus puntos. Fíjate en cuántos hay y dónde están."
+      ],
+      "sources": []
+    },
+    "lesson.letters-1": {
+      "title": "Alif, ba, ta, tha",
+      "body": [
+        "Ba, ta y tha tienen el mismo cuerpo. Ba tiene un punto debajo, ta dos puntos encima y tha tres puntos encima."
+      ],
+      "sources": []
+    },
+    "lesson.letters-2": {
+      "title": "Yim, ḥa, ja",
+      "body": [
+        "Las tres tienen el mismo cuerpo. Yim tiene el punto dentro y ja lo tiene encima. Ḥa no tiene punto."
+      ],
+      "sources": []
+    },
+    "lesson.letters-3": {
+      "title": "Dal, dhal, ra, zay",
+      "body": [
+        "Dhal es dal con un punto y zay es ra con un punto. Ra y zay bajan de la línea."
+      ],
+      "sources": []
+    },
+    "lesson.letters-4": {
+      "title": "Sin, shin, sad, dad",
+      "body": [
+        "Shin es sin con tres puntos y dad es sad con un punto."
+      ],
+      "sources": []
+    },
+    "lesson.letters-5": {
+      "title": "Ṭa, ẓa, ayn, gayn",
+      "body": [
+        "Ẓa es ṭa con un punto y gayn es ayn con un punto."
+      ],
+      "sources": []
+    },
+    "lesson.letters-6": {
+      "title": "Fa, qaf, kaf, lam",
+      "body": [
+        "Fa tiene un punto encima y qaf tiene dos. Qaf es enfática y kaf es suave."
+      ],
+      "sources": []
+    },
+    "lesson.letters-7": {
+      "title": "Mim, nun, waw, ha, ya",
+      "body": [
+        "Nun tiene un punto encima y ya dos puntos debajo."
+      ],
+      "sources": []
+    },
+    "lesson.letters-8": {
+      "title": "Hamza",
+      "body": [
+        "La hamza puede escribirse sola o sobre alif, waw o ya. Su sonido es siempre el mismo."
+      ],
+      "sources": []
+    },
+    "lesson.letters-similar": {
+      "title": "Distinguir sonidos parecidos",
+      "body": [
+        "Algunas letras suenan igual para un hispanohablante, pero son distintas. Escúchalas una junto a otra e intenta distinguirlas.",
+        "Ta y ṭa; sin, sad y tha; zay, dhal y ẓa; ḥa, ja y ha; kaf y qaf; hamza y ayn."
+      ],
+      "sources": [
+        "sifat"
+      ]
+    },
+    "lesson.letters-test": {
+      "title": "Prueba de letras",
+      "body": [
+        "Pon a prueba lo que has aprendido en este nivel. Si fallas, puedes volver a la lección de esa letra o regla y repasarla."
+      ],
+      "sources": []
+    },
+    "lesson.forms-intro": {
+      "title": "Inicio, medio, final",
+      "body": [
+        "Las letras se unen dentro de la palabra. Una letra puede verse algo distinta sola, al inicio, en medio y al final. El comienzo de su cuerpo y sus puntos no cambian."
+      ],
+      "sources": []
+    },
+    "lesson.forms-1": {
+      "title": "Ba, ta, tha, nun, ya",
+      "body": [
+        "Al inicio y en medio, el cuerpo de estas cinco letras se escribe como un dientecito. Los puntos las distinguen."
+      ],
+      "sources": []
+    },
+    "lesson.forms-2": {
+      "title": "Yim, ḥa, ja",
+      "body": [
+        "Al inicio y en medio desaparece la cola de abajo. Al final vuelve."
+      ],
+      "sources": []
+    },
+    "lesson.forms-3": {
+      "title": "Sin, shin, sad, dad",
+      "body": [
+        "Al inicio y en medio desaparece la curva final de la letra."
+      ],
+      "sources": []
+    },
+    "lesson.forms-4": {
+      "title": "Ṭa, ẓa, ayn, gayn",
+      "body": [
+        "Ṭa y ẓa se ven igual en todas partes. En medio, ayn y gayn tienen forma cerrada; fíjate bien."
+      ],
+      "sources": []
+    },
+    "lesson.forms-5": {
+      "title": "Fa, qaf, kaf, lam, mim, ha",
+      "body": [
+        "Kaf y ha están entre las letras que más cambian de forma."
+      ],
+      "sources": []
+    },
+    "lesson.forms-non-connecting": {
+      "title": "Letras que no se unen a la siguiente",
+      "body": [
+        "Alif, dal, dhal, ra, zay y waw se unen a la letra anterior, pero no a la siguiente. La letra que viene después se escribe como al inicio."
+      ],
+      "sources": []
+    },
+    "lesson.forms-lam-alif": {
+      "title": "Lam-alif",
+      "body": [
+        "Cuando alif va después de lam, las dos forman un solo trazo: lam-alif. No es una letra nueva."
+      ],
+      "sources": []
+    },
+    "lesson.forms-special": {
+      "title": "Ta redonda y ya sin puntos",
+      "body": [
+        "La ta redonda (ة) solo aparece al final de la palabra y se lee «t». Si te detienes en ella, suena como una «h» aspirada.",
+        "Al final de la palabra, la forma de ya sin puntos (ى) a veces es ya y a veces solo alarga el sonido. Los signos de vocal lo indican."
+      ],
+      "sources": []
+    },
+    "lesson.forms-test": {
+      "title": "Prueba de formas",
+      "body": [
+        "Pon a prueba lo que has aprendido en este nivel. Si fallas, puedes volver a la lección de esa letra o regla y repasarla."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-fatha": {
+      "title": "Fatha",
+      "body": [
+        "Una raya inclinada sobre la letra. Da una «a» breve, más oscura con las letras enfáticas. No se alarga."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-kasra": {
+      "title": "Kasra",
+      "body": [
+        "Una raya inclinada debajo de la letra. Da una «i» breve."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-damma": {
+      "title": "Damma",
+      "body": [
+        "Una pequeña waw sobre la letra. Da una «u» breve."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-fath": {
+      "title": "Doble fatha",
+      "body": [
+        "Va en la última letra de la palabra y añade el sonido «n»: «an». Casi siempre lleva al lado un alif que no se lee."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-kasr": {
+      "title": "Doble kasra",
+      "body": [
+        "Va debajo de la última letra de la palabra: «in»."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-damm": {
+      "title": "Doble damma",
+      "body": [
+        "Va encima de la última letra de la palabra: «un»."
+      ],
+      "sources": []
+    },
+    "lesson.vowels-test": {
+      "title": "Prueba de vocales",
+      "body": [
+        "Pon a prueba lo que has aprendido en este nivel. Si fallas, puedes volver a la lección de esa letra o regla y repasarla."
+      ],
+      "sources": []
+    },
+    "lesson.sukun": {
+      "title": "Sukun",
+      "body": [
+        "Indica que la letra no lleva vocal. Se lee unida a la letra anterior."
+      ],
+      "sources": []
+    },
+    "lesson.shadda": {
+      "title": "Shadda",
+      "body": [
+        "Indica que la letra se lee dos veces: primero sin vocal y luego con vocal. Detente en ella un instante."
+      ],
+      "sources": []
+    },
+    "lesson.long-alif": {
+      "title": "Alif de alargamiento",
+      "body": [
+        "Un alif sin vocal después de una letra con fatha alarga esa letra: «bā». Dura dos tiempos."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.long-waw": {
+      "title": "Waw de alargamiento",
+      "body": [
+        "Una waw sin vocal después de una letra con damma alarga esa letra: «bū»."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.long-ya": {
+      "title": "Ya de alargamiento",
+      "body": [
+        "Una ya sin vocal después de una letra con kasra alarga esa letra: «bī»."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.small-alif": {
+      "title": "Alif pequeño",
+      "body": [
+        "El alif pequeño sobre una letra la alarga como un alif normal. Si lleva al lado una waw o una ya, esta no se lee aparte."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.small-waw-ya": {
+      "title": "Waw y ya pequeñas",
+      "body": [
+        "Se ven sobre todo después de la ha al final de la palabra. La alargan: «hū», «hī», con h aspirada. Si te detienes en ella, no se alarga."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-sign": {
+      "title": "Signo de madd",
+      "body": [
+        "La línea ondulada indica que la letra se alarga más de dos tiempos. Cuánto, lo aprenderás en las lecciones de tajwid."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.silent-letter": {
+      "title": "Alif mudo",
+      "body": [
+        "La letra con un circulito encima se escribe pero no se lee. Suele ser el alif al final de los verbos en plural."
+      ],
+      "sources": []
+    },
+    "lesson.signs-test": {
+      "title": "Prueba de signos",
+      "body": [
+        "Pon a prueba lo que has aprendido en este nivel. Si fallas, puedes volver a la lección de esa letra o regla y repasarla."
+      ],
+      "sources": []
+    },
+    "lesson.short-words": {
+      "title": "Palabras cortas",
+      "body": [
+        "Lee sílaba a sílaba, no letra a letra. Une la letra con sukun a la sílaba anterior."
+      ],
+      "sources": []
+    },
+    "lesson.longer-words": {
+      "title": "Palabras más largas",
+      "body": [
+        "Primero separa las sílabas y luego únelas sin parar. Intenta leer bien, no rápido."
+      ],
+      "sources": []
+    },
+    "lesson.hamzat-wasl": {
+      "title": "Alif de unión (hamzat al-wasl)",
+      "body": [
+        "El alif con un pequeño signo en forma de sad (ٱ) se lee si empiezas por él. Si vienes leyendo desde la palabra anterior, no se lee."
+      ],
+      "sources": [
+        "wasl"
+      ]
+    },
+    "lesson.al-lam": {
+      "title": "El artículo «al-»",
+      "body": [
+        "La lam de «al-» al inicio de la palabra se lee ante unas letras y ante otras no.",
+        "Si la lam lleva sukun, se lee. Si la letra siguiente lleva shadda, la lam no se lee y esa letra se lee dos veces."
+      ],
+      "sources": [
+        "lam-al"
+      ]
+    },
+    "lesson.phrases": {
+      "title": "Unir dos palabras",
+      "body": [
+        "Lee las dos palabras como si fueran una, sin parar entre ellas."
+      ],
+      "sources": [
+        "wasl"
+      ]
+    },
+    "lesson.stopping": {
+      "title": "Parar al final de una palabra",
+      "body": [
+        "La última vocal de la palabra en la que paras no se lee. La letra se lee como si llevara sukun.",
+        "Si paras en una doble fatha, la «n» no se lee y el sonido se alarga como un alif. La ta redonda se lee como una «h» aspirada."
+      ],
+      "sources": [
+        "waqf"
+      ]
+    },
+    "lesson.reading-test": {
+      "title": "Prueba de lectura",
+      "body": [
+        "Pon a prueba lo que has aprendido en este nivel. Si fallas, puedes volver a la lección de esa letra o regla y repasarla."
+      ],
+      "sources": []
+    },
+    "lesson.makharij": {
+      "title": "De dónde salen las letras",
+      "body": [
+        "Cada letra tiene en la boca o en la garganta un punto de salida propio (makhraj). Para encontrarlo, pronuncia la letra con sukun y una hamza delante."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "lesson.heavy-light": {
+      "title": "Letras enfáticas y suaves",
+      "body": [
+        "Siete letras son siempre enfáticas: ja, sad, dad, gayn, ṭa, qaf y ẓa. Ra y la lam del nombre de Allah cambian según su lugar. Alif sigue a la letra anterior. Las demás son suaves."
+      ],
+      "sources": [
+        "sifat"
+      ]
+    },
+    "lesson.ghunnah": {
+      "title": "Gunna",
+      "body": [
+        "Es un sonido que sale por la nariz. En mim y nun con shadda se mantiene unos dos tiempos."
+      ],
+      "sources": [
+        "ghunnah"
+      ]
+    },
+    "lesson.izhar": {
+      "title": "Izhar",
+      "body": [
+        "Cuando después de nun con sukun o de tanwin viene una letra de la garganta, la nun se lee con claridad, sin prolongar el sonido nasal. Las letras son hamza, ha, ayn, ḥa, gayn y ja."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.ikhfa": {
+      "title": "Ijfa",
+      "body": [
+        "Cuando después de nun con sukun o de tanwin viene una de quince letras, la nun se oculta: se lee con gunna sin que la lengua toque el paladar."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.iqlab": {
+      "title": "Iqlab",
+      "body": [
+        "Cuando después de nun con sukun o de tanwin viene ba, la nun se convierte en mim y se lee con gunna. El mushaf lo muestra con una mim pequeña."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.idgham-ghunnah": {
+      "title": "Idgam con gunna",
+      "body": [
+        "Cuando la palabra que sigue a nun con sukun o a tanwin empieza por ya, nun, mim o waw, la nun se funde con esa letra con gunna."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.idgham-no-ghunnah": {
+      "title": "Idgam sin gunna",
+      "body": [
+        "Cuando la palabra que sigue a nun con sukun o a tanwin empieza por lam o ra, la nun se funde por completo con esa letra, sin gunna."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.mim-izhar": {
+      "title": "Izhar de mim",
+      "body": [
+        "Cuando después de mim con sukun viene una letra distinta de ba y mim, la mim se lee con claridad."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.mim-ikhfa": {
+      "title": "Ijfa de mim",
+      "body": [
+        "Cuando después de mim con sukun viene ba, la mim se lee con gunna, cerrando los labios ligeramente."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.mim-idgham": {
+      "title": "Idgam de mim",
+      "body": [
+        "Cuando después de mim con sukun viene mim, las dos se leen con gunna como una sola mim con shadda."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.madd-natural": {
+      "title": "Madd natural",
+      "body": [
+        "Si después de la letra de alargamiento no hay hamza ni sukun, se alarga dos tiempos. Es la base de todos los alargamientos."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-muttasil": {
+      "title": "Madd unido",
+      "body": [
+        "Si la letra de alargamiento y la hamza están en la misma palabra, se alarga más de dos tiempos. En la lectura de Hafs son cuatro o cinco."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-munfasil": {
+      "title": "Madd separado",
+      "body": [
+        "Si la letra de alargamiento está al final de una palabra y la hamza al inicio de la siguiente, se alarga. En la lectura habitual de Hafs son cuatro o cinco tiempos; sigue la medida de tu profesor."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-lazim": {
+      "title": "Madd necesario",
+      "body": [
+        "Si después de la letra de alargamiento hay un sukun permanente o una shadda, se alarga seis tiempos."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-arid": {
+      "title": "Madd al parar",
+      "body": [
+        "Si la letra que sigue a la de alargamiento se lee con sukun porque paras en ella, se puede alargar dos, cuatro o seis tiempos."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-lin": {
+      "title": "Madd suave (lin)",
+      "body": [
+        "Si paras en la letra que sigue a una waw o ya con sukun precedida de fatha, se alarga suavemente."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.qalqalah": {
+      "title": "Qalqala",
+      "body": [
+        "Cuando qaf, ṭa, ba, yim o dal lleva sukun o paras en ella, el sonido rebota ligeramente. No se añade ninguna vocal."
+      ],
+      "sources": [
+        "qalqalah"
+      ]
+    },
+    "lesson.allah-lam": {
+      "title": "El nombre de Allah",
+      "body": [
+        "Si antes hay fatha o damma, la lam es enfática; si hay kasra, es suave."
+      ],
+      "sources": [
+        "lam-allah"
+      ]
+    },
+    "lesson.ra": {
+      "title": "La letra ra",
+      "body": [
+        "Ra es enfática con fatha o damma y suave con kasra.",
+        "Si lleva sukun, por lo general se mira la vocal anterior: enfática tras fatha o damma, suave tras kasra. Estudia las excepciones con tu profesor."
+      ],
+      "sources": [
+        "ra"
+      ]
+    },
+    "lesson.pause-signs": {
+      "title": "Signos de pausa",
+      "body": [
+        "Los signos pequeños dentro del versículo indican dónde parar. No se para donde se rompería el sentido.",
+        "Los signos de aquí son parecidos a los del mushaf de Medina. Los mushafs impresos en otros países pueden tener otros signos."
+      ],
+      "sources": [
+        "waqf"
+      ]
+    },
+    "lesson.tajwid-test": {
+      "title": "Prueba de tajwid",
+      "body": [
+        "Pon a prueba lo que has aprendido en este nivel. Si fallas, puedes volver a la lección de esa letra o regla y repasarla."
+      ],
+      "sources": []
+    },
+    "lesson.before-reading": {
+      "title": "Antes de recitar",
+      "body": [
+        "La recitación del Corán empieza pidiendo refugio en Allah (ta‘awwudh) y con la basmala. Al inicio de la sura At-Tawba no se recita la basmala."
+      ],
+      "sources": [
+        "basmala"
+      ]
+    },
+    "lesson.surah-fatiha": {
+      "title": "Sura Al-Fatiha",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-ikhlas": {
+      "title": "Sura Al-Ijlas",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kawthar": {
+      "title": "Sura Al-Kawthar",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-asr": {
+      "title": "Sura Al-‘Asr",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nas": {
+      "title": "Sura An-Nas",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-falaq": {
+      "title": "Sura Al-Falaq",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nasr": {
+      "title": "Sura An-Nasr",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-fil": {
+      "title": "Sura Al-Fil",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-quraysh": {
+      "title": "Sura Quraysh",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kafirun": {
+      "title": "Sura Al-Kafirun",
+      "body": [
+        "Primero escucha y luego repite versículo a versículo. Practica por separado las palabras difíciles."
+      ],
+      "sources": []
+    },
+    "lesson.quran-test": {
+      "title": "Evaluación de lectura",
+      "body": [
+        "Pon a prueba lo que has aprendido en este nivel. Si fallas, puedes volver a la lección de esa letra o regla y repasarla."
+      ],
+      "sources": []
+    },
+    "letter.alif": {
+      "title": "Alif",
+      "body": [
+        "No tiene sonido propio. Alarga la letra con fatha que va delante: «ā»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ba": {
+      "title": "Ba",
+      "body": [
+        "Como la «b» de «barco», cerrando y abriendo los labios."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ta": {
+      "title": "Ta",
+      "body": [
+        "Como la «t» española, suave."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.tha": {
+      "title": "Tha",
+      "body": [
+        "Como la «z» de «zapato» en España, o «th» en la palabra inglesa «think». La punta de la lengua toca apenas el borde de los dientes superiores."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.jim": {
+      "title": "Yim",
+      "body": [
+        "Como la «j» de la palabra inglesa «judge»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.hah": {
+      "title": "Ḥa",
+      "body": [
+        "Una «h» aspirada con fuerza desde el medio de la garganta, sin raspar. No existe en español."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.kha": {
+      "title": "Ja",
+      "body": [
+        "Un sonido enfático y raspado de lo alto de la garganta, como la «j» fuerte de «jamón»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dal": {
+      "title": "Dal",
+      "body": [
+        "Como la «d» de «dar», suave."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dhal": {
+      "title": "Dhal",
+      "body": [
+        "Como la «d» de «cada», o «th» en la palabra inglesa «this». La punta de la lengua toca el borde de los dientes superiores."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ra": {
+      "title": "Ra",
+      "body": [
+        "Como la «r» de «cara». Es enfática o suave según su lugar."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.zay": {
+      "title": "Zay",
+      "body": [
+        "Una «s» sonora, como el zumbido de una abeja; es la «z» inglesa de «zoo»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.sin": {
+      "title": "Sin",
+      "body": [
+        "Como la «s» española, suave."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.shin": {
+      "title": "Shin",
+      "body": [
+        "Como «sh» en la palabra inglesa «ship»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.sad": {
+      "title": "Sad",
+      "body": [
+        "Una «s» enfática. La parte de atrás de la lengua sube hacia el paladar."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dad": {
+      "title": "Dad",
+      "body": [
+        "Un sonido enfático que se hace con el lado de la lengua contra las muelas superiores. No existe en español; no es «d» ni «z». Hay que aprenderlo con un profesor."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.tah": {
+      "title": "Ṭa",
+      "body": [
+        "Una «t» enfática. La parte de atrás de la lengua sube como si se pegara al paladar."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.zah": {
+      "title": "Ẓa",
+      "body": [
+        "La forma enfática de dhal, la «th» de «this»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ayn": {
+      "title": "Ayn",
+      "body": [
+        "Una letra sonora que se hace apretando el medio de la garganta. No existe en español."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ghayn": {
+      "title": "Gayn",
+      "body": [
+        "Un sonido enfático de lo alto de la garganta, parecido a la «r» francesa."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.fa": {
+      "title": "Fa",
+      "body": [
+        "Como la «f» española."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.qaf": {
+      "title": "Qaf",
+      "body": [
+        "Una «k» enfática que sale del fondo de la lengua."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.kaf": {
+      "title": "Kaf",
+      "body": [
+        "Una «k» suave, como la de «kilo»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.lam": {
+      "title": "Lam",
+      "body": [
+        "Como la «l» española, suave. Solo en el nombre de Allah es a veces enfática."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.mim": {
+      "title": "Mim",
+      "body": [
+        "Como la «m» española, con los labios cerrados."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.nun": {
+      "title": "Nun",
+      "body": [
+        "Como la «n» española."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.waw": {
+      "title": "Waw",
+      "body": [
+        "Con los labios redondeados, como la «u» de «hueso»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ha": {
+      "title": "Ha",
+      "body": [
+        "Una «h» suave y aspirada de lo más bajo de la garganta, como en la palabra inglesa «house»."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ya": {
+      "title": "Ya",
+      "body": [
+        "Como la «i» de «hielo». En este texto se escribe sin puntos al final de la palabra."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.hamza": {
+      "title": "Hamza",
+      "body": [
+        "Un breve corte de la voz en la garganta. Se escribe sola (ء) o sobre alif, waw o ya."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "makhraj.jawf": {
+      "title": "Cavidad de la boca y la garganta",
+      "body": [
+        "De aquí salen las letras de alargamiento (madd): alif, waw y ya."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-bottom": {
+      "title": "Fondo de la garganta",
+      "body": [
+        "La parte de la garganta más cercana al pecho: hamza y ha."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-middle": {
+      "title": "Medio de la garganta",
+      "body": [
+        "Ayn y ḥa."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-top": {
+      "title": "Parte alta de la garganta",
+      "body": [
+        "La parte de la garganta más cercana a la boca: gayn y ja."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-root-qaf": {
+      "title": "Raíz de la lengua",
+      "body": [
+        "El fondo de la lengua y el paladar de enfrente: qaf."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-root-kaf": {
+      "title": "Delante de la raíz de la lengua",
+      "body": [
+        "Un poco por delante del lugar de qaf: kaf."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-middle": {
+      "title": "Medio de la lengua",
+      "body": [
+        "El medio de la lengua y el paladar de enfrente: yim, shin y ya."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-side": {
+      "title": "Lado de la lengua",
+      "body": [
+        "El lado de la lengua y las muelas superiores: dad."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-edge-lam": {
+      "title": "Borde delantero de la lengua",
+      "body": [
+        "El borde delantero de la lengua hasta la punta, tocando las encías de los dientes superiores: lam."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-nun": {
+      "title": "Punta de la lengua: nun",
+      "body": [
+        "La punta de la lengua y las encías de los dientes superiores, un poco por debajo del lugar de lam: nun."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-ra": {
+      "title": "Punta de la lengua: ra",
+      "body": [
+        "Cerca del lugar de nun, un poco sobre la cara superior de la punta: ra."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-gums": {
+      "title": "Punta de la lengua y base de los dientes",
+      "body": [
+        "La punta de la lengua y la base de los dientes superiores: ṭa, dal y ta."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-whistle": {
+      "title": "Punta de la lengua y dientes",
+      "body": [
+        "La punta de la lengua se acerca a la parte de arriba de los dientes inferiores y el sonido sale apretado entre ambos: sad, zay y sin."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-teeth": {
+      "title": "Punta de la lengua y borde de los dientes",
+      "body": [
+        "La punta de la lengua y el borde de los dientes superiores: ẓa, dhal y tha."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.lip-teeth": {
+      "title": "Labio inferior y dientes superiores",
+      "body": [
+        "La parte interior del labio inferior y el borde de los dientes superiores: fa."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.lips": {
+      "title": "Los dos labios",
+      "body": [
+        "Ba y mim salen cerrando los labios; waw, redondeándolos."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.nasal": {
+      "title": "Nariz",
+      "body": [
+        "De aquí no sale una letra, sino un sonido: la gunna. Se oye en mim y nun."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    }
+  }
+}

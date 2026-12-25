@@ -1,0 +1,1099 @@
+{
+  "language": "de",
+  "sources": {
+    "makharij": "المقدمة الجزرية: باب مخارج الحروف",
+    "sifat": "المقدمة الجزرية: باب صفات الحروف",
+    "qalqalah": "المقدمة الجزرية: باب صفات الحروف (القلقلة)",
+    "ra": "المقدمة الجزرية: باب الراءات",
+    "lam-allah": "المقدمة الجزرية: باب اللامات",
+    "waqf": "المقدمة الجزرية: باب معرفة الوقف والابتداء",
+    "wasl": "المقدمة الجزرية: باب همز الوصل",
+    "nun-sakinah": "تحفة الأطفال: أحكام النون الساكنة والتنوين",
+    "mim-sakinah": "تحفة الأطفال: أحكام الميم الساكنة",
+    "ghunnah": "تحفة الأطفال: حكم النون والميم المشددتين",
+    "lam-al": "تحفة الأطفال: حكم لام أل ولام الفعل",
+    "madd": "تحفة الأطفال: أقسام المد وأحكامه",
+    "basmala": "— (uzman belirtmeli / to be named by the reviewer)"
+  },
+  "levels": {
+    "letters": "Buchstaben",
+    "forms": "Formen der Buchstaben",
+    "vowels": "Vokalzeichen",
+    "signs": "Sukun, Schadda, lange Vokale",
+    "reading": "Wörter lesen",
+    "tajwid": "Tadschwid",
+    "quran": "Koran lesen"
+  },
+  "items": {
+    "lesson.letters-intro": {
+      "title": "Erste Schritte",
+      "body": [
+        "Arabisch wird von rechts nach links geschrieben und gelesen.",
+        "Das Alphabet hat 28 Buchstaben. Es gibt keine Groß- und Kleinschreibung. Hamza (ء) wird gesondert gelernt.",
+        "Die meisten Buchstaben unterscheiden sich durch ihre Punkte. Achte auf Anzahl und Stelle der Punkte."
+      ],
+      "sources": []
+    },
+    "lesson.letters-1": {
+      "title": "Alif, Ba, Ta, Tha",
+      "body": [
+        "Ba, Ta und Tha haben denselben Körper. Ba hat einen Punkt unten, Ta zwei Punkte oben und Tha drei Punkte oben."
+      ],
+      "sources": []
+    },
+    "lesson.letters-2": {
+      "title": "Dschim, Ḥa, Cha",
+      "body": [
+        "Alle drei haben denselben Körper. Dschim hat den Punkt innen, Cha oben. Ḥa hat keinen Punkt."
+      ],
+      "sources": []
+    },
+    "lesson.letters-3": {
+      "title": "Dal, Dhal, Ra, Zay",
+      "body": [
+        "Dhal ist Dal mit Punkt, Zay ist Ra mit Punkt. Ra und Zay reichen unter die Zeile."
+      ],
+      "sources": []
+    },
+    "lesson.letters-4": {
+      "title": "Sin, Schin, Sad, Dad",
+      "body": [
+        "Schin ist Sin mit drei Punkten, Dad ist Sad mit einem Punkt."
+      ],
+      "sources": []
+    },
+    "lesson.letters-5": {
+      "title": "Ṭa, Ẓa, Ayn, Ghayn",
+      "body": [
+        "Ẓa ist Ṭa mit Punkt, Ghayn ist Ayn mit Punkt."
+      ],
+      "sources": []
+    },
+    "lesson.letters-6": {
+      "title": "Fa, Qaf, Kaf, Lam",
+      "body": [
+        "Fa hat einen Punkt oben, Qaf zwei. Qaf wird schwer gelesen, Kaf leicht."
+      ],
+      "sources": []
+    },
+    "lesson.letters-7": {
+      "title": "Mim, Nun, Waw, Ha, Ya",
+      "body": [
+        "Nun hat einen Punkt oben, Ya zwei Punkte unten."
+      ],
+      "sources": []
+    },
+    "lesson.letters-8": {
+      "title": "Hamza",
+      "body": [
+        "Hamza kann allein stehen oder auf Alif, Waw oder Ya sitzen. Der Laut ist überall derselbe."
+      ],
+      "sources": []
+    },
+    "lesson.letters-similar": {
+      "title": "Ähnliche Laute unterscheiden",
+      "body": [
+        "Manche Buchstaben klingen für deutsche Ohren gleich, sind aber verschieden. Höre sie nebeneinander an und versuche, sie zu unterscheiden.",
+        "Ta und Ṭa; Sin, Sad und Tha; Zay, Dhal und Ẓa; Ḥa, Cha und Ha; Kaf und Qaf; Hamza und Ayn."
+      ],
+      "sources": [
+        "sifat"
+      ]
+    },
+    "lesson.letters-test": {
+      "title": "Buchstabentest",
+      "body": [
+        "Probiere aus, was du auf dieser Stufe gelernt hast. Bei Fehlern kannst du zur Lektion über den Buchstaben oder die Regel zurückgehen und sie wiederholen."
+      ],
+      "sources": []
+    },
+    "lesson.forms-intro": {
+      "title": "Anfang, Mitte, Ende",
+      "body": [
+        "Buchstaben werden im Wort miteinander verbunden. Allein, am Anfang, in der Mitte und am Ende kann ein Buchstabe etwas anders aussehen. Der Anfang seines Körpers und die Punkte bleiben gleich."
+      ],
+      "sources": []
+    },
+    "lesson.forms-1": {
+      "title": "Ba, Ta, Tha, Nun, Ya",
+      "body": [
+        "Am Anfang und in der Mitte wird der Körper dieser fünf Buchstaben wie ein kleiner Zahn geschrieben. Die Punkte unterscheiden sie."
+      ],
+      "sources": []
+    },
+    "lesson.forms-2": {
+      "title": "Dschim, Ḥa, Cha",
+      "body": [
+        "Am Anfang und in der Mitte fällt der untere Bogen weg. Am Ende kommt er wieder."
+      ],
+      "sources": []
+    },
+    "lesson.forms-3": {
+      "title": "Sin, Schin, Sad, Dad",
+      "body": [
+        "Am Anfang und in der Mitte fällt die Schale am Ende des Buchstabens weg."
+      ],
+      "sources": []
+    },
+    "lesson.forms-4": {
+      "title": "Ṭa, Ẓa, Ayn, Ghayn",
+      "body": [
+        "Ṭa und Ẓa sehen überall gleich aus. In der Mitte sind Ayn und Ghayn geschlossen, achte darauf."
+      ],
+      "sources": []
+    },
+    "lesson.forms-5": {
+      "title": "Fa, Qaf, Kaf, Lam, Mim, Ha",
+      "body": [
+        "Kaf und Ha gehören zu den Buchstaben, die ihre Form am stärksten ändern."
+      ],
+      "sources": []
+    },
+    "lesson.forms-non-connecting": {
+      "title": "Buchstaben ohne Verbindung nach links",
+      "body": [
+        "Alif, Dal, Dhal, Ra, Zay und Waw verbinden sich mit dem Buchstaben davor, aber nicht mit dem danach. Der folgende Buchstabe wird wie am Anfang geschrieben."
+      ],
+      "sources": []
+    },
+    "lesson.forms-lam-alif": {
+      "title": "Lam-Alif",
+      "body": [
+        "Folgt Alif auf Lam, verschmelzen beide zu einer Form: Lam-Alif. Es ist kein neuer Buchstabe."
+      ],
+      "sources": []
+    },
+    "lesson.forms-special": {
+      "title": "Rundes Ta und Ya ohne Punkte",
+      "body": [
+        "Das runde Ta (ة) steht nur am Wortende und wird als „t“ gelesen. Hält man darauf an, klingt es wie „h“.",
+        "Am Wortende ist die Form des Ya ohne Punkte (ى) manchmal ein Ya und manchmal nur eine Dehnung. Die Vokalzeichen zeigen das."
+      ],
+      "sources": []
+    },
+    "lesson.forms-test": {
+      "title": "Test: Buchstabenformen",
+      "body": [
+        "Probiere aus, was du auf dieser Stufe gelernt hast. Bei Fehlern kannst du zur Lektion über den Buchstaben oder die Regel zurückgehen und sie wiederholen."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-fatha": {
+      "title": "Fatha",
+      "body": [
+        "Ein schräger Strich über dem Buchstaben. Er gibt ein kurzes „a“, bei schweren Buchstaben dunkler. Es wird nicht gedehnt."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-kasra": {
+      "title": "Kasra",
+      "body": [
+        "Ein schräger Strich unter dem Buchstaben. Er gibt ein kurzes „i“ wie in „mit“."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-damma": {
+      "title": "Damma",
+      "body": [
+        "Ein kleines Waw über dem Buchstaben. Es gibt ein kurzes „u“ wie in „und“."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-fath": {
+      "title": "Doppeltes Fatha",
+      "body": [
+        "Steht auf dem letzten Buchstaben eines Wortes und fügt ein „n“ an: „an“. Meist steht daneben ein Alif, das nicht gelesen wird."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-kasr": {
+      "title": "Doppeltes Kasra",
+      "body": [
+        "Steht unter dem letzten Buchstaben eines Wortes: „in“."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-damm": {
+      "title": "Doppeltes Damma",
+      "body": [
+        "Steht über dem letzten Buchstaben eines Wortes: „un“."
+      ],
+      "sources": []
+    },
+    "lesson.vowels-test": {
+      "title": "Test: Vokalzeichen",
+      "body": [
+        "Probiere aus, was du auf dieser Stufe gelernt hast. Bei Fehlern kannst du zur Lektion über den Buchstaben oder die Regel zurückgehen und sie wiederholen."
+      ],
+      "sources": []
+    },
+    "lesson.sukun": {
+      "title": "Sukun",
+      "body": [
+        "Zeigt, dass der Buchstabe keinen Vokal hat. Er wird mit dem Buchstaben davor verbunden gelesen."
+      ],
+      "sources": []
+    },
+    "lesson.shadda": {
+      "title": "Schadda",
+      "body": [
+        "Zeigt, dass der Buchstabe zweimal gelesen wird: zuerst ohne, dann mit Vokal. Verweile kurz darauf."
+      ],
+      "sources": []
+    },
+    "lesson.long-alif": {
+      "title": "Dehnendes Alif",
+      "body": [
+        "Ein Alif ohne Vokalzeichen nach einem Buchstaben mit Fatha dehnt diesen: „bā“. Die Dehnung dauert zwei Zählzeiten."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.long-waw": {
+      "title": "Dehnendes Waw",
+      "body": [
+        "Ein Waw ohne Vokalzeichen nach einem Buchstaben mit Damma dehnt diesen: „bū“."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.long-ya": {
+      "title": "Dehnendes Ya",
+      "body": [
+        "Ein Ya ohne Vokalzeichen nach einem Buchstaben mit Kasra dehnt diesen: „bī“."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.small-alif": {
+      "title": "Kleines Alif",
+      "body": [
+        "Das kleine Alif über einem Buchstaben dehnt ihn wie ein normales Alif. Steht ein Waw oder Ya dabei, wird es nicht eigens gelesen."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.small-waw-ya": {
+      "title": "Kleines Waw und kleines Ya",
+      "body": [
+        "Steht meist nach dem Ha am Wortende und dehnt es: „hū“, „hī“. Hält man darauf an, wird nicht gedehnt."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-sign": {
+      "title": "Madd-Zeichen",
+      "body": [
+        "Die Wellenlinie zeigt, dass der Buchstabe länger als zwei Zählzeiten gedehnt wird. Wie lange, lernst du in den Lektionen über Tadschwid."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.silent-letter": {
+      "title": "Stummes Alif",
+      "body": [
+        "Ein Buchstabe mit einem kleinen Kreis darüber wird geschrieben, aber nicht gelesen. Meist ist es das Alif am Ende von Verben im Plural."
+      ],
+      "sources": []
+    },
+    "lesson.signs-test": {
+      "title": "Test: Zeichen",
+      "body": [
+        "Probiere aus, was du auf dieser Stufe gelernt hast. Bei Fehlern kannst du zur Lektion über den Buchstaben oder die Regel zurückgehen und sie wiederholen."
+      ],
+      "sources": []
+    },
+    "lesson.short-words": {
+      "title": "Kurze Wörter",
+      "body": [
+        "Lies Silbe für Silbe, nicht Buchstabe für Buchstabe. Ein Buchstabe mit Sukun gehört zur Silbe davor."
+      ],
+      "sources": []
+    },
+    "lesson.longer-words": {
+      "title": "Längere Wörter",
+      "body": [
+        "Trenne zuerst die Silben und verbinde sie dann ohne Pause. Lies lieber richtig als schnell."
+      ],
+      "sources": []
+    },
+    "lesson.hamzat-wasl": {
+      "title": "Verbindungs-Alif (Hamzat al-Wasl)",
+      "body": [
+        "Das Alif mit dem kleinen Zeichen in Form eines Sad (ٱ) wird gelesen, wenn man damit beginnt. Liest man vom vorigen Wort weiter, wird es nicht gelesen."
+      ],
+      "sources": [
+        "wasl"
+      ]
+    },
+    "lesson.al-lam": {
+      "title": "Der Artikel „al-“",
+      "body": [
+        "Das Lam von „al-“ am Wortanfang wird vor manchen Buchstaben gelesen und vor anderen nicht.",
+        "Hat das Lam ein Sukun, wird es gelesen. Hat der nächste Buchstabe eine Schadda, wird das Lam nicht gelesen und dieser Buchstabe doppelt gelesen."
+      ],
+      "sources": [
+        "lam-al"
+      ]
+    },
+    "lesson.phrases": {
+      "title": "Zwei Wörter verbinden",
+      "body": [
+        "Lies die beiden Wörter ohne Pause, wie ein einziges Wort."
+      ],
+      "sources": [
+        "wasl"
+      ]
+    },
+    "lesson.stopping": {
+      "title": "Am Wortende anhalten",
+      "body": [
+        "Der letzte Vokal des Wortes, auf dem man anhält, wird nicht gelesen. Der Buchstabe wird wie mit Sukun gelesen.",
+        "Beim Anhalten auf doppeltem Fatha wird das „n“ nicht gelesen, sondern wie Alif gedehnt. Das runde Ta wird als „h“ gelesen."
+      ],
+      "sources": [
+        "waqf"
+      ]
+    },
+    "lesson.reading-test": {
+      "title": "Lesetest",
+      "body": [
+        "Probiere aus, was du auf dieser Stufe gelernt hast. Bei Fehlern kannst du zur Lektion über den Buchstaben oder die Regel zurückgehen und sie wiederholen."
+      ],
+      "sources": []
+    },
+    "lesson.makharij": {
+      "title": "Wo die Buchstaben entstehen",
+      "body": [
+        "Jeder Buchstabe hat im Mund oder in der Kehle einen festen Entstehungsort (Machradsch). Um ihn zu finden, sprich den Buchstaben mit Sukun und einem Hamza davor."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "lesson.heavy-light": {
+      "title": "Schwere und leichte Buchstaben",
+      "body": [
+        "Sieben Buchstaben sind immer schwer: Cha, Sad, Dad, Ghayn, Ṭa, Qaf und Ẓa. Ra und das Lam im Namen Allah ändern sich je nach Stelle. Alif richtet sich nach dem Buchstaben davor. Die übrigen sind leicht."
+      ],
+      "sources": [
+        "sifat"
+      ]
+    },
+    "lesson.ghunnah": {
+      "title": "Ghunna",
+      "body": [
+        "Ein Laut, der aus der Nase kommt. Bei Mim und Nun mit Schadda wird er etwa zwei Zählzeiten gehalten."
+      ],
+      "sources": [
+        "ghunnah"
+      ]
+    },
+    "lesson.izhar": {
+      "title": "Izhar",
+      "body": [
+        "Folgt auf ein Nun mit Sukun oder ein Tanwin ein Kehlbuchstabe, wird das Nun deutlich gelesen und nicht nasal gehalten. Die Buchstaben sind Hamza, Ha, Ayn, Ḥa, Ghayn und Cha."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.ikhfa": {
+      "title": "Ichfa",
+      "body": [
+        "Folgt auf ein Nun mit Sukun oder ein Tanwin einer von fünfzehn Buchstaben, wird das Nun verborgen: Es wird mit Ghunna gelesen, ohne dass die Zunge den Gaumen berührt."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.iqlab": {
+      "title": "Iqlab",
+      "body": [
+        "Folgt auf ein Nun mit Sukun oder ein Tanwin ein Ba, wird das Nun zu Mim und mit Ghunna gelesen. Im Mushaf zeigt das ein kleines Mim."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.idgham-ghunnah": {
+      "title": "Idgham mit Ghunna",
+      "body": [
+        "Beginnt das Wort nach einem Nun mit Sukun oder einem Tanwin mit Ya, Nun, Mim oder Waw, geht das Nun mit Ghunna in diesen Buchstaben über."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.idgham-no-ghunnah": {
+      "title": "Idgham ohne Ghunna",
+      "body": [
+        "Beginnt das Wort nach einem Nun mit Sukun oder einem Tanwin mit Lam oder Ra, geht das Nun ganz und ohne Ghunna in diesen Buchstaben über."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.mim-izhar": {
+      "title": "Izhar des Mim",
+      "body": [
+        "Folgt auf ein Mim mit Sukun ein anderer Buchstabe als Ba oder Mim, wird das Mim deutlich gelesen."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.mim-ikhfa": {
+      "title": "Ichfa des Mim",
+      "body": [
+        "Folgt auf ein Mim mit Sukun ein Ba, wird das Mim mit Ghunna gelesen, die Lippen schließen sich dabei leicht."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.mim-idgham": {
+      "title": "Idgham des Mim",
+      "body": [
+        "Folgt auf ein Mim mit Sukun ein Mim, werden beide mit Ghunna wie ein einziges Mim mit Schadda gelesen."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.madd-natural": {
+      "title": "Natürlicher Madd",
+      "body": [
+        "Folgt auf den Madd-Buchstaben weder Hamza noch Sukun, wird zwei Zählzeiten gedehnt. Das ist die Grundlage aller Dehnungen."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-muttasil": {
+      "title": "Verbundener Madd",
+      "body": [
+        "Stehen Madd-Buchstabe und Hamza im selben Wort, wird länger als zwei Zählzeiten gedehnt. In der Lesart von Hafs sind es vier oder fünf."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-munfasil": {
+      "title": "Getrennter Madd",
+      "body": [
+        "Steht der Madd-Buchstabe am Wortende und beginnt das nächste Wort mit Hamza, wird gedehnt. In der verbreiteten Lesart von Hafs sind es vier oder fünf Zählzeiten; richte dich nach deinem Lehrer."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-lazim": {
+      "title": "Notwendiger Madd",
+      "body": [
+        "Folgt auf den Madd-Buchstaben ein festes Sukun oder eine Schadda, wird sechs Zählzeiten gedehnt."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-arid": {
+      "title": "Madd beim Anhalten",
+      "body": [
+        "Wird der Buchstabe nach dem Madd-Buchstaben nur wegen des Anhaltens mit Sukun gelesen, kann man zwei, vier oder sechs Zählzeiten dehnen."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-lin": {
+      "title": "Weicher Madd (Lin)",
+      "body": [
+        "Hält man auf dem Buchstaben an, der nach einem Waw oder Ya mit Sukun und vorangehendem Fatha steht, wird sanft gedehnt."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.qalqalah": {
+      "title": "Qalqala",
+      "body": [
+        "Haben Qaf, Ṭa, Ba, Dschim oder Dal ein Sukun oder hält man darauf an, federt der Laut leicht nach. Es wird kein Vokal hinzugefügt."
+      ],
+      "sources": [
+        "qalqalah"
+      ]
+    },
+    "lesson.allah-lam": {
+      "title": "Der Name Allah",
+      "body": [
+        "Steht davor Fatha oder Damma, wird das Lam schwer gelesen, nach Kasra leicht."
+      ],
+      "sources": [
+        "lam-allah"
+      ]
+    },
+    "lesson.ra": {
+      "title": "Der Buchstabe Ra",
+      "body": [
+        "Ra ist mit Fatha oder Damma schwer und mit Kasra leicht.",
+        "Hat es ein Sukun, richtet man sich meist nach dem Vokal davor: schwer nach Fatha oder Damma, leicht nach Kasra. Die Ausnahmen lernst du mit deinem Lehrer."
+      ],
+      "sources": [
+        "ra"
+      ]
+    },
+    "lesson.pause-signs": {
+      "title": "Pausenzeichen",
+      "body": [
+        "Die kleinen Zeichen im Vers zeigen, wo man anhält. Halte nicht dort an, wo der Sinn zerstört würde.",
+        "Die Zeichen hier ähneln denen des Medina-Mushafs. In anderen Ländern gedruckte Mushafs können andere Zeichen haben."
+      ],
+      "sources": [
+        "waqf"
+      ]
+    },
+    "lesson.tajwid-test": {
+      "title": "Tadschwid-Test",
+      "body": [
+        "Probiere aus, was du auf dieser Stufe gelernt hast. Bei Fehlern kannst du zur Lektion über den Buchstaben oder die Regel zurückgehen und sie wiederholen."
+      ],
+      "sources": []
+    },
+    "lesson.before-reading": {
+      "title": "Vor dem Lesen",
+      "body": [
+        "Das Lesen des Korans beginnt mit der Zufluchtsformel (Taʿawwudh) und der Basmala. Am Anfang der Sure at-Tauba wird die Basmala nicht gelesen."
+      ],
+      "sources": [
+        "basmala"
+      ]
+    },
+    "lesson.surah-fatiha": {
+      "title": "Sure al-Fatiha",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-ikhlas": {
+      "title": "Sure al-Ichlas",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kawthar": {
+      "title": "Sure al-Kauthar",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-asr": {
+      "title": "Sure al-ʿAsr",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nas": {
+      "title": "Sure an-Nas",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-falaq": {
+      "title": "Sure al-Falaq",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nasr": {
+      "title": "Sure an-Nasr",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-fil": {
+      "title": "Sure al-Fil",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-quraysh": {
+      "title": "Sure Quraisch",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kafirun": {
+      "title": "Sure al-Kafirun",
+      "body": [
+        "Höre zuerst zu und wiederhole dann Vers für Vers. Übe schwierige Wörter einzeln."
+      ],
+      "sources": []
+    },
+    "lesson.quran-test": {
+      "title": "Leseprüfung",
+      "body": [
+        "Probiere aus, was du auf dieser Stufe gelernt hast. Bei Fehlern kannst du zur Lektion über den Buchstaben oder die Regel zurückgehen und sie wiederholen."
+      ],
+      "sources": []
+    },
+    "letter.alif": {
+      "title": "Alif",
+      "body": [
+        "Hat keinen eigenen Laut. Es dehnt den Buchstaben mit Fatha davor: „ā“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ba": {
+      "title": "Ba",
+      "body": [
+        "Wie das deutsche „b“, die Lippen schließen und öffnen sich."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ta": {
+      "title": "Ta",
+      "body": [
+        "Ein leichtes „t“, die Zungenspitze liegt am Ansatz der oberen Schneidezähne."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.tha": {
+      "title": "Tha",
+      "body": [
+        "Wie „th“ im englischen Wort „think“. Die Zungenspitze berührt leicht die Kante der oberen Schneidezähne."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.jim": {
+      "title": "Dschim",
+      "body": [
+        "Wie „dsch“ in „Dschungel“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.hah": {
+      "title": "Ḥa",
+      "body": [
+        "Ein kräftig gehauchtes „h“ aus der Mitte der Kehle, ohne Kratzen. Im Deutschen gibt es das nicht."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.kha": {
+      "title": "Cha",
+      "body": [
+        "Ein schwerer, kratzender Laut vom oberen Ende der Kehle, wie „ch“ in „Bach“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dal": {
+      "title": "Dal",
+      "body": [
+        "Ein leichtes „d“, die Zungenspitze liegt am Ansatz der oberen Schneidezähne."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dhal": {
+      "title": "Dhal",
+      "body": [
+        "Wie „th“ im englischen Wort „this“. Die Zungenspitze berührt die Kante der oberen Schneidezähne."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ra": {
+      "title": "Ra",
+      "body": [
+        "Ein mit der Zungenspitze gerolltes „r“, nicht das deutsche „r“ aus der Kehle. Je nach Stelle schwer oder leicht."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.zay": {
+      "title": "Zay",
+      "body": [
+        "Ein stimmhaftes, leichtes „s“ wie in „Sonne“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.sin": {
+      "title": "Sin",
+      "body": [
+        "Ein stimmloses, leichtes „s“ wie in „Haus“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.shin": {
+      "title": "Schin",
+      "body": [
+        "Wie „sch“ in „Schule“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.sad": {
+      "title": "Sad",
+      "body": [
+        "Ein schweres, stimmloses „s“. Der hintere Teil der Zunge hebt sich zum Gaumen."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dad": {
+      "title": "Dad",
+      "body": [
+        "Ein schwerer Laut, bei dem der Zungenrand an den oberen Backenzähnen liegt. Im Deutschen gibt es ihn nicht; er ist weder „d“ noch „s“. Man muss ihn von einem Lehrer lernen."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.tah": {
+      "title": "Ṭa",
+      "body": [
+        "Ein schweres „t“. Der hintere Teil der Zunge hebt sich, als würde er am Gaumen kleben."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.zah": {
+      "title": "Ẓa",
+      "body": [
+        "Die schwere Form von Dhal, also von „th“ in „this“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ayn": {
+      "title": "Ayn",
+      "body": [
+        "Ein stimmhafter Buchstabe, bei dem sich die Mitte der Kehle verengt. Im Deutschen gibt es ihn nicht."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ghayn": {
+      "title": "Ghayn",
+      "body": [
+        "Ein schwerer, stimmhafter Laut vom oberen Ende der Kehle, ähnlich dem deutschen „r“ in „Rose“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.fa": {
+      "title": "Fa",
+      "body": [
+        "Wie das deutsche „f“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.qaf": {
+      "title": "Qaf",
+      "body": [
+        "Ein schweres „k“ vom hintersten Teil der Zunge."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.kaf": {
+      "title": "Kaf",
+      "body": [
+        "Ein leichtes „k“ wie in „Kind“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.lam": {
+      "title": "Lam",
+      "body": [
+        "Ein leichtes „l“ wie in „Liebe“. Nur im Namen Allah wird es manchmal schwer gelesen."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.mim": {
+      "title": "Mim",
+      "body": [
+        "Wie das deutsche „m“, mit geschlossenen Lippen."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.nun": {
+      "title": "Nun",
+      "body": [
+        "Wie das deutsche „n“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.waw": {
+      "title": "Waw",
+      "body": [
+        "Mit gerundeten Lippen wie das englische „w“. Die Zähne berühren die Lippe nicht, es ist also kein deutsches „w“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ha": {
+      "title": "Ha",
+      "body": [
+        "Ein leichtes „h“ vom unteren Ende der Kehle, wie in „Haus“."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ya": {
+      "title": "Ya",
+      "body": [
+        "Wie „j“ in „ja“. In diesem Text steht es am Wortende ohne Punkte."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.hamza": {
+      "title": "Hamza",
+      "body": [
+        "Ein kurzes Stoppen der Stimme in der Kehle, wie vor dem zweiten „e“ in „beenden“. Es steht allein (ء) oder auf Alif, Waw oder Ya."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "makhraj.jawf": {
+      "title": "Mund- und Kehlraum",
+      "body": [
+        "Von hier kommen die Buchstaben der Dehnung (Madd): Alif, Waw und Ya."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-bottom": {
+      "title": "Unteres Ende der Kehle",
+      "body": [
+        "Der Teil der Kehle, der der Brust am nächsten ist: Hamza und Ha."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-middle": {
+      "title": "Mitte der Kehle",
+      "body": [
+        "Ayn und Ḥa."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-top": {
+      "title": "Oberes Ende der Kehle",
+      "body": [
+        "Der Teil der Kehle, der dem Mund am nächsten ist: Ghayn und Cha."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-root-qaf": {
+      "title": "Zungenwurzel",
+      "body": [
+        "Der hinterste Teil der Zunge und der Gaumen gegenüber: Qaf."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-root-kaf": {
+      "title": "Vor der Zungenwurzel",
+      "body": [
+        "Etwas vor der Stelle von Qaf: Kaf."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-middle": {
+      "title": "Zungenmitte",
+      "body": [
+        "Die Mitte der Zunge und der Gaumen gegenüber: Dschim, Schin und Ya."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-side": {
+      "title": "Zungenrand",
+      "body": [
+        "Der Rand der Zunge und die oberen Backenzähne: Dad."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-edge-lam": {
+      "title": "Vorderer Zungenrand",
+      "body": [
+        "Der vordere Rand der Zunge bis zur Spitze am Zahnfleisch der oberen Schneidezähne: Lam."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-nun": {
+      "title": "Zungenspitze: Nun",
+      "body": [
+        "Die Zungenspitze und das Zahnfleisch der oberen Schneidezähne, etwas unterhalb der Stelle von Lam: Nun."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-ra": {
+      "title": "Zungenspitze: Ra",
+      "body": [
+        "Nahe der Stelle von Nun, etwas auf der Oberseite der Zungenspitze: Ra."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-gums": {
+      "title": "Zungenspitze und Zahnansatz",
+      "body": [
+        "Die Zungenspitze und der Ansatz der oberen Schneidezähne: Ṭa, Dal und Ta."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-whistle": {
+      "title": "Zungenspitze und Schneidezähne",
+      "body": [
+        "Die Zungenspitze nähert sich der Stelle über den unteren Schneidezähnen, der Laut wird dazwischen herausgepresst: Sad, Zay und Sin."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-teeth": {
+      "title": "Zungenspitze und Zahnkanten",
+      "body": [
+        "Die Zungenspitze und die Kanten der oberen Schneidezähne: Ẓa, Dhal und Tha."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.lip-teeth": {
+      "title": "Unterlippe und obere Zähne",
+      "body": [
+        "Die Innenseite der Unterlippe und die Kanten der oberen Schneidezähne: Fa."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.lips": {
+      "title": "Beide Lippen",
+      "body": [
+        "Ba und Mim entstehen mit geschlossenen, Waw mit gerundeten Lippen."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.nasal": {
+      "title": "Nase",
+      "body": [
+        "Hier entsteht kein Buchstabe, sondern ein Klang: die Ghunna. Man hört sie bei Mim und Nun."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    }
+  }
+}

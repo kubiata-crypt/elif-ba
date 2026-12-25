@@ -116,6 +116,13 @@ class QuizMakerTest {
         }
     }
 
+    @Test
+    fun everyLanguageHasEveryQuiz() {
+        for (language in listOf("tr", "en", "ar", "de", "fr", "es", "ru", "id", "ur")) {
+            assertEquals(language, turkish.levelIds, quizLevels(library("text-$language.json", includeDrafts = true)) { false })
+        }
+    }
+
     /** Yayın sürümünde onaysız derslerin testi açılmaz. */
     @Test
     fun unapprovedLessonsAreNotTestedInRelease() {

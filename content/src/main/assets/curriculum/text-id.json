@@ -1,0 +1,1099 @@
+{
+  "language": "id",
+  "sources": {
+    "makharij": "المقدمة الجزرية: باب مخارج الحروف",
+    "sifat": "المقدمة الجزرية: باب صفات الحروف",
+    "qalqalah": "المقدمة الجزرية: باب صفات الحروف (القلقلة)",
+    "ra": "المقدمة الجزرية: باب الراءات",
+    "lam-allah": "المقدمة الجزرية: باب اللامات",
+    "waqf": "المقدمة الجزرية: باب معرفة الوقف والابتداء",
+    "wasl": "المقدمة الجزرية: باب همز الوصل",
+    "nun-sakinah": "تحفة الأطفال: أحكام النون الساكنة والتنوين",
+    "mim-sakinah": "تحفة الأطفال: أحكام الميم الساكنة",
+    "ghunnah": "تحفة الأطفال: حكم النون والميم المشددتين",
+    "lam-al": "تحفة الأطفال: حكم لام أل ولام الفعل",
+    "madd": "تحفة الأطفال: أقسام المد وأحكامه",
+    "basmala": "— (uzman belirtmeli / to be named by the reviewer)"
+  },
+  "levels": {
+    "letters": "Huruf",
+    "forms": "Bentuk huruf",
+    "vowels": "Harakat",
+    "signs": "Sukun, tasydid, dan mad",
+    "reading": "Membaca kata",
+    "tajwid": "Tajwid",
+    "quran": "Membaca Al-Qur’an"
+  },
+  "items": {
+    "lesson.letters-intro": {
+      "title": "Memulai",
+      "body": [
+        "Bahasa Arab ditulis dan dibaca dari kanan ke kiri.",
+        "Abjadnya memiliki 28 huruf. Tidak ada huruf besar. Hamzah (ء) dipelajari tersendiri.",
+        "Sebagian besar huruf dibedakan oleh titiknya. Perhatikan jumlah titik dan letaknya."
+      ],
+      "sources": []
+    },
+    "lesson.letters-1": {
+      "title": "Alif, ba, ta, tsa",
+      "body": [
+        "Ba, ta, dan tsa memiliki badan yang sama. Ba bertitik satu di bawah, ta bertitik dua di atas, dan tsa bertitik tiga di atas."
+      ],
+      "sources": []
+    },
+    "lesson.letters-2": {
+      "title": "Jim, ḥa, kha",
+      "body": [
+        "Ketiganya memiliki badan yang sama. Titik jim di dalam, titik kha di atas. Ḥa tidak bertitik."
+      ],
+      "sources": []
+    },
+    "lesson.letters-3": {
+      "title": "Dal, dzal, ra, zai",
+      "body": [
+        "Dzal adalah dal yang bertitik, zai adalah ra yang bertitik. Ra dan zai turun ke bawah garis."
+      ],
+      "sources": []
+    },
+    "lesson.letters-4": {
+      "title": "Sin, syin, shad, dhad",
+      "body": [
+        "Syin adalah sin dengan tiga titik, dhad adalah shad dengan satu titik."
+      ],
+      "sources": []
+    },
+    "lesson.letters-5": {
+      "title": "Tha, zha, ain, ghain",
+      "body": [
+        "Zha adalah tha yang bertitik, ghain adalah ain yang bertitik."
+      ],
+      "sources": []
+    },
+    "lesson.letters-6": {
+      "title": "Fa, qaf, kaf, lam",
+      "body": [
+        "Fa bertitik satu di atas, qaf bertitik dua di atas. Qaf dibaca tebal, kaf dibaca tipis."
+      ],
+      "sources": []
+    },
+    "lesson.letters-7": {
+      "title": "Mim, nun, wau, ha, ya",
+      "body": [
+        "Nun bertitik satu di atas, ya bertitik dua di bawah."
+      ],
+      "sources": []
+    },
+    "lesson.letters-8": {
+      "title": "Hamzah",
+      "body": [
+        "Hamzah dapat ditulis sendiri atau di atas alif, wau, atau ya. Bunyinya sama di mana pun letaknya."
+      ],
+      "sources": []
+    },
+    "lesson.letters-similar": {
+      "title": "Membedakan bunyi yang mirip",
+      "body": [
+        "Beberapa huruf terdengar sama bagi penutur bahasa Indonesia, tetapi sebenarnya berbeda. Dengarkan berdampingan dan cobalah membedakannya.",
+        "Ta dan tha; sin, shad, dan tsa; zai, dzal, dan zha; ḥa, kha, dan ha; kaf dan qaf; hamzah dan ain."
+      ],
+      "sources": [
+        "sifat"
+      ]
+    },
+    "lesson.letters-test": {
+      "title": "Tes huruf",
+      "body": [
+        "Cobalah apa yang sudah Anda pelajari di tingkat ini. Jika ada yang salah, Anda dapat kembali ke pelajaran huruf atau hukum itu dan mengulanginya."
+      ],
+      "sources": []
+    },
+    "lesson.forms-intro": {
+      "title": "Awal, tengah, akhir",
+      "body": [
+        "Huruf-huruf bersambung di dalam kata. Bentuk huruf bisa sedikit berbeda saat berdiri sendiri, di awal, di tengah, dan di akhir. Awal badannya dan titiknya tetap sama."
+      ],
+      "sources": []
+    },
+    "lesson.forms-1": {
+      "title": "Ba, ta, tsa, nun, ya",
+      "body": [
+        "Di awal dan di tengah, badan kelima huruf ini ditulis seperti gigi kecil. Titiknya yang membedakan."
+      ],
+      "sources": []
+    },
+    "lesson.forms-2": {
+      "title": "Jim, ḥa, kha",
+      "body": [
+        "Di awal dan di tengah, ekor bawahnya hilang. Di akhir muncul lagi."
+      ],
+      "sources": []
+    },
+    "lesson.forms-3": {
+      "title": "Sin, syin, shad, dhad",
+      "body": [
+        "Di awal dan di tengah, lengkungan di ujung huruf hilang."
+      ],
+      "sources": []
+    },
+    "lesson.forms-4": {
+      "title": "Tha, zha, ain, ghain",
+      "body": [
+        "Tha dan zha tampak sama di semua tempat. Di tengah, bentuk ain dan ghain tertutup; perhatikan baik-baik."
+      ],
+      "sources": []
+    },
+    "lesson.forms-5": {
+      "title": "Fa, qaf, kaf, lam, mim, ha",
+      "body": [
+        "Kaf dan ha termasuk huruf yang paling banyak berubah bentuk."
+      ],
+      "sources": []
+    },
+    "lesson.forms-non-connecting": {
+      "title": "Huruf yang tidak menyambung ke depan",
+      "body": [
+        "Alif, dal, dzal, ra, zai, dan wau menyambung dengan huruf sebelumnya, tetapi tidak dengan huruf sesudahnya. Huruf sesudahnya ditulis seperti di awal."
+      ],
+      "sources": []
+    },
+    "lesson.forms-lam-alif": {
+      "title": "Lam-alif",
+      "body": [
+        "Jika alif datang setelah lam, keduanya menyatu menjadi satu bentuk: lam-alif. Ini bukan huruf baru."
+      ],
+      "sources": []
+    },
+    "lesson.forms-special": {
+      "title": "Ta marbutah dan ya tanpa titik",
+      "body": [
+        "Ta marbutah (ة) hanya ada di akhir kata dan dibaca “t”. Jika berhenti di situ, bunyinya menjadi “h”.",
+        "Di akhir kata, bentuk ya tanpa titik (ى) kadang merupakan ya, kadang hanya memanjangkan bunyi. Harakat menunjukkannya."
+      ],
+      "sources": []
+    },
+    "lesson.forms-test": {
+      "title": "Tes bentuk huruf",
+      "body": [
+        "Cobalah apa yang sudah Anda pelajari di tingkat ini. Jika ada yang salah, Anda dapat kembali ke pelajaran huruf atau hukum itu dan mengulanginya."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-fatha": {
+      "title": "Fathah",
+      "body": [
+        "Garis miring di atas huruf. Bunyinya “a” pendek; pada huruf tebal bunyinya lebih berat. Tidak dipanjangkan."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-kasra": {
+      "title": "Kasrah",
+      "body": [
+        "Garis miring di bawah huruf. Bunyinya “i” pendek."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-damma": {
+      "title": "Dhammah",
+      "body": [
+        "Wau kecil di atas huruf. Bunyinya “u” pendek."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-fath": {
+      "title": "Fathatain",
+      "body": [
+        "Terletak pada huruf terakhir kata dan menambahkan bunyi “n”: “an”. Biasanya di sampingnya ditulis alif yang tidak dibaca."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-kasr": {
+      "title": "Kasratain",
+      "body": [
+        "Terletak di bawah huruf terakhir kata: “in”."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-damm": {
+      "title": "Dhammatain",
+      "body": [
+        "Terletak di atas huruf terakhir kata: “un”."
+      ],
+      "sources": []
+    },
+    "lesson.vowels-test": {
+      "title": "Tes harakat",
+      "body": [
+        "Cobalah apa yang sudah Anda pelajari di tingkat ini. Jika ada yang salah, Anda dapat kembali ke pelajaran huruf atau hukum itu dan mengulanginya."
+      ],
+      "sources": []
+    },
+    "lesson.sukun": {
+      "title": "Sukun",
+      "body": [
+        "Menunjukkan bahwa huruf tidak berharakat. Huruf itu dibaca bersambung dengan huruf sebelumnya."
+      ],
+      "sources": []
+    },
+    "lesson.shadda": {
+      "title": "Tasydid",
+      "body": [
+        "Menunjukkan bahwa huruf dibaca dua kali: pertama tanpa harakat, lalu dengan harakat. Tahan sebentar."
+      ],
+      "sources": []
+    },
+    "lesson.long-alif": {
+      "title": "Alif pemanjang",
+      "body": [
+        "Alif tanpa harakat setelah huruf berfathah memanjangkan huruf itu: “bā”. Panjangnya dua harakat."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.long-waw": {
+      "title": "Wau pemanjang",
+      "body": [
+        "Wau tanpa harakat setelah huruf berdhammah memanjangkan huruf itu: “bū”."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.long-ya": {
+      "title": "Ya pemanjang",
+      "body": [
+        "Ya tanpa harakat setelah huruf berkasrah memanjangkan huruf itu: “bī”."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.small-alif": {
+      "title": "Alif kecil",
+      "body": [
+        "Alif kecil di atas huruf memanjangkannya seperti alif biasa. Jika ada wau atau ya bersamanya, huruf itu tidak dibaca tersendiri."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.small-waw-ya": {
+      "title": "Wau kecil dan ya kecil",
+      "body": [
+        "Paling sering terlihat setelah ha di akhir kata dan memanjangkannya: “hū”, “hī”. Jika berhenti di situ, tidak dipanjangkan."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-sign": {
+      "title": "Tanda mad",
+      "body": [
+        "Garis bergelombang menunjukkan bahwa huruf dipanjangkan lebih dari dua harakat. Ukurannya akan Anda pelajari dalam pelajaran tajwid."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.silent-letter": {
+      "title": "Alif yang tidak dibaca",
+      "body": [
+        "Huruf dengan lingkaran kecil di atasnya ditulis tetapi tidak dibaca. Paling sering terlihat pada alif di akhir kata kerja jamak."
+      ],
+      "sources": []
+    },
+    "lesson.signs-test": {
+      "title": "Tes tanda baca",
+      "body": [
+        "Cobalah apa yang sudah Anda pelajari di tingkat ini. Jika ada yang salah, Anda dapat kembali ke pelajaran huruf atau hukum itu dan mengulanginya."
+      ],
+      "sources": []
+    },
+    "lesson.short-words": {
+      "title": "Kata pendek",
+      "body": [
+        "Bacalah suku kata demi suku kata, bukan huruf demi huruf. Gabungkan huruf bersukun dengan suku kata sebelumnya."
+      ],
+      "sources": []
+    },
+    "lesson.longer-words": {
+      "title": "Kata yang lebih panjang",
+      "body": [
+        "Pisahkan dahulu suku katanya, lalu sambungkan tanpa berhenti. Utamakan bacaan yang benar, bukan yang cepat."
+      ],
+      "sources": []
+    },
+    "lesson.hamzat-wasl": {
+      "title": "Hamzah washal",
+      "body": [
+        "Alif dengan kepala shad kecil di atasnya (ٱ) dibaca jika Anda memulai darinya. Jika disambung dari kata sebelumnya, tidak dibaca."
+      ],
+      "sources": [
+        "wasl"
+      ]
+    },
+    "lesson.al-lam": {
+      "title": "Alif lam (al-)",
+      "body": [
+        "Lam pada “al-” di awal kata dibaca sebelum beberapa huruf dan tidak dibaca sebelum huruf lainnya.",
+        "Jika lam bersukun, lam dibaca. Jika huruf berikutnya bertasydid, lam tidak dibaca dan huruf itu dibaca dua kali."
+      ],
+      "sources": [
+        "lam-al"
+      ]
+    },
+    "lesson.phrases": {
+      "title": "Menyambung dua kata",
+      "body": [
+        "Bacalah kedua kata seperti satu kata, tanpa berhenti di antaranya."
+      ],
+      "sources": [
+        "wasl"
+      ]
+    },
+    "lesson.stopping": {
+      "title": "Berhenti di akhir kata",
+      "body": [
+        "Harakat terakhir pada kata tempat berhenti tidak dibaca. Hurufnya dibaca seperti bersukun.",
+        "Jika berhenti pada fathatain, “n” tidak dibaca dan bunyinya dipanjangkan seperti alif. Ta marbutah dibaca “h”."
+      ],
+      "sources": [
+        "waqf"
+      ]
+    },
+    "lesson.reading-test": {
+      "title": "Tes membaca",
+      "body": [
+        "Cobalah apa yang sudah Anda pelajari di tingkat ini. Jika ada yang salah, Anda dapat kembali ke pelajaran huruf atau hukum itu dan mengulanginya."
+      ],
+      "sources": []
+    },
+    "lesson.makharij": {
+      "title": "Tempat keluar huruf",
+      "body": [
+        "Setiap huruf memiliki tempat keluar (makhraj) tertentu di mulut atau tenggorokan. Untuk menemukannya, sukunkan huruf itu dan ucapkan dengan hamzah di depannya."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "lesson.heavy-light": {
+      "title": "Huruf tebal dan tipis",
+      "body": [
+        "Tujuh huruf selalu tebal: kha, shad, dhad, ghain, tha, qaf, dan zha. Ra dan lam pada lafaz Allah berubah menurut tempatnya. Alif mengikuti huruf sebelumnya. Huruf lainnya tipis."
+      ],
+      "sources": [
+        "sifat"
+      ]
+    },
+    "lesson.ghunnah": {
+      "title": "Gunnah",
+      "body": [
+        "Bunyi yang keluar dari hidung. Pada mim dan nun bertasydid ditahan kira-kira dua harakat."
+      ],
+      "sources": [
+        "ghunnah"
+      ]
+    },
+    "lesson.izhar": {
+      "title": "Izhar",
+      "body": [
+        "Jika setelah nun sukun atau tanwin ada huruf tenggorokan, nun dibaca jelas tanpa ditahan dengan dengung. Hurufnya: hamzah, ha, ain, ḥa, ghain, dan kha."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.ikhfa": {
+      "title": "Ikhfa",
+      "body": [
+        "Jika setelah nun sukun atau tanwin ada salah satu dari lima belas huruf, nun disamarkan: dibaca dengan gunnah tanpa lidah menyentuh langit-langit."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.iqlab": {
+      "title": "Iqlab",
+      "body": [
+        "Jika setelah nun sukun atau tanwin ada ba, nun berubah menjadi mim dan dibaca dengan gunnah. Dalam mushaf ditandai dengan mim kecil."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.idgham-ghunnah": {
+      "title": "Idgam bigunnah",
+      "body": [
+        "Jika kata setelah nun sukun atau tanwin diawali ya, nun, mim, atau wau, nun dileburkan ke huruf itu dengan gunnah."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.idgham-no-ghunnah": {
+      "title": "Idgam bilagunnah",
+      "body": [
+        "Jika kata setelah nun sukun atau tanwin diawali lam atau ra, nun dileburkan sepenuhnya ke huruf itu tanpa gunnah."
+      ],
+      "sources": [
+        "nun-sakinah"
+      ]
+    },
+    "lesson.mim-izhar": {
+      "title": "Izhar syafawi",
+      "body": [
+        "Jika setelah mim sukun ada huruf selain ba dan mim, mim dibaca jelas."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.mim-ikhfa": {
+      "title": "Ikhfa syafawi",
+      "body": [
+        "Jika setelah mim sukun ada ba, mim dibaca dengan gunnah dengan bibir tertutup ringan."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.mim-idgham": {
+      "title": "Idgam mimi",
+      "body": [
+        "Jika setelah mim sukun ada mim, keduanya dibaca dengan gunnah seperti satu mim bertasydid."
+      ],
+      "sources": [
+        "mim-sakinah"
+      ]
+    },
+    "lesson.madd-natural": {
+      "title": "Mad thabi‘i",
+      "body": [
+        "Jika setelah huruf mad tidak ada hamzah atau sukun, dipanjangkan dua harakat. Ini dasar semua mad."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-muttasil": {
+      "title": "Mad wajib muttashil",
+      "body": [
+        "Jika huruf mad dan hamzah berada dalam satu kata, dipanjangkan lebih dari dua harakat. Dalam riwayat Hafs, empat atau lima harakat."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-munfasil": {
+      "title": "Mad jaiz munfashil",
+      "body": [
+        "Jika huruf mad ada di akhir kata dan hamzah di awal kata berikutnya, dipanjangkan. Dalam riwayat Hafs yang umum, empat atau lima harakat; ikuti ukuran guru Anda."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-lazim": {
+      "title": "Mad lazim",
+      "body": [
+        "Jika setelah huruf mad ada sukun tetap atau tasydid, dipanjangkan enam harakat."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-arid": {
+      "title": "Mad aridh lissukun",
+      "body": [
+        "Jika huruf setelah huruf mad dibaca sukun karena berhenti di situ, boleh dipanjangkan dua, empat, atau enam harakat."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.madd-lin": {
+      "title": "Mad lin",
+      "body": [
+        "Jika berhenti pada huruf setelah wau atau ya sukun yang didahului fathah, bunyinya dipanjangkan dengan lembut."
+      ],
+      "sources": [
+        "madd"
+      ]
+    },
+    "lesson.qalqalah": {
+      "title": "Qalqalah",
+      "body": [
+        "Jika qaf, tha, ba, jim, atau dal bersukun atau menjadi tempat berhenti, bunyinya sedikit memantul. Tidak ada harakat yang ditambahkan."
+      ],
+      "sources": [
+        "qalqalah"
+      ]
+    },
+    "lesson.allah-lam": {
+      "title": "Lafaz Allah",
+      "body": [
+        "Jika didahului fathah atau dhammah, lam dibaca tebal. Jika didahului kasrah, lam dibaca tipis."
+      ],
+      "sources": [
+        "lam-allah"
+      ]
+    },
+    "lesson.ra": {
+      "title": "Huruf ra",
+      "body": [
+        "Ra dibaca tebal jika berfathah atau berdhammah, dan tipis jika berkasrah.",
+        "Jika bersukun, biasanya dilihat harakat sebelumnya: tebal setelah fathah atau dhammah, tipis setelah kasrah. Pelajari pengecualiannya bersama guru Anda."
+      ],
+      "sources": [
+        "ra"
+      ]
+    },
+    "lesson.pause-signs": {
+      "title": "Tanda waqaf",
+      "body": [
+        "Tanda-tanda kecil di dalam ayat menunjukkan tempat berhenti. Jangan berhenti di tempat yang merusak makna.",
+        "Tanda di sini mirip dengan mushaf Madinah. Mushaf yang dicetak di Indonesia dan negara lain bisa memakai tanda yang berbeda."
+      ],
+      "sources": [
+        "waqf"
+      ]
+    },
+    "lesson.tajwid-test": {
+      "title": "Tes tajwid",
+      "body": [
+        "Cobalah apa yang sudah Anda pelajari di tingkat ini. Jika ada yang salah, Anda dapat kembali ke pelajaran huruf atau hukum itu dan mengulanginya."
+      ],
+      "sources": []
+    },
+    "lesson.before-reading": {
+      "title": "Sebelum membaca",
+      "body": [
+        "Membaca Al-Qur’an dimulai dengan ta‘awuz dan basmalah. Basmalah tidak dibaca di awal Surah At-Taubah."
+      ],
+      "sources": [
+        "basmala"
+      ]
+    },
+    "lesson.surah-fatiha": {
+      "title": "Surah Al-Fatihah",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-ikhlas": {
+      "title": "Surah Al-Ikhlas",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kawthar": {
+      "title": "Surah Al-Kautsar",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-asr": {
+      "title": "Surah Al-‘Ashr",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nas": {
+      "title": "Surah An-Nas",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-falaq": {
+      "title": "Surah Al-Falaq",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nasr": {
+      "title": "Surah An-Nashr",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-fil": {
+      "title": "Surah Al-Fil",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-quraysh": {
+      "title": "Surah Quraisy",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kafirun": {
+      "title": "Surah Al-Kafirun",
+      "body": [
+        "Dengarkan dahulu, lalu ulangi ayat demi ayat. Latih kata yang sulit secara terpisah."
+      ],
+      "sources": []
+    },
+    "lesson.quran-test": {
+      "title": "Evaluasi bacaan",
+      "body": [
+        "Cobalah apa yang sudah Anda pelajari di tingkat ini. Jika ada yang salah, Anda dapat kembali ke pelajaran huruf atau hukum itu dan mengulanginya."
+      ],
+      "sources": []
+    },
+    "letter.alif": {
+      "title": "Alif",
+      "body": [
+        "Tidak memiliki bunyi sendiri. Alif memanjangkan huruf berfathah sebelumnya: “ā”."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ba": {
+      "title": "Ba",
+      "body": [
+        "Seperti “b” dalam bahasa Indonesia, bibir menutup lalu membuka."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ta": {
+      "title": "Ta",
+      "body": [
+        "Seperti “t” dalam bahasa Indonesia, tipis."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.tha": {
+      "title": "Tsa",
+      "body": [
+        "Ujung lidah menyentuh ringan ujung gigi depan atas, seperti “th” dalam kata Inggris “think”."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.jim": {
+      "title": "Jim",
+      "body": [
+        "Seperti “j” dalam bahasa Indonesia."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.hah": {
+      "title": "Ḥa",
+      "body": [
+        "“H” yang kuat dari tengah tenggorokan dengan embusan napas, tanpa serak. Tidak ada dalam bahasa Indonesia."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.kha": {
+      "title": "Kha",
+      "body": [
+        "Bunyi tebal dan serak dari ujung atas tenggorokan, seperti “kh” dalam “akhir”."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dal": {
+      "title": "Dal",
+      "body": [
+        "Seperti “d” dalam bahasa Indonesia, tipis."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dhal": {
+      "title": "Dzal",
+      "body": [
+        "Ujung lidah menyentuh ujung gigi depan atas, seperti “th” dalam kata Inggris “this”."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ra": {
+      "title": "Ra",
+      "body": [
+        "Mirip “r” dalam bahasa Indonesia. Dibaca tebal atau tipis menurut tempatnya."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.zay": {
+      "title": "Zai",
+      "body": [
+        "Seperti “z” dalam “zaman”, tipis."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.sin": {
+      "title": "Sin",
+      "body": [
+        "Seperti “s” dalam bahasa Indonesia, tipis."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.shin": {
+      "title": "Syin",
+      "body": [
+        "Seperti “sy” dalam “syarat”."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.sad": {
+      "title": "Shad",
+      "body": [
+        "“S” yang tebal. Pangkal lidah terangkat ke arah langit-langit."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.dad": {
+      "title": "Dhad",
+      "body": [
+        "Bunyi tebal dari sisi lidah yang menekan gigi geraham atas. Tidak ada dalam bahasa Indonesia; bukan “d” dan bukan “z”. Harus dipelajari dari guru."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.tah": {
+      "title": "Tha",
+      "body": [
+        "“T” yang tebal. Pangkal lidah terangkat seolah menempel ke langit-langit."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.zah": {
+      "title": "Zha",
+      "body": [
+        "Bentuk tebal dari dzal, dengan ujung lidah menyentuh ujung gigi depan atas."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ayn": {
+      "title": "Ain",
+      "body": [
+        "Huruf bersuara yang keluar dengan menyempitkan tengah tenggorokan. Tidak ada dalam bahasa Indonesia."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ghayn": {
+      "title": "Ghain",
+      "body": [
+        "Bunyi tebal dan bersuara dari ujung atas tenggorokan."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.fa": {
+      "title": "Fa",
+      "body": [
+        "Seperti “f” dalam bahasa Indonesia."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.qaf": {
+      "title": "Qaf",
+      "body": [
+        "“K” yang tebal dari pangkal lidah paling belakang."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.kaf": {
+      "title": "Kaf",
+      "body": [
+        "Seperti “k” di awal kata “kita”, tipis."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.lam": {
+      "title": "Lam",
+      "body": [
+        "Seperti “l” dalam bahasa Indonesia, tipis. Hanya pada lafaz Allah kadang dibaca tebal."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.mim": {
+      "title": "Mim",
+      "body": [
+        "Seperti “m” dalam bahasa Indonesia, dengan bibir tertutup."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.nun": {
+      "title": "Nun",
+      "body": [
+        "Seperti “n” dalam bahasa Indonesia."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.waw": {
+      "title": "Wau",
+      "body": [
+        "Seperti “w” dengan bibir dibulatkan. Gigi tidak menyentuh bibir."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ha": {
+      "title": "Ha",
+      "body": [
+        "“H” ringan dari pangkal tenggorokan, seperti “h” dalam “hari”."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.ya": {
+      "title": "Ya",
+      "body": [
+        "Seperti “y” dalam bahasa Indonesia. Dalam teks ini di akhir kata ditulis tanpa titik."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "letter.hamza": {
+      "title": "Hamzah",
+      "body": [
+        "Suara terhenti sejenak di tenggorokan, seperti di antara kedua “a” pada kata “saat”. Ditulis sendiri (ء) atau di atas alif, wau, atau ya."
+      ],
+      "sources": [
+        "makharij",
+        "sifat"
+      ]
+    },
+    "makhraj.jawf": {
+      "title": "Rongga mulut dan tenggorokan",
+      "body": [
+        "Huruf-huruf mad keluar dari sini: alif, wau, dan ya."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-bottom": {
+      "title": "Pangkal tenggorokan",
+      "body": [
+        "Bagian tenggorokan yang paling dekat ke dada: hamzah dan ha."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-middle": {
+      "title": "Tengah tenggorokan",
+      "body": [
+        "Ain dan ḥa."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.throat-top": {
+      "title": "Ujung atas tenggorokan",
+      "body": [
+        "Bagian tenggorokan yang paling dekat ke mulut: ghain dan kha."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-root-qaf": {
+      "title": "Pangkal lidah",
+      "body": [
+        "Bagian paling belakang lidah dan langit-langit di hadapannya: qaf."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-root-kaf": {
+      "title": "Depan pangkal lidah",
+      "body": [
+        "Sedikit di depan tempat qaf: kaf."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-middle": {
+      "title": "Tengah lidah",
+      "body": [
+        "Tengah lidah dan langit-langit di hadapannya: jim, syin, dan ya."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-side": {
+      "title": "Sisi lidah",
+      "body": [
+        "Sisi lidah dan gigi geraham atas: dhad."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-edge-lam": {
+      "title": "Tepi depan lidah",
+      "body": [
+        "Tepi depan lidah sampai ujungnya, menyentuh gusi gigi depan atas: lam."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-nun": {
+      "title": "Ujung lidah: nun",
+      "body": [
+        "Ujung lidah dan gusi gigi depan atas, sedikit di bawah tempat lam: nun."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-ra": {
+      "title": "Ujung lidah: ra",
+      "body": [
+        "Dekat tempat nun, sedikit ke punggung ujung lidah: ra."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-gums": {
+      "title": "Ujung lidah dan pangkal gigi",
+      "body": [
+        "Ujung lidah dan pangkal gigi depan atas: tha, dal, dan ta."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-whistle": {
+      "title": "Ujung lidah dan gigi depan",
+      "body": [
+        "Ujung lidah mendekati bagian atas gigi depan bawah dan bunyi keluar terjepit di antaranya: shad, zai, dan sin."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.tongue-tip-teeth": {
+      "title": "Ujung lidah dan ujung gigi",
+      "body": [
+        "Ujung lidah dan ujung gigi depan atas: zha, dzal, dan tsa."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.lip-teeth": {
+      "title": "Bibir bawah dan gigi atas",
+      "body": [
+        "Bagian dalam bibir bawah dan ujung gigi depan atas: fa."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.lips": {
+      "title": "Kedua bibir",
+      "body": [
+        "Ba dan mim keluar dengan bibir tertutup, wau dengan bibir dibulatkan."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    },
+    "makhraj.nasal": {
+      "title": "Rongga hidung",
+      "body": [
+        "Yang keluar dari sini bukan huruf, melainkan bunyi: gunnah. Terdengar pada mim dan nun."
+      ],
+      "sources": [
+        "makharij"
+      ]
+    }
+  }
+}

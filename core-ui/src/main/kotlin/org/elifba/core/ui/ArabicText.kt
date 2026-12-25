@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.times
 
@@ -132,7 +133,7 @@ private fun Tile(letter: LetterTile, selected: Boolean, onOpen: (String) -> Unit
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             LetterText(letter.char, 40.dp)
-            if (letter.name != null) Text(letter.name, style = MaterialTheme.typography.titleMedium)
+            if (letter.name != null) Text(letter.name, style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp))
         }
     }
 }

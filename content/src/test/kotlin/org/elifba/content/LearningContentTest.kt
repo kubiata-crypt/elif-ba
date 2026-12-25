@@ -147,13 +147,74 @@ class LearningContentTest {
         }
     }
 
+    private val languages = File(dir.path).list().orEmpty()
+        .mapNotNull { Regex("text-(..)\\.json").matchEntire(it)?.groupValues?.get(1) }
+
+    private fun load(language: String) = LearningContent.parse(
+        File(dir, "curriculum.json").readText(),
+        File(dir, "text-$language.json").readText(),
+        File(dir, "approvals.json").readText(),
+    )
+
     /** Uzman, uygulamadaki metnin aynısını incelemeli. */
     @Test
-    fun reviewDocumentIsUpToDate() {
-        val document = File("../docs/mufredat-inceleme.md").readText()
-        val inDocument = Regex("""`([a-z]+\.[a-z0-9-]+)` · `([0-9a-f]{16})`""").findAll(document)
-            .associate { it.groupValues[1] to it.groupValues[2] }
-        assertEquals("tools/inceleme_belgesi.py çalıştırılmalı", content.itemIds.associateWith(content::hash), inDocument)
+    fun reviewDocumentsAreUpToDate() {
+        for (language in languages) {
+            val content = load(language)
+            val name = if (language == "tr") "mufredat-inceleme.md" else "inceleme/$language.md"
+            val inDocument = Regex("""`([a-z]+\.[a-z0-9-]+)` · `([0-9a-f]{16})`""")
+                .findAll(File("../docs/$name").readText()).associate { it.groupValues[1] to it.groupValues[2] }
+            assertEquals("$name: tools/inceleme_belgesi.py çalıştırılmalı", content.itemIds.associateWith(content::hash), inDocument)
+        }
+    }
+
+    @Test
+    fun oldIndonesianCodeFindsTheText() {
+        assertEquals("text-id.json", textFile("in"))
+        assertEquals("text-id.json", textFile("id"))
+        assertEquals("text-tr.json", textFile("tr"))
+    }
+
+    @Test
+    fun everyLanguageIsComplete() {
+        assertEquals(setOf("tr", "en", "ar", "de", "fr", "es", "ru", "id", "ur"), languages.toSet())
+        for (language in languages) {
+            val text = load(language).text
+            assertEquals(language, text.language)
+            assertEquals(language, content.text.items.keys, text.items.keys)
+            assertEquals(language, content.text.levels.keys, text.levels.keys)
+            for ((id, item) in text.items) {
+                val turkish = content.text.items.getValue(id)
+                assertTrue("$language $id", item.title.isNotBlank() && item.body.all(String::isNotBlank))
+                assertEquals("$language $id paragrafları", turkish.body.size, item.body.size)
+                assertEquals("$language $id kaynakları", turkish.sources, item.sources)
+            }
+        }
+    }
+
+    /** Testlerdeki seçenekler ve bir listedeki dersler birbirinden ayırt edilebilmeli. */
+    @Test
+    fun namesInOneListAreDistinct() {
+        val lists = curriculum.levels.map { level -> level.lessons.map { "lesson.${it.id}" } } +
+            listOf(curriculum.letters.map { "letter.${it.id}" }, curriculum.makharij.map { "makhraj.$it" })
+        for (language in languages) {
+            val items = load(language).text.items
+            for (list in lists) {
+                val titles = list.map { items.getValue(it).title }
+                assertEquals(language, emptyList<String>(), titles.filter { t -> titles.count { it == t } > 1 })
+            }
+        }
+    }
+
+    /** Kur'an kelimesi ders metnine yazılmaz; harekeli Arapça kelime yalnızca adresle gösterilir. */
+    @Test
+    fun textsDoNotQuoteTheQuran() {
+        val uthmani = Regex("[\u0670\u06D6-\u06ED]|\u0671[\u0621-\u064A]")
+        for (language in languages) {
+            for ((id, item) in load(language).text.items) {
+                assertFalse("$language $id", uthmani.containsMatchIn(item.title + item.body))
+            }
+        }
     }
 
     private fun letters(word: String) = Normalizer.normalize(word, Normalizer.Form.NFD)

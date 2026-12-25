@@ -32,9 +32,8 @@ import org.elifba.feature.lessons.R as LessonsR
 import org.elifba.feature.letters.R as LettersR
 import org.elifba.feature.progress.R as ProgressR
 import org.elifba.feature.quiz.R as QuizR
+import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
@@ -49,10 +48,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /** Dar bir telefonda her dilde, normal ve iki kat yazıda hiçbir metin kesilmemeli. */
-@RunWith(ParameterizedRobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36])
-class LargeTextTest(private val language: String, private val fontScale: Float) {
+abstract class ReadableScreens(private val language: String, private val fontScale: Float) {
     private val compose = createAndroidComposeRule<MainActivity>()
 
     @get:Rule
@@ -110,34 +106,34 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
         waitFor(LessonsR.string.lessons_title)
         assertNothingCutOff()
         screenshot("dersler")
-        if (language != "tr") {
-            compose.onNodeWithText(compose.activity.getString(CoreUiR.string.content_preparing)).assertIsDisplayed()
-            return
-        }
+        // İki kat yazı daha zorudur; öbür dillerin 72 dersi yalnızca onunla denenir.
+        if (language != "tr" && fontScale == 1f) return
 
         val lessonCounts = listOf(10, 9, 6, 9, 6, 21, 11)
-        val levels = listOf(
-            "Harfler", "Harflerin yazılışı", "Harekeler", "Cezm, şedde ve uzatma", "Kelime ve ibare okuma",
-            "Tecvid", "Kur'an okuma",
-        )
-        levels.zip(lessonCounts).forEach { (level, count) ->
+        val back = compose.activity.getString(CoreUiR.string.back)
+        levelNames().zip(lessonCounts).forEach { (level, count) ->
             compose.onNodeWithText(level).performScrollTo().performClick()
             assertNothingCutOff()
             // İlk satır geri düğmesidir.
-            compose.onAllNodes(hasClickAction() and !hasContentDescription("Geri")).onFirst().performClick()
+            compose.onAllNodes(hasClickAction() and !hasContentDescription(back)).onFirst().performClick()
             assertEquals(level, count, walkLessons())
             // Seviyenin son dersinden sonra testi açılır.
             assertNothingCutOff()
             back()
             compose.waitUntil(timeoutMillis = 10_000) {
-                compose.onAllNodesWithContentDescription("Tamamlandı").fetchSemanticsNodes().size == count
+                compose.onAllNodesWithContentDescription(compose.activity.getString(CoreUiR.string.completed)).fetchSemanticsNodes().size == count
             }
             back()
         }
-        compose.onNodeWithText("Devam et: Okuma değerlendirmesi").assertExists()
+        if (language == "tr") compose.onNodeWithText("Devam et: Okuma değerlendirmesi").assertExists()
         assertNothingCutOff()
         screenshot("dersler-bitti")
     }
+
+    private fun levelNames() = listOf(
+        CoreUiR.string.level_letters, CoreUiR.string.level_forms, CoreUiR.string.level_vowels, CoreUiR.string.level_signs,
+        CoreUiR.string.level_reading, CoreUiR.string.level_tajwid, CoreUiR.string.level_quran,
+    ).map(compose.activity::getString)
 
     /** "Bitirdim" düğmesiyle teste kadar gider, ders sayısını döndürür. */
     private fun walkLessons(): Int {
@@ -159,13 +155,9 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
     @Test
     fun everyQuizIsReadable() {
         compose.onNodeWithText(title(Section.TESTS)).performScrollTo().performClick()
-        val names = listOf(
-            CoreUiR.string.level_vowels, CoreUiR.string.level_signs, CoreUiR.string.level_reading,
-            CoreUiR.string.level_tajwid, CoreUiR.string.level_quran,
-        ).map(compose.activity::getString)
+        val names = levelNames()
         compose.waitUntil(timeoutMillis = 10_000) { compose.onAllNodesWithText(names.last()).fetchSemanticsNodes().isNotEmpty() }
-        // Kural adları yalnızca Türkçede var.
-        for (name in names.filter { language == "tr" || it != names[3] }) {
+        for (name in names) {
             compose.onNodeWithText(name).performScrollTo().performClick()
             repeat(10) { number ->
                 assertNothingCutOff()
@@ -186,8 +178,6 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
         val forms = compose.activity.getString(CoreUiR.string.level_forms)
         compose.waitUntil(timeoutMillis = 10_000) { compose.onAllNodesWithText(forms).fetchSemanticsNodes().isNotEmpty() }
         assertNothingCutOff()
-        val letters = compose.onAllNodesWithText(compose.activity.getString(CoreUiR.string.level_letters))
-        assertEquals("Harf adı olmayan dilde harf testi", if (language == "tr") 1 else 0, letters.fetchSemanticsNodes().size)
 
         compose.onNodeWithText(forms).performClick()
         val right = compose.activity.getString(QuizR.string.right_answer)
@@ -250,6 +240,12 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
 
     private fun title(section: Section) = compose.activity.getString(section.title)
 
+    /** Sorunların hepsi birden görülsün diye test sonunda bildirilir. */
+    private val problems = sortedSetOf<String>()
+
+    @After
+    fun noProblemsFound() = assertEquals("", problems.joinToString("\n"))
+
     private fun assertNothingCutOff() {
         val hasText = SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
         for (node in compose.onAllNodes(hasText, useUnmergedTree = true).fetchSemanticsNodes()) {
@@ -261,15 +257,23 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
 
     private fun assertReadable(layout: TextLayoutResult, visible: IntSize) {
         val text = layout.layoutInput.text.text
-        assertFalse("Satırı eksik: $text", layout.multiParagraph.didExceedMaxLines)
+        if (layout.multiParagraph.didExceedMaxLines) problems += "Satırı eksik: $text"
         for (line in 0 until layout.lineCount) {
-            assertTrue("Alttan kesik: $text", layout.getLineBottom(line) <= visible.height + 1)
-            assertTrue("Yandan kesik: $text", layout.getLineRight(line) - layout.getLineLeft(line) <= visible.width + 1)
+            if (layout.getLineBottom(line) > visible.height + 1) problems += "Alttan kesik: $text"
+            if (layout.getLineRight(line) - layout.getLineLeft(line) > visible.width + 1) problems += "Yandan kesik: $text"
         }
         if ('/' in text) return // Web adresi herhangi bir yerinden bölünebilir.
+        for (line in 0 until layout.lineCount) {
+            // Ölçüm yüzde birkaç oynayabilir; tek kelime satırı tam doldurmamalı.
+            val word = text.substring(layout.getLineStart(line), layout.getLineEnd(line)).trim()
+            val width = layout.getLineRight(line) - layout.getLineLeft(line)
+            if (word.all(Char::isLetter) && width > layout.layoutInput.constraints.maxWidth * 0.98f) problems += "Sınırda: $word ($text)"
+        }
         for (line in 0 until layout.lineCount - 1) {
             val end = layout.getLineEnd(line)
-            assertFalse("Kelime ortasından bölünmüş: $text", text[end - 1].isLetter() && text[end].isLetter())
+            if (text[end - 1].isLetter() && text[end].isLetter()) {
+                problems += "Bölünmüş: ${text.take(end).takeLastWhile { it.isLetter() }}|${text.drop(end).takeWhile { it.isLetter() }} ($text)"
+            }
         }
     }
 
@@ -279,13 +283,28 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
             compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }
+}
 
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36])
+class NormalTextTest(language: String) : ReadableScreens(language, fontScale = 1f) {
     companion object {
         @JvmStatic
-        @Parameters(name = "{0} x{1}")
-        fun parameters() = AppLanguage.entries.flatMap { language ->
-            val qualifier = if (language == AppLanguage.INDONESIAN) "in" else language.tag
-            listOf(arrayOf<Any>(qualifier, 1f), arrayOf<Any>(qualifier, 2f))
-        }
+        @Parameters(name = "{0}")
+        fun parameters() = testedLanguages()
     }
 }
+
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36])
+class LargeTextTest(language: String) : ReadableScreens(language, fontScale = 2f) {
+    companion object {
+        @JvmStatic
+        @Parameters(name = "{0}")
+        fun parameters() = testedLanguages()
+    }
+}
+
+private fun testedLanguages() = AppLanguage.entries.map { if (it == AppLanguage.INDONESIAN) "in" else it.tag }
