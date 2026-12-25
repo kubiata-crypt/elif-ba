@@ -12,12 +12,16 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import org.elifba.core.data.ThemeChoice
 import org.elifba.core.ui.ElifBaTheme
 
 // AppCompatActivity: Android 12 ve altında uygulama dilini değiştirebilmek için gerekir.
 class MainActivity : AppCompatActivity() {
-    private val viewModel: MainViewModel by viewModels()
+    private val viewModel: MainViewModel by viewModels {
+        viewModelFactory { initializer { MainViewModel((application as ElifBaApp).settings) } }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setKeepOnScreenCondition { viewModel.settings.value == null }

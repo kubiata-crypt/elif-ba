@@ -18,9 +18,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
 import java.io.File
-import kotlinx.coroutines.runBlocking
-import org.elifba.core.data.ThemeChoice
-import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -50,12 +47,6 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
             RuntimeEnvironment.setFontScale(fontScale)
         }
     }).around(compose)
-
-    /** Ayar deposu testler arasında bellekte kalır. */
-    @After
-    fun resetTheme() = runBlocking {
-        (compose.activity.application as ElifBaApp).settings.setTheme(ThemeChoice.SYSTEM)
-    }
 
     @Test
     fun noTextIsCutOff() {
