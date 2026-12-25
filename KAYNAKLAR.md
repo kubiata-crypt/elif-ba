@@ -21,9 +21,20 @@ Son kontrol: 25 Aralık 2026. Burada "kullanılıyor" olarak yer almayan hiçbir
 | Kaynak | Adres | Lisans | Atıf | Ticari | Çevrimdışı dağıtım |
 |---|---|---|---|---|---|
 | AndroidX, Jetpack Compose | https://developer.android.com/jetpack/androidx | Apache 2.0 | Lisans metni | Evet | Evet |
-| Kotlin | https://kotlinlang.org | Apache 2.0 | Lisans metni | Evet | Evet |
+| Kotlin, kotlinx.serialization | https://kotlinlang.org | Apache 2.0 | Lisans metni | Evet | Evet |
 
 JUnit yalnızca testlerde kullanılır, APK'ya girmez.
+
+### Ders metinleri
+
+Projenin kendi metinleridir; hiçbir kitaptan kopyalanmadı. Yapay zekâ taslak olarak yazdı, henüz uzman onayı yok.
+Tecvid ve mahreç metinlerinin yanında, uzmanın karşılaştıracağı klasik eser bölümü yazar (Cezeriyye, Tuhfetü'l-Etfâl).
+
+## Yalnızca denetimde kullanılanlar (uygulamada ve depoda yok)
+
+| Kaynak | Adres | Lisans | Kullanım |
+|---|---|---|---|
+| quran-tajweed | https://github.com/cpfair/quran-tajweed | CC BY 4.0 | Gunne, ihfa, iklab, idgam, dudak ihfası, mim idgamı, bitişik, ayrık, lazım ve arız med ile kalkale örnekleri karşılaştırıldı; diğer kurallar denetlenmedi. Veri Tanzil'in eski kodlamasına göre olduğu için dört örnek denetlenemedi: 102:4:1, 101:6:2-3, 104:4:2, 105:4:1-2 |
 
 ## Lisansı uygun, sonraki aşamalarda eklenecekler
 

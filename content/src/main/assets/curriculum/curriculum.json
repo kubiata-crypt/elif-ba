@@ -1,0 +1,703 @@
+{
+  "passPercent": 80,
+  "levels": [
+    {
+      "id": "letters",
+      "lessons": [
+        {
+          "id": "letters-intro"
+        },
+        {
+          "id": "letters-1",
+          "letters": ["alif", "ba", "ta", "tha"]
+        },
+        {
+          "id": "letters-2",
+          "letters": ["jim", "hah", "kha"]
+        },
+        {
+          "id": "letters-3",
+          "letters": ["dal", "dhal", "ra", "zay"]
+        },
+        {
+          "id": "letters-4",
+          "letters": ["sin", "shin", "sad", "dad"]
+        },
+        {
+          "id": "letters-5",
+          "letters": ["tah", "zah", "ayn", "ghayn"]
+        },
+        {
+          "id": "letters-6",
+          "letters": ["fa", "qaf", "kaf", "lam"]
+        },
+        {
+          "id": "letters-7",
+          "letters": ["mim", "nun", "waw", "ha", "ya"]
+        },
+        {
+          "id": "letters-8",
+          "letters": ["hamza"]
+        },
+        {
+          "id": "letters-similar",
+          "letters": ["ta", "tah", "sin", "sad", "tha", "zay", "dhal", "zah", "hah", "kha", "ha", "kaf", "qaf", "hamza", "ayn"]
+        },
+        {
+          "id": "letters-test",
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "lessons": [
+        {
+          "id": "forms-intro",
+          "letters": ["ba"]
+        },
+        {
+          "id": "forms-1",
+          "letters": ["ba", "ta", "tha", "nun", "ya"]
+        },
+        {
+          "id": "forms-2",
+          "letters": ["jim", "hah", "kha"]
+        },
+        {
+          "id": "forms-3",
+          "letters": ["sin", "shin", "sad", "dad"]
+        },
+        {
+          "id": "forms-4",
+          "letters": ["tah", "zah", "ayn", "ghayn"]
+        },
+        {
+          "id": "forms-5",
+          "letters": ["fa", "qaf", "kaf", "lam", "mim", "ha"]
+        },
+        {
+          "id": "forms-non-connecting",
+          "letters": ["alif", "dal", "dhal", "ra", "zay", "waw"]
+        },
+        {
+          "id": "forms-lam-alif",
+          "letters": ["lam", "alif"],
+          "examples": ["107:3:1", "93:9:3"]
+        },
+        {
+          "id": "forms-special",
+          "examples": ["106:2:2", "86:10:4", "107:3:3", "114:5:3"]
+        },
+        {
+          "id": "forms-test",
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "vowels",
+      "lessons": [
+        {
+          "id": "vowel-fatha",
+          "marks": ["U+064E"],
+          "examples": ["113:2:4", "111:2:6", "105:1:4", "104:2:2", "94:5:2", "79:28:1"]
+        },
+        {
+          "id": "vowel-kasra",
+          "marks": ["U+0650"],
+          "examples": ["114:2:1", "114:6:1", "92:8:3", "102:8:4"]
+        },
+        {
+          "id": "vowel-damma",
+          "marks": ["U+064F"],
+          "examples": ["87:19:1", "86:5:4", "98:5:7", "101:7:1"]
+        },
+        {
+          "id": "tanwin-fath",
+          "marks": ["U+064B"],
+          "examples": ["98:8:12", "98:2:5", "112:4:4", "47:17:4"]
+        },
+        {
+          "id": "tanwin-kasr",
+          "marks": ["U+064D"],
+          "examples": ["104:9:2", "96:2:4", "90:4:5", "84:19:4"]
+        },
+        {
+          "id": "tanwin-damm",
+          "marks": ["U+064C"],
+          "examples": ["112:1:4", "98:3:2", "89:5:4", "88:13:2"]
+        },
+        {
+          "id": "vowels-test",
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "signs",
+      "lessons": [
+        {
+          "id": "sukun",
+          "marks": ["U+0652"],
+          "examples": ["114:1:1", "112:3:1", "109:6:1", "110:1:3", "97:3:6", "94:7:2"]
+        },
+        {
+          "id": "shadda",
+          "marks": ["U+0651"],
+          "examples": ["106:3:2", "114:1:3", "97:4:8", "87:3:2", "102:4:1", "108:3:1"]
+        },
+        {
+          "id": "long-alif",
+          "examples": ["113:3:4", "107:3:1", "110:3:6", "111:3:3", "99:3:4"]
+        },
+        {
+          "id": "long-waw",
+          "examples": ["114:1:2", "114:5:4", "90:6:1", "91:13:3", "101:4:2"]
+        },
+        {
+          "id": "long-ya",
+          "examples": ["114:5:3", "110:2:5", "98:3:1", "78:3:3", "92:11:2"]
+        },
+        {
+          "id": "small-alif",
+          "marks": ["U+0670"],
+          "examples": ["114:3:1", "106:3:3", "100:7:3", "97:5:1", "96:8:2"]
+        },
+        {
+          "id": "small-waw-ya",
+          "marks": ["U+06E5", "U+06E6"],
+          "examples": ["110:3:5", "98:8:21", "100:4:2", "87:15:3"]
+        },
+        {
+          "id": "madd-sign",
+          "marks": ["U+0653"],
+          "examples": ["110:1:2", "87:7:3", "108:1:1", "109:3:1"]
+        },
+        {
+          "id": "silent-letter",
+          "marks": ["U+06DF"],
+          "examples": ["98:1:4", "98:8:16", "106:3:1", "98:2:4"]
+        },
+        {
+          "id": "signs-test",
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "lessons": [
+        {
+          "id": "short-words",
+          "examples": ["112:3:2", "95:4:1", "94:1:2", "105:2:2", "1:5:2"]
+        },
+        {
+          "id": "longer-words",
+          "examples": ["94:1:4", "1:5:4", "1:7:3", "1:7:4", "95:4:6"]
+        },
+        {
+          "id": "hamzat-wasl",
+          "marks": ["U+0671"],
+          "examples": ["96:1:1", "1:6:1", "96:1:2", "1:2:1"]
+        },
+        {
+          "id": "al-lam",
+          "examples": ["113:1:4", "105:1:7", "97:1:5", "114:1:4", "112:2:2", "91:1:1"]
+        },
+        {
+          "id": "phrases",
+          "examples": ["1:2:3-4", "110:1:3-4", "97:1:4-5", "114:1:3-4"]
+        },
+        {
+          "id": "stopping",
+          "examples": ["112:1:4", "1:4:3", "98:8:12", "97:1:4"]
+        },
+        {
+          "id": "reading-test",
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "tajwid",
+      "lessons": [
+        {
+          "id": "makharij",
+          "letters": [
+            "hamza",
+            "ha",
+            "ayn",
+            "hah",
+            "ghayn",
+            "kha",
+            "qaf",
+            "kaf",
+            "jim",
+            "shin",
+            "ya",
+            "dad",
+            "lam",
+            "nun",
+            "ra",
+            "tah",
+            "dal",
+            "ta",
+            "sad",
+            "zay",
+            "sin",
+            "zah",
+            "dhal",
+            "tha",
+            "fa",
+            "ba",
+            "mim",
+            "waw"
+          ]
+        },
+        {
+          "id": "heavy-light",
+          "letters": ["kha", "sad", "dad", "ghayn", "tah", "qaf", "zah"]
+        },
+        {
+          "id": "ghunnah",
+          "letters": ["mim", "nun"],
+          "examples": ["108:3:1", "110:2:2", "102:4:1", "114:1:4"]
+        },
+        {
+          "id": "izhar",
+          "letters": ["hamza", "ha", "ayn", "hah", "ghayn", "kha"],
+          "examples": ["1:7:3", "112:4:4-5", "106:4:6-7"]
+        },
+        {
+          "id": "ikhfa",
+          "letters": ["ta", "tha", "jim", "dal", "dhal", "zay", "sin", "shin", "sad", "dad", "tah", "zah", "fa", "qaf", "kaf"],
+          "examples": ["94:7:3", "97:1:2", "90:2:1", "101:6:2-3"]
+        },
+        {
+          "id": "iqlab",
+          "letters": ["ba"],
+          "examples": ["104:4:2", "98:4:7-8", "96:15:5-6"]
+        },
+        {
+          "id": "idgham-ghunnah",
+          "letters": ["ya", "nun", "mim", "waw"],
+          "examples": ["99:6:1-2", "97:3:3-4", "92:19:4-5", "111:5:3-4"]
+        },
+        {
+          "id": "idgham-no-ghunnah",
+          "letters": ["lam", "ra"],
+          "examples": ["112:4:2-3", "93:4:2-3", "96:7:1-2"]
+        },
+        {
+          "id": "mim-izhar",
+          "letters": ["mim"],
+          "examples": ["109:6:1-2", "1:7:4-5", "94:1:1-2"]
+        },
+        {
+          "id": "mim-ikhfa",
+          "letters": ["mim", "ba"],
+          "examples": ["105:4:1-2", "96:14:2-3"]
+        },
+        {
+          "id": "mim-idgham",
+          "letters": ["mim"],
+          "examples": ["106:4:2-3", "106:4:5-6", "97:4:6-7"]
+        },
+        {
+          "id": "madd-natural",
+          "letters": ["alif", "waw", "ya"],
+          "examples": ["100:7:3", "106:3:3", "114:1:2", "110:2:5"]
+        },
+        {
+          "id": "madd-muttasil",
+          "letters": ["hamza"],
+          "examples": ["110:1:2", "88:18:2", "97:4:2", "106:2:3"]
+        },
+        {
+          "id": "madd-munfasil",
+          "letters": ["hamza"],
+          "examples": ["108:1:1-2", "97:1:1-2", "97:2:1-2", "109:3:4-5"]
+        },
+        {
+          "id": "madd-lazim",
+          "examples": ["1:7:9", "89:18:2"]
+        },
+        {
+          "id": "madd-arid",
+          "examples": ["1:2:4", "1:3:2", "1:4:3", "95:3:3"]
+        },
+        {
+          "id": "madd-lin",
+          "letters": ["waw", "ya"],
+          "examples": ["106:1:2", "106:3:4", "106:4:7"]
+        },
+        {
+          "id": "qalqalah",
+          "letters": ["qaf", "tah", "ba", "jim", "dal"],
+          "examples": ["112:1:4", "113:1:4", "97:5:5", "95:4:1", "105:2:2"]
+        },
+        {
+          "id": "allah-lam",
+          "letters": ["lam"],
+          "examples": ["110:1:3-4", "112:1:2-3", "1:1:1-2", "110:2:5-6"]
+        },
+        {
+          "id": "ra",
+          "letters": ["ra"],
+          "examples": ["106:3:2", "98:6:15", "106:2:2", "114:4:2", "94:1:2"]
+        },
+        {
+          "id": "pause-signs",
+          "marks": ["U+06D6", "U+06D7", "U+06D8", "U+06D9", "U+06DA", "U+06DB"]
+        },
+        {
+          "id": "tajwid-test",
+          "kind": "test"
+        }
+      ]
+    },
+    {
+      "id": "quran",
+      "lessons": [
+        {
+          "id": "before-reading",
+          "examples": ["1:1:1-4"]
+        },
+        {
+          "id": "surah-fatiha",
+          "passages": ["1"]
+        },
+        {
+          "id": "surah-ikhlas",
+          "passages": ["112"]
+        },
+        {
+          "id": "surah-kawthar",
+          "passages": ["108"]
+        },
+        {
+          "id": "surah-asr",
+          "passages": ["103"]
+        },
+        {
+          "id": "surah-nas",
+          "passages": ["114"]
+        },
+        {
+          "id": "surah-falaq",
+          "passages": ["113"]
+        },
+        {
+          "id": "surah-nasr",
+          "passages": ["110"]
+        },
+        {
+          "id": "surah-fil",
+          "passages": ["105"]
+        },
+        {
+          "id": "surah-quraysh",
+          "passages": ["106"]
+        },
+        {
+          "id": "surah-kafirun",
+          "passages": ["109"]
+        },
+        {
+          "id": "quran-test",
+          "kind": "test"
+        }
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "id": "alif",
+      "char": "ا",
+      "connects": false,
+      "heavy": "never",
+      "makhraj": "jawf",
+      "middle": "110:3:6",
+      "end": "113:3:4"
+    },
+    {
+      "id": "ba",
+      "char": "ب",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "lips",
+      "start": "114:1:3",
+      "middle": "110:3:3",
+      "end": "113:3:5"
+    },
+    {
+      "id": "ta",
+      "char": "ت",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-tip-gums",
+      "start": "104:7:2",
+      "middle": "83:7:3",
+      "end": "111:3:3"
+    },
+    {
+      "id": "tha",
+      "char": "ث",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-tip-teeth",
+      "start": "91:11:2",
+      "middle": "100:9:4",
+      "end": "93:11:4"
+    },
+    {
+      "id": "jim",
+      "char": "ج",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-middle",
+      "start": "110:1:2",
+      "middle": "92:20:3",
+      "end": "87:4:2"
+    },
+    {
+      "id": "hah",
+      "char": "ح",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "throat-middle",
+      "start": "111:5:3",
+      "middle": "112:1:4",
+      "end": "110:3:1"
+    },
+    {
+      "id": "kha",
+      "char": "خ",
+      "connects": true,
+      "heavy": "always",
+      "makhraj": "throat-top",
+      "start": "113:2:4",
+      "middle": "92:8:3",
+      "end": "69:13:2"
+    },
+    {
+      "id": "dal",
+      "char": "د",
+      "connects": false,
+      "heavy": "never",
+      "makhraj": "tongue-tip-gums",
+      "start": "110:2:5",
+      "middle": "98:8:5",
+      "end": "112:3:2"
+    },
+    {
+      "id": "dhal",
+      "char": "ذ",
+      "connects": false,
+      "heavy": "never",
+      "makhraj": "tongue-tip-teeth",
+      "start": "100:7:3",
+      "middle": "106:3:3",
+      "end": "114:1:2"
+    },
+    {
+      "id": "ra",
+      "char": "ر",
+      "connects": false,
+      "heavy": "depends",
+      "makhraj": "tongue-tip-ra",
+      "start": "110:3:3",
+      "middle": "99:7:6",
+      "end": "110:1:3"
+    },
+    {
+      "id": "zay",
+      "char": "ز",
+      "connects": false,
+      "heavy": "never",
+      "makhraj": "tongue-tip-whistle",
+      "start": "99:1:2",
+      "middle": "97:4:1",
+      "end": "33:71:12"
+    },
+    {
+      "id": "sin",
+      "char": "س",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-tip-whistle",
+      "start": "97:5:1",
+      "middle": "103:2:4",
+      "end": "95:8:1"
+    },
+    {
+      "id": "shin",
+      "char": "ش",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-middle",
+      "start": "97:3:6",
+      "middle": "94:1:2",
+      "end": "106:1:2"
+    },
+    {
+      "id": "sad",
+      "char": "ص",
+      "connects": true,
+      "heavy": "always",
+      "makhraj": "tongue-tip-whistle",
+      "start": "87:19:1",
+      "middle": "110:1:3",
+      "end": "11:120:2"
+    },
+    {
+      "id": "dad",
+      "char": "ض",
+      "connects": true,
+      "heavy": "always",
+      "makhraj": "tongue-side",
+      "start": "93:7:2",
+      "middle": "92:21:2",
+      "end": "94:3:2"
+    },
+    {
+      "id": "tah",
+      "char": "ط",
+      "connects": true,
+      "heavy": "always",
+      "makhraj": "tongue-tip-gums",
+      "start": "84:19:4",
+      "middle": "97:5:4",
+      "end": "1:7:1"
+    },
+    {
+      "id": "zah",
+      "char": "ظ",
+      "connects": true,
+      "heavy": "always",
+      "makhraj": "tongue-tip-teeth",
+      "start": "94:3:3",
+      "middle": "78:40:6",
+      "end": "86:4:6"
+    },
+    {
+      "id": "ayn",
+      "char": "ع",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "throat-middle",
+      "start": "102:5:4",
+      "middle": "98:4:8",
+      "end": "104:2:2"
+    },
+    {
+      "id": "ghayn",
+      "char": "غ",
+      "connects": true,
+      "heavy": "always",
+      "makhraj": "throat-top",
+      "start": "95:6:8",
+      "middle": "94:7:2",
+      "end": "46:15:16"
+    },
+    {
+      "id": "fa",
+      "char": "ف",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "lip-teeth",
+      "start": "105:1:4",
+      "middle": "101:8:3",
+      "end": "102:3:2"
+    },
+    {
+      "id": "qaf",
+      "char": "ق",
+      "connects": true,
+      "heavy": "always",
+      "makhraj": "tongue-root-qaf",
+      "start": "87:3:2",
+      "middle": "95:4:1",
+      "end": "113:2:4"
+    },
+    {
+      "id": "kaf",
+      "char": "ك",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-root-kaf",
+      "start": "105:1:3",
+      "middle": "109:6:1",
+      "end": "114:2:1"
+    },
+    {
+      "id": "lam",
+      "char": "ل",
+      "connects": true,
+      "heavy": "depends",
+      "makhraj": "tongue-edge-lam",
+      "start": "109:6:1",
+      "middle": "114:2:1",
+      "end": "108:2:1"
+    },
+    {
+      "id": "mim",
+      "char": "م",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "lips",
+      "start": "114:2:1",
+      "middle": "104:2:2",
+      "end": "112:3:3"
+    },
+    {
+      "id": "nun",
+      "char": "ن",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-tip-nun",
+      "start": "110:1:3",
+      "middle": "111:2:3",
+      "end": "110:2:5"
+    },
+    {
+      "id": "waw",
+      "char": "و",
+      "connects": false,
+      "heavy": "never",
+      "makhraj": "lips",
+      "start": "113:3:5",
+      "middle": "102:3:2",
+      "end": "101:7:1"
+    },
+    {
+      "id": "ha",
+      "char": "ه",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "throat-bottom",
+      "start": "106:3:3",
+      "middle": "101:7:1",
+      "end": "111:2:3"
+    },
+    {
+      "id": "ya",
+      "char": "ي",
+      "connects": true,
+      "heavy": "never",
+      "makhraj": "tongue-middle",
+      "start": "112:3:2",
+      "middle": "105:1:3",
+      "end": "92:11:2"
+    },
+    {
+      "id": "hamza",
+      "char": "ء",
+      "connects": false,
+      "heavy": "never",
+      "makhraj": "throat-bottom"
+    }
+  ],
+  "makharij": ["jawf", "throat-bottom", "throat-middle", "throat-top", "tongue-root-qaf", "tongue-root-kaf", "tongue-middle", "tongue-side", "tongue-edge-lam", "tongue-tip-nun", "tongue-tip-ra", "tongue-tip-gums", "tongue-tip-whistle", "tongue-tip-teeth", "lip-teeth", "lips", "nasal"]
+}

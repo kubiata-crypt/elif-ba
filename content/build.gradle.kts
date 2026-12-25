@@ -1,7 +1,7 @@
 import java.security.MessageDigest
 
 plugins {
-    id("elifba.library")
+    id("elifba.library.serialization")
 }
 
 // Kur'an metninin tek bir baytı bile değişirse hiçbir derleme tamamlanmaz.

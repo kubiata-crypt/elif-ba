@@ -1,0 +1,890 @@
+{
+  "language": "tr",
+  "sources": {
+    "makharij": "Cezeriyye, harflerin mahreçleri bölümü",
+    "sifat": "Cezeriyye, harflerin sıfatları bölümü",
+    "qalqalah": "Cezeriyye, harflerin sıfatları bölümü (kalkale)",
+    "ra": "Cezeriyye, ra harfi bölümü",
+    "lam-allah": "Cezeriyye, lam harfi bölümü",
+    "waqf": "Cezeriyye, vakıf ve ibtida bölümü",
+    "wasl": "Cezeriyye, vasıl hemzesi bölümü",
+    "nun-sakinah": "Tuhfetü'l-Etfâl, sakin nun ve tenvin bölümü",
+    "mim-sakinah": "Tuhfetü'l-Etfâl, sakin mim bölümü",
+    "ghunnah": "Tuhfetü'l-Etfâl, şeddeli mim ve nun bölümü",
+    "lam-al": "Tuhfetü'l-Etfâl, lam-ı tarif bölümü",
+    "madd": "Tuhfetü'l-Etfâl, med bölümleri",
+    "basmala": "Uzman, kullanacağı kaynağı belirtmeli"
+  },
+  "levels": {
+    "letters": "Harfler",
+    "forms": "Harflerin yazılışı",
+    "vowels": "Harekeler",
+    "signs": "Cezm, şedde ve uzatma",
+    "reading": "Kelime ve ibare okuma",
+    "tajwid": "Tecvid",
+    "quran": "Kur'an okuma"
+  },
+  "items": {
+    "lesson.letters-intro": {
+      "title": "Başlarken",
+      "body": [
+        "Arapça sağdan sola yazılır ve okunur.",
+        "Alfabede 28 harf vardır. Büyük ve küçük harf ayrımı yoktur. Hemze (ء) ayrıca öğrenilir.",
+        "Harflerin çoğu noktalarıyla birbirinden ayrılır. Noktaların sayısına ve yerine dikkat edin."
+      ],
+      "sources": []
+    },
+    "lesson.letters-1": {
+      "title": "Elif, be, te, se",
+      "body": [
+        "Be, te ve se aynı gövdeye sahiptir. Be'nin altında bir, te'nin üstünde iki, se'nin üstünde üç nokta vardır."
+      ],
+      "sources": []
+    },
+    "lesson.letters-2": {
+      "title": "Cim, ha, hı",
+      "body": [
+        "Üçünün gövdesi aynıdır. Cim'in noktası içinde, hı'nın noktası üstündedir. Ha noktasızdır."
+      ],
+      "sources": []
+    },
+    "lesson.letters-3": {
+      "title": "Dal, zel, ra, ze",
+      "body": [
+        "Zel, dal'ın; ze, ra'nın noktalı olanıdır. Ra ve ze satırın altına iner."
+      ],
+      "sources": []
+    },
+    "lesson.letters-4": {
+      "title": "Sin, şın, sad, dad",
+      "body": [
+        "Şın, sin'in üç noktalı; dad, sad'ın bir noktalı olanıdır."
+      ],
+      "sources": []
+    },
+    "lesson.letters-5": {
+      "title": "Tı, zı, ayn, gayn",
+      "body": [
+        "Zı, tı'nın; gayn, ayn'ın noktalı olanıdır."
+      ],
+      "sources": []
+    },
+    "lesson.letters-6": {
+      "title": "Fe, kaf, kef, lam",
+      "body": [
+        "Fe'nin üstünde bir, kaf'ın üstünde iki nokta vardır. Kaf kalın, kef ince okunur."
+      ],
+      "sources": []
+    },
+    "lesson.letters-7": {
+      "title": "Mim, nun, vav, he, ye",
+      "body": [
+        "Nun'un üstünde bir, ye'nin altında iki nokta vardır."
+      ],
+      "sources": []
+    },
+    "lesson.letters-8": {
+      "title": "Hemze",
+      "body": [
+        "Hemze tek başına yazılabilir veya elif, vav, ye üzerinde durabilir. Hangisinin üzerinde olursa olsun sesi aynıdır."
+      ],
+      "sources": []
+    },
+    "lesson.letters-similar": {
+      "title": "Benzer sesleri ayırma",
+      "body": [
+        "Bazı harfler Türkçe kulağa aynı gelir ama farklıdır. Yan yana dinleyip ayırt etmeye çalışın.",
+        "Te ile tı; sin, sad ve peltek se; ze, zel ve zı; ha, hı ve he; kef ile kaf; hemze ile ayn."
+      ],
+      "sources": ["sifat"]
+    },
+    "lesson.letters-test": {
+      "title": "Harfler testi",
+      "body": [
+        "Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz."
+      ],
+      "sources": []
+    },
+    "lesson.forms-intro": {
+      "title": "Başta, ortada, sonda",
+      "body": [
+        "Harfler kelime içinde birbirine bağlanır. Bir harfin tek başına, başta, ortada ve sonda biraz farklı şekli olabilir. Gövdenin başı ve noktalar aynı kalır."
+      ],
+      "sources": []
+    },
+    "lesson.forms-1": {
+      "title": "Be, te, se, nun, ye",
+      "body": [
+        "Başta ve ortada bu beş harfin gövdesi küçük bir diş gibi yazılır. Onları noktaları ayırır."
+      ],
+      "sources": []
+    },
+    "lesson.forms-2": {
+      "title": "Cim, ha, hı",
+      "body": [
+        "Başta ve ortada alttaki kuyruk düşer, sonda geri gelir."
+      ],
+      "sources": []
+    },
+    "lesson.forms-3": {
+      "title": "Sin, şın, sad, dad",
+      "body": [
+        "Başta ve ortada son kısımdaki çanak düşer."
+      ],
+      "sources": []
+    },
+    "lesson.forms-4": {
+      "title": "Tı, zı, ayn, gayn",
+      "body": [
+        "Tı ve zı her yerde aynı görünür. Ayn ve gayn'ın ortadaki şekli kapalıdır, ona dikkat edin."
+      ],
+      "sources": []
+    },
+    "lesson.forms-5": {
+      "title": "Fe, kaf, kef, lam, mim, he",
+      "body": [
+        "Kef ve he en çok şekil değiştiren harflerdendir."
+      ],
+      "sources": []
+    },
+    "lesson.forms-non-connecting": {
+      "title": "Kendinden sonrakine bağlanmayanlar",
+      "body": [
+        "Elif, dal, zel, ra, ze ve vav kendinden önceki harfe bağlanır, sonrakine bağlanmaz. Bunlardan sonra gelen harf başta gibi yazılır."
+      ],
+      "sources": []
+    },
+    "lesson.forms-lam-alif": {
+      "title": "Lamelif",
+      "body": [
+        "Lam'dan sonra elif gelirse ikisi birleşip tek şekil olur: lamelif. Yeni bir harf değildir."
+      ],
+      "sources": []
+    },
+    "lesson.forms-special": {
+      "title": "Yuvarlak te ve noktasız ye",
+      "body": [
+        "Yuvarlak te (ة) yalnızca kelime sonunda bulunur ve te diye okunur. Üzerinde durulursa he sesi verir.",
+        "Kelime sonunda noktasız ye şekli (ى) bazen ye, bazen uzatma işidir. Bunu harekeler gösterir."
+      ],
+      "sources": []
+    },
+    "lesson.forms-test": {
+      "title": "Yazılış testi",
+      "body": [
+        "Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-fatha": {
+      "title": "Üstün",
+      "body": [
+        "Harfin üstündeki eğik çizgidir. İnce harflerde “e”, kalın harflerde “a” sesine yakın okunur. Kısa okunur, uzatılmaz."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-kasra": {
+      "title": "Esre",
+      "body": [
+        "Harfin altındaki eğik çizgidir. İnce harflerde “i”, kalın harflerde “ı” sesine yakın okunur."
+      ],
+      "sources": []
+    },
+    "lesson.vowel-damma": {
+      "title": "Ötre",
+      "body": [
+        "Harfin üstündeki küçük vav şeklidir. “ü” ile “u” arası bir ses verir."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-fath": {
+      "title": "İki üstün",
+      "body": [
+        "Kelimenin son harfinde bulunur, sonuna “n” sesi ekler: “en”. Çoğu zaman yanında okunmayan bir elif yazılır."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-kasr": {
+      "title": "İki esre",
+      "body": [
+        "Kelimenin son harfinin altında bulunur: “in”."
+      ],
+      "sources": []
+    },
+    "lesson.tanwin-damm": {
+      "title": "İki ötre",
+      "body": [
+        "Kelimenin son harfinin üstünde bulunur: “ün”."
+      ],
+      "sources": []
+    },
+    "lesson.vowels-test": {
+      "title": "Harekeler testi",
+      "body": [
+        "Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz."
+      ],
+      "sources": []
+    },
+    "lesson.sukun": {
+      "title": "Cezm",
+      "body": [
+        "Harfin harekesiz olduğunu gösterir. Harf kendinden önceki harfe bağlanarak okunur."
+      ],
+      "sources": []
+    },
+    "lesson.shadda": {
+      "title": "Şedde",
+      "body": [
+        "Harfin iki kez okunduğunu gösterir: önce cezmli, sonra harekeli. Üzerinde kısaca durulur."
+      ],
+      "sources": []
+    },
+    "lesson.long-alif": {
+      "title": "Uzatan elif",
+      "body": [
+        "Üstünlü harften sonra gelen harekesiz elif o harfi uzatır: “bâ”. Uzatma iki hareke kadardır."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.long-waw": {
+      "title": "Uzatan vav",
+      "body": [
+        "Ötreli harften sonra gelen harekesiz vav o harfi uzatır: “bû”."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.long-ya": {
+      "title": "Uzatan ye",
+      "body": [
+        "Esreli harften sonra gelen harekesiz ye o harfi uzatır: “bî”."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.small-alif": {
+      "title": "Küçük elif",
+      "body": [
+        "Harfin üstündeki küçük elif, normal elif gibi uzatır. Yanındaki vav veya ye varsa ayrıca okunmaz."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.small-waw-ya": {
+      "title": "Küçük vav ve küçük ye",
+      "body": [
+        "Çoğunlukla kelime sonundaki he'den sonra görülür. O harfi uzatır: “hû”, “hî”. Üzerinde durulursa uzatılmaz."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.madd-sign": {
+      "title": "Med işareti",
+      "body": [
+        "Dalgalı çizgi, harfin iki harekeden daha uzun okunacağını gösterir. Ne kadar uzatılacağını tecvid derslerinde öğreneceksiniz."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.silent-letter": {
+      "title": "Okunmayan elif",
+      "body": [
+        "Üstünde küçük yuvarlak işaret olan harf yazılır ama okunmaz. En çok çoğul fiillerin sonundaki elifte görülür."
+      ],
+      "sources": []
+    },
+    "lesson.signs-test": {
+      "title": "İşaretler testi",
+      "body": [
+        "Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz."
+      ],
+      "sources": []
+    },
+    "lesson.short-words": {
+      "title": "Kısa kelimeler",
+      "body": [
+        "Harfleri tek tek değil, hece hece okuyun. Cezmli harfi önceki heceye katın."
+      ],
+      "sources": []
+    },
+    "lesson.longer-words": {
+      "title": "Uzun kelimeler",
+      "body": [
+        "Önce heceleri ayırın, sonra durmadan birleştirin. Hızlı değil, doğru okumaya çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.hamzat-wasl": {
+      "title": "Vasıl elifi",
+      "body": [
+        "Üzerinde küçük sad başı olan elif (ٱ), okumaya onunla başlanırsa okunur. Öncesinden geçilerek gelinirse okunmaz."
+      ],
+      "sources": ["wasl"]
+    },
+    "lesson.al-lam": {
+      "title": "El takısı",
+      "body": [
+        "Kelimenin başındaki “el” takısının lam'ı bazı harflerden önce okunur, bazılarından önce okunmaz.",
+        "Lam cezmli yazılmışsa okunur. Sonraki harf şeddeli ise lam okunmaz, o harf iki kez okunur."
+      ],
+      "sources": ["lam-al"]
+    },
+    "lesson.phrases": {
+      "title": "İki kelimeyi birleştirme",
+      "body": [
+        "İki kelimeyi arada durmadan, tek kelime gibi okuyun."
+      ],
+      "sources": ["wasl"]
+    },
+    "lesson.stopping": {
+      "title": "Kelime sonunda durma",
+      "body": [
+        "Durulan kelimenin son harekesi okunmaz, harf cezmli gibi okunur.",
+        "İki üstünde durulursa “n” okunmaz, elif gibi uzatılır. Yuvarlak te he sesiyle okunur."
+      ],
+      "sources": ["waqf"]
+    },
+    "lesson.reading-test": {
+      "title": "Okuma testi",
+      "body": [
+        "Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz."
+      ],
+      "sources": []
+    },
+    "lesson.makharij": {
+      "title": "Harflerin çıkış yerleri",
+      "body": [
+        "Her harfin ağızda ve boğazda belli bir çıkış yeri (mahreç) vardır. Yeri bulmak için harfi cezmli yapıp önüne hemze getirerek söyleyin."
+      ],
+      "sources": ["makharij"]
+    },
+    "lesson.heavy-light": {
+      "title": "Kalın ve ince harfler",
+      "body": [
+        "Yedi harf her zaman kalındır: hı, sad, dad, gayn, tı, kaf, zı. Ra ve Allah lafzının lam'ı yerine göre değişir. Elif, önündeki harfe uyar. Diğerleri incedir."
+      ],
+      "sources": ["sifat"]
+    },
+    "lesson.ghunnah": {
+      "title": "Gunne",
+      "body": [
+        "Genizden gelen sestir. Şeddeli mim ve şeddeli nunda yaklaşık iki hareke tutulur."
+      ],
+      "sources": ["ghunnah"]
+    },
+    "lesson.izhar": {
+      "title": "İzhar",
+      "body": [
+        "Cezmli nun veya tenvinden sonra boğaz harflerinden biri gelirse nun açıkça okunur, gunne ile uzatılmaz. Harfler: hemze, he, ayn, ha, gayn, hı."
+      ],
+      "sources": ["nun-sakinah"]
+    },
+    "lesson.ikhfa": {
+      "title": "İhfa",
+      "body": [
+        "Cezmli nun veya tenvinden sonra on beş harften biri gelirse nun gizlenir: dil damağa değmeden gunne ile okunur."
+      ],
+      "sources": ["nun-sakinah"]
+    },
+    "lesson.iqlab": {
+      "title": "İklab",
+      "body": [
+        "Cezmli nun veya tenvinden sonra be gelirse nun, mim'e çevrilir ve gunne ile okunur. Mushafta küçük mim ile gösterilir."
+      ],
+      "sources": ["nun-sakinah"]
+    },
+    "lesson.idgham-ghunnah": {
+      "title": "Gunneli idgam",
+      "body": [
+        "Cezmli nun veya tenvinden sonraki kelime ye, nun, mim veya vav ile başlarsa nun o harfe katılır ve gunne yapılır."
+      ],
+      "sources": ["nun-sakinah"]
+    },
+    "lesson.idgham-no-ghunnah": {
+      "title": "Gunnesiz idgam",
+      "body": [
+        "Cezmli nun veya tenvinden sonraki kelime lam veya ra ile başlarsa nun o harfe tamamen katılır, gunne yapılmaz."
+      ],
+      "sources": ["nun-sakinah"]
+    },
+    "lesson.mim-izhar": {
+      "title": "Dudak izharı",
+      "body": [
+        "Cezmli mimden sonra be ve mim dışında bir harf gelirse mim açıkça okunur."
+      ],
+      "sources": ["mim-sakinah"]
+    },
+    "lesson.mim-ikhfa": {
+      "title": "Dudak ihfası",
+      "body": [
+        "Cezmli mimden sonra be gelirse mim, dudaklar hafifçe kapanarak gunne ile okunur."
+      ],
+      "sources": ["mim-sakinah"]
+    },
+    "lesson.mim-idgham": {
+      "title": "Mim idgamı",
+      "body": [
+        "Cezmli mimden sonra mim gelirse ikisi tek, şeddeli mim gibi gunne ile okunur."
+      ],
+      "sources": ["mim-sakinah"]
+    },
+    "lesson.madd-natural": {
+      "title": "Tabii med",
+      "body": [
+        "Uzatma harfinden sonra hemze veya cezm yoksa iki hareke uzatılır. Bütün uzatmaların temelidir."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.madd-muttasil": {
+      "title": "Bitişik med",
+      "body": [
+        "Uzatma harfi ile hemze aynı kelimedeyse uzatma iki harekeden fazladır. Hafs okuyuşunda dört veya beş hareke uzatılır."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.madd-munfasil": {
+      "title": "Ayrık med",
+      "body": [
+        "Uzatma harfi kelimenin sonunda, hemze sonraki kelimenin başındaysa uzatılır. Yaygın Hafs okuyuşunda dört veya beş hareke uzatılır; hocanızın ölçüsüne uyun."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.madd-lazim": {
+      "title": "Lazım med",
+      "body": [
+        "Uzatma harfinden sonra kalıcı bir cezm veya şedde varsa altı hareke uzatılır."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.madd-arid": {
+      "title": "Arız med",
+      "body": [
+        "Uzatma harfinden sonraki harf, orada durulduğu için cezmli okunursa iki, dört veya altı hareke uzatılabilir."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.madd-lin": {
+      "title": "Lin med",
+      "body": [
+        "Üstünden sonra gelen cezmli vav veya ye'den sonraki harfte durulursa yumuşakça uzatılır."
+      ],
+      "sources": ["madd"]
+    },
+    "lesson.qalqalah": {
+      "title": "Kalkale",
+      "body": [
+        "Kaf, tı, be, cim ve dal cezmli olduğunda veya üzerinde durulduğunda ses hafifçe sarsılır. Hareke eklenmez."
+      ],
+      "sources": ["qalqalah"]
+    },
+    "lesson.allah-lam": {
+      "title": "Allah lafzı",
+      "body": [
+        "Öncesi üstün veya ötre ise lam kalın, esre ise ince okunur."
+      ],
+      "sources": ["lam-allah"]
+    },
+    "lesson.ra": {
+      "title": "Ra harfi",
+      "body": [
+        "Ra üstünlü veya ötreli ise kalın, esreli ise ince okunur.",
+        "Cezmli ise genellikle önündeki harekeye bakılır: üstün veya ötreden sonra kalın, esreden sonra ince. İstisnaları hocanızla çalışın."
+      ],
+      "sources": ["ra"]
+    },
+    "lesson.pause-signs": {
+      "title": "Durak işaretleri",
+      "body": [
+        "Ayet içindeki küçük işaretler nerede durulacağını gösterir. Anlamı bozacak yerde durulmaz.",
+        "Buradaki işaretler Medine mushafına yakındır; Türkiye'de basılan mushaflarda farklı işaretler görebilirsiniz."
+      ],
+      "sources": ["waqf"]
+    },
+    "lesson.tajwid-test": {
+      "title": "Tecvid testi",
+      "body": [
+        "Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz."
+      ],
+      "sources": []
+    },
+    "lesson.before-reading": {
+      "title": "Okumaya başlarken",
+      "body": [
+        "Kur'an okumaya eûzü ve besmele ile başlanır. Tevbe suresinin başında besmele okunmaz."
+      ],
+      "sources": ["basmala"]
+    },
+    "lesson.surah-fatiha": {
+      "title": "Fatiha suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-ikhlas": {
+      "title": "İhlas suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kawthar": {
+      "title": "Kevser suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-asr": {
+      "title": "Asr suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nas": {
+      "title": "Nas suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-falaq": {
+      "title": "Felak suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-nasr": {
+      "title": "Nasr suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-fil": {
+      "title": "Fil suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-quraysh": {
+      "title": "Kureyş suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.surah-kafirun": {
+      "title": "Kâfirun suresi",
+      "body": [
+        "Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın."
+      ],
+      "sources": []
+    },
+    "lesson.quran-test": {
+      "title": "Okuma değerlendirmesi",
+      "body": [
+        "Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz."
+      ],
+      "sources": []
+    },
+    "letter.alif": {
+      "title": "Elif",
+      "body": [
+        "Tek başına ses vermez. Önündeki üstünlü harfi uzatır: “â”."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.ba": {
+      "title": "Be",
+      "body": [
+        "Türkçedeki “b” gibi, dudaklar kapanıp açılarak."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.ta": {
+      "title": "Te",
+      "body": ["Türkçedeki “t” gibi, ince."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.tha": {
+      "title": "Se",
+      "body": [
+        "Peltek “s”. Dilin ucu üst ön dişlerin ucuna hafifçe değer; İngilizce “think” kelimesinin başındaki sese benzer."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.jim": {
+      "title": "Cim",
+      "body": ["Türkçedeki “c” gibi."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.hah": {
+      "title": "Ha",
+      "body": [
+        "Boğazın ortasından, nefes sıkıştırılarak çıkan hırıltısız “h”. Türkçede yoktur."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.kha": {
+      "title": "Hı",
+      "body": [
+        "Boğazın ağza yakın yerinden, hırıltılı ve kalın “h”. Türkçede yoktur."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.dal": {
+      "title": "Dal",
+      "body": ["Türkçedeki “d” gibi, ince."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.dhal": {
+      "title": "Zel",
+      "body": [
+        "Peltek “z”. Dilin ucu üst ön dişlerin ucuna değer; İngilizce “this” kelimesinin başındaki sese benzer."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.ra": {
+      "title": "Ra",
+      "body": [
+        "Türkçedeki “r”ye benzer. Yerine göre kalın veya ince okunur."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.zay": {
+      "title": "Ze",
+      "body": ["Türkçedeki “z” gibi, ince."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.sin": {
+      "title": "Sin",
+      "body": ["Türkçedeki “s” gibi, ince."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.shin": {
+      "title": "Şın",
+      "body": ["Türkçedeki “ş” gibi."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.sad": {
+      "title": "Sad",
+      "body": [
+        "Kalın “s”. Dilin arkası üst damağa doğru kalkar."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.dad": {
+      "title": "Dad",
+      "body": [
+        "Dilin yan kenarı üst azı dişlerine dayanarak çıkan kalın ses. Türkçede yoktur; “d” veya “z” değildir. Mutlaka hocadan öğrenilmelidir."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.tah": {
+      "title": "Tı",
+      "body": [
+        "Kalın “t”. Dilin arkası üst damağa yapışır gibi kalkar."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.zah": {
+      "title": "Zı",
+      "body": [
+        "Peltek ve kalın “z”. Zel harfinin kalın olanıdır."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.ayn": {
+      "title": "Ayn",
+      "body": [
+        "Boğazın ortası sıkılarak çıkan sesli bir harf. Türkçede yoktur."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.ghayn": {
+      "title": "Gayn",
+      "body": [
+        "Boğazın ağza yakın yerinden çıkan kalın “ğ”. Türkçedeki yumuşak g gibi kaybolmaz, duyulur."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.fa": {
+      "title": "Fe",
+      "body": ["Türkçedeki “f” gibi."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.qaf": {
+      "title": "Kaf",
+      "body": ["Dilin kökünden çıkan kalın “k”."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.kaf": {
+      "title": "Kef",
+      "body": [
+        "İnce “k”; “kâğıt” kelimesinin başındaki sese benzer."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.lam": {
+      "title": "Lam",
+      "body": [
+        "Türkçedeki ince “l” gibi. Yalnızca “Allah” lafzında bazen kalın okunur."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.mim": {
+      "title": "Mim",
+      "body": [
+        "Türkçedeki “m” gibi, dudaklar kapanarak."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.nun": {
+      "title": "Nun",
+      "body": ["Türkçedeki “n” gibi."],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.waw": {
+      "title": "Vav",
+      "body": [
+        "Dudaklar yuvarlanarak çıkar; İngilizcedeki “w” gibidir. Dişler dudağa değmez, yani Türkçe “v” değildir."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.ha": {
+      "title": "He",
+      "body": [
+        "Göğüsten gelen hafif “h”; Türkçedeki “h” gibi."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.ya": {
+      "title": "Ye",
+      "body": [
+        "Türkçedeki “y” gibi. Bu metinde kelime sonunda noktasız yazılır."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "letter.hamza": {
+      "title": "Hemze",
+      "body": [
+        "Sesin boğazda bir an kesilmesidir. Tek başına (ء) veya elif, vav, ye üzerinde yazılır."
+      ],
+      "sources": ["makharij", "sifat"]
+    },
+    "makhraj.jawf": {
+      "title": "Ağız ve boğaz boşluğu",
+      "body": [
+        "Uzatma (med) harfleri buradan çıkar: elif, vav ve ye."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.throat-bottom": {
+      "title": "Boğazın dibi",
+      "body": [
+        "Boğazın göğse en yakın yeri: hemze ve he."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.throat-middle": {
+      "title": "Boğazın ortası",
+      "body": ["Ayn ve ha."],
+      "sources": ["makharij"]
+    },
+    "makhraj.throat-top": {
+      "title": "Boğazın başı",
+      "body": [
+        "Boğazın ağza en yakın yeri: gayn ve hı."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-root-qaf": {
+      "title": "Dil kökü",
+      "body": [
+        "Dil kökünün en arkası ile karşısındaki üst damak: kaf."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-root-kaf": {
+      "title": "Dil kökünün önü",
+      "body": ["Kafın çıktığı yerin biraz önü: kef."],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-middle": {
+      "title": "Dil ortası",
+      "body": [
+        "Dilin ortası ile karşısındaki üst damak: cim, şın ve ye."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-side": {
+      "title": "Dilin yan kenarı",
+      "body": [
+        "Dilin yan kenarı ile üst azı dişleri: dad."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-edge-lam": {
+      "title": "Dilin ön kenarı",
+      "body": [
+        "Dilin ön yan kenarı ucuna kadar, üst ön dişlerin etlerine değerek: lam."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-tip-nun": {
+      "title": "Dil ucu: nun",
+      "body": [
+        "Dilin ucu ile üst ön dişlerin etleri, lamın çıktığı yerin biraz altı: nun."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-tip-ra": {
+      "title": "Dil ucu: ra",
+      "body": [
+        "Nunun çıktığı yere yakın, dil ucunun biraz üstü: ra."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-tip-gums": {
+      "title": "Dil ucu ile diş dipleri",
+      "body": [
+        "Dilin ucu ile üst ön dişlerin dibi: tı, dal ve te."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-tip-whistle": {
+      "title": "Dil ucu ile ön dişler",
+      "body": [
+        "Dilin ucu alt ön dişlerin üstüne yaklaşır, ses araya sıkışarak çıkar: sad, ze ve sin."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.tongue-tip-teeth": {
+      "title": "Dil ucu ile diş uçları",
+      "body": [
+        "Dilin ucu ile üst ön dişlerin uçları: zı, zel ve peltek se."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.lip-teeth": {
+      "title": "Alt dudak ile üst dişler",
+      "body": [
+        "Alt dudağın içi ile üst ön dişlerin uçları: fe."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.lips": {
+      "title": "İki dudak",
+      "body": [
+        "Be ve mim dudaklar kapanarak, vav dudaklar yuvarlanarak çıkar."
+      ],
+      "sources": ["makharij"]
+    },
+    "makhraj.nasal": {
+      "title": "Geniz",
+      "body": [
+        "Harf değil, ses çıkar: gunne. Mim ve nunda duyulur."
+      ],
+      "sources": ["makharij"]
+    }
+  }
+}

@@ -3,7 +3,7 @@
 Kur'an okumayı öğreten ücretsiz, reklamsız ve çevrimdışı Android uygulaması.
 Hesap istemez; ilerleme yalnızca cihazda saklanır.
 
-**Durum:** 2. aşama (kaynaklar ve Kur'an metni). Uygulama açılır, henüz ders içermez.
+**Durum:** 3. aşama (müfredat). Ders içeriği hazır ama uzman onayı bekliyor; ders ekranları henüz yok.
 
 ## Derleme
 
@@ -29,6 +29,22 @@ GitHub her gönderimde APK'yı derler: **Actions → son çalışma → Artifact
 | `feature-*` | Dersler, harfler, testler, ilerleme ekranları |
 
 `app`, `core-ui` ve `content` dışındaki modüller şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
+
+## Ders içeriği
+
+`content/src/main/assets/curriculum/` içindedir:
+
+| Dosya | İçerik |
+|---|---|
+| `curriculum.json` | Seviyeler, dersler, harfler; bütün diller için ortak |
+| `text-tr.json` | Türkçe metinler; her dil için ayrı dosya |
+| `approvals.json` | Uzman onayları |
+
+- Kur'an kelimesi içeriğe yazılmaz, `sure:ayet:kelime` adresiyle gösterilir (`1:2:3-4` gibi).
+- Uzman [inceleme belgesini](docs/mufredat-inceleme.md) okur. Onayladığı her madde, belgedeki özet koduyla `approvals.json` dosyasına eklenir:
+  `{"language": "tr", "item": "lesson.ikhfa", "hash": "…", "reviewer": "Ad Soyad", "date": "2026-01-31"}`
+- Onaydan sonra metin veya örnek değişirse onay kendiliğinden düşer.
+- İçerik değişince `python3 tools/inceleme_belgesi.py` çalıştırın; belge eskiyse testler başarısız olur.
 
 ## Kurallar
 

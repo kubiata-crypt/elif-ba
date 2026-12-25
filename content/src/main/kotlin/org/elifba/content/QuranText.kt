@@ -13,9 +13,28 @@ class QuranText private constructor(private val verses: Map<Pair<Int, Int>, Stri
     fun verse(surah: Int, ayah: Int): String =
         requireNotNull(verses[surah to ayah]) { "Ayet bulunamadı: $surah:$ayah" }
 
+    /**
+     * Ayetin okunan kelimeleri: durak, hizb ve secde işaretleri ile sure başındaki besmele hariç.
+     */
+    fun words(surah: Int, ayah: Int): List<String> {
+        val words = verse(surah, ayah).split(' ').filter { word -> word.any(::isArabicLetter) }
+        val startsWithBasmala = ayah == 1 && surah != 1 && surah != 9
+        return if (startsWithBasmala) words.drop(BASMALA_WORDS) else words
+    }
+
+    fun words(ref: WordRef): List<String> {
+        val words = words(ref.surah, ref.ayah)
+        require(ref.last <= words.size) { "Kelime bulunamadı: $ref" }
+        return words.subList(ref.first - 1, ref.last)
+    }
+
     fun ayahCount(surah: Int): Int = verses.keys.count { it.first == surah }
 
     companion object {
+        private const val BASMALA_WORDS = 4
+
+        private fun isArabicLetter(c: Char) = c in '\u0621'..'\u064A' || c == '\u0671'
+
         const val ASSET_PATH = "quran/tanzil-uthmani-1.1.txt"
 
         fun parse(input: InputStream): QuranText {

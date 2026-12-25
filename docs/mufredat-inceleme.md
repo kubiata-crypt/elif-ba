@@ -1,0 +1,1183 @@
+# Müfredat inceleme belgesi
+
+> Bu belge otomatik üretilir, elle düzenlemeyin: `python3 tools/inceleme_belgesi.py`
+
+**Onay durumu:** 0 / 125. Onaysız metinler taslaktır ve yayın sürümünde görünmez.
+
+## İnceleyecek hocaya
+
+Metinleri yapay zekâ taslak olarak yazdı. Kaynak satırları metnin **alındığı** yeri değil,
+**karşılaştırılacağı** bölümü gösterir; bu karşılaştırma henüz yapılmadı.
+
+Her maddede şunlara bakın: Bilgi doğru mu? Örnek kelime kurala uyuyor mu? Yeni başlayan biri yanlış anlar mı?
+
+Kur'an kelimeleri elle yazılmadı, doğrulanmış metinden `sure:ayet:kelime` adresiyle alındı.
+Sure başındaki besmelenin kelimeleri sayılmaz.
+
+Özellikle karar vermeniz gerekenler:
+
+1. **Uzatma ölçüsü:** Metinler “hareke” ile anlatıyor (bitişik med 4-5 hareke). “Elif miktarı” mı kullanılsın?
+2. **Hareke okunuşu:** Üstün “e/a”, esre “i/ı”, ötre “ü/u” diye anlatıldı. Türkçe öğrenenler için uygun mu?
+3. **Dad harfi:** Tarif yeterli mi?
+4. **Durak işaretleri:** Medine mushafının mı, Türkiye mushaflarının mı işaretleri öğretilsin?
+
+## Seviye 1: Harfler
+
+### Başlarken
+
+Arapça sağdan sola yazılır ve okunur.
+
+Alfabede 28 harf vardır. Büyük ve küçük harf ayrımı yoktur. Hemze (ء) ayrıca öğrenilir.
+
+Harflerin çoğu noktalarıyla birbirinden ayrılır. Noktaların sayısına ve yerine dikkat edin.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-intro` · `0c99d0bfa8e86d04`
+
+### Elif, be, te, se
+
+Be, te ve se aynı gövdeye sahiptir. Be'nin altında bir, te'nin üstünde iki, se'nin üstünde üç nokta vardır.
+
+- **Harfler:** ا ب ت ث
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-1` · `22d6baac9c5d1c65`
+
+### Cim, ha, hı
+
+Üçünün gövdesi aynıdır. Cim'in noktası içinde, hı'nın noktası üstündedir. Ha noktasızdır.
+
+- **Harfler:** ج ح خ
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-2` · `ab5a9b303dcf7d79`
+
+### Dal, zel, ra, ze
+
+Zel, dal'ın; ze, ra'nın noktalı olanıdır. Ra ve ze satırın altına iner.
+
+- **Harfler:** د ذ ر ز
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-3` · `335ed524640e26ef`
+
+### Sin, şın, sad, dad
+
+Şın, sin'in üç noktalı; dad, sad'ın bir noktalı olanıdır.
+
+- **Harfler:** س ش ص ض
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-4` · `9156d0ce1f669900`
+
+### Tı, zı, ayn, gayn
+
+Zı, tı'nın; gayn, ayn'ın noktalı olanıdır.
+
+- **Harfler:** ط ظ ع غ
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-5` · `a76b670cd213da1e`
+
+### Fe, kaf, kef, lam
+
+Fe'nin üstünde bir, kaf'ın üstünde iki nokta vardır. Kaf kalın, kef ince okunur.
+
+- **Harfler:** ف ق ك ل
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-6` · `9462c09a70823589`
+
+### Mim, nun, vav, he, ye
+
+Nun'un üstünde bir, ye'nin altında iki nokta vardır.
+
+- **Harfler:** م ن و ه ي
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-7` · `177212f4f55b0dab`
+
+### Hemze
+
+Hemze tek başına yazılabilir veya elif, vav, ye üzerinde durabilir. Hangisinin üzerinde olursa olsun sesi aynıdır.
+
+- **Harfler:** ء
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-8` · `07349f4055226cbd`
+
+### Benzer sesleri ayırma
+
+Bazı harfler Türkçe kulağa aynı gelir ama farklıdır. Yan yana dinleyip ayırt etmeye çalışın.
+
+Te ile tı; sin, sad ve peltek se; ze, zel ve zı; ha, hı ve he; kef ile kaf; hemze ile ayn.
+
+- **Harfler:** ت ط س ص ث ز ذ ظ ح خ ه ك ق ء ع
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-similar` · `8761286bb02404b5`
+
+### Harfler testi
+
+Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.letters-test` · `6c42c8138500b185`
+
+## Seviye 2: Harflerin yazılışı
+
+### Başta, ortada, sonda
+
+Harfler kelime içinde birbirine bağlanır. Bir harfin tek başına, başta, ortada ve sonda biraz farklı şekli olabilir. Gövdenin başı ve noktalar aynı kalır.
+
+- **Harfler:** ب
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-intro` · `5ea1d235dc14fb22`
+
+### Be, te, se, nun, ye
+
+Başta ve ortada bu beş harfin gövdesi küçük bir diş gibi yazılır. Onları noktaları ayırır.
+
+- **Harfler:** ب ت ث ن ي
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-1` · `dbbad837f912bee8`
+
+### Cim, ha, hı
+
+Başta ve ortada alttaki kuyruk düşer, sonda geri gelir.
+
+- **Harfler:** ج ح خ
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-2` · `de9fcf4b32c3c8b5`
+
+### Sin, şın, sad, dad
+
+Başta ve ortada son kısımdaki çanak düşer.
+
+- **Harfler:** س ش ص ض
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-3` · `02e7e89fa56fa9c3`
+
+### Tı, zı, ayn, gayn
+
+Tı ve zı her yerde aynı görünür. Ayn ve gayn'ın ortadaki şekli kapalıdır, ona dikkat edin.
+
+- **Harfler:** ط ظ ع غ
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-4` · `09e9dae4571d1d0b`
+
+### Fe, kaf, kef, lam, mim, he
+
+Kef ve he en çok şekil değiştiren harflerdendir.
+
+- **Harfler:** ف ق ك ل م ه
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-5` · `8a55ff507f222647`
+
+### Kendinden sonrakine bağlanmayanlar
+
+Elif, dal, zel, ra, ze ve vav kendinden önceki harfe bağlanır, sonrakine bağlanmaz. Bunlardan sonra gelen harf başta gibi yazılır.
+
+- **Harfler:** ا د ذ ر ز و
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-non-connecting` · `aa0470e3ff22427e`
+
+### Lamelif
+
+Lam'dan sonra elif gelirse ikisi birleşip tek şekil olur: lamelif. Yeni bir harf değildir.
+
+- **Harfler:** ل ا
+- **Örnekler:** وَلَا (107:3:1) · فَلَا (93:9:3)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-lam-alif` · `5ca47de68d9dd66d`
+
+### Yuvarlak te ve noktasız ye
+
+Yuvarlak te (ة) yalnızca kelime sonunda bulunur ve te diye okunur. Üzerinde durulursa he sesi verir.
+
+Kelime sonunda noktasız ye şekli (ى) bazen ye, bazen uzatma işidir. Bunu harekeler gösterir.
+
+- **Örnekler:** رِحْلَةَ (106:2:2) · قُوَّةٍ (86:10:4) · عَلَىٰ (107:3:3) · فِى (114:5:3)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-special` · `db16ebd6bec14ffb`
+
+### Yazılış testi
+
+Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.forms-test` · `330f05810c3d1eda`
+
+## Seviye 3: Harekeler
+
+### Üstün
+
+Harfin üstündeki eğik çizgidir. İnce harflerde “e”, kalın harflerde “a” sesine yakın okunur. Kısa okunur, uzatılmaz.
+
+- **Örnekler:** خَلَقَ (113:2:4) · كَسَبَ (111:2:6) · فَعَلَ (105:1:4) · جَمَعَ (104:2:2) · مَعَ (94:5:2) · رَفَعَ (79:28:1)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.vowel-fatha` · `3523439c8eab3109`
+
+### Esre
+
+Harfin altındaki eğik çizgidir. İnce harflerde “i”, kalın harflerde “ı” sesine yakın okunur.
+
+- **Örnekler:** مَلِكِ (114:2:1) · مِنَ (114:6:1) · بَخِلَ (92:8:3) · عَنِ (102:8:4)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.vowel-kasra` · `446789d5359fae9b`
+
+### Ötre
+
+Harfin üstündeki küçük vav şeklidir. “ü” ile “u” arası bir ses verir.
+
+- **Örnekler:** صُحُفِ (87:19:1) · خُلِقَ (86:5:4) · لَهُ (98:5:7) · فَهُوَ (101:7:1)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.vowel-damma` · `870928d1dc16ee84`
+
+### İki üstün
+
+Kelimenin son harfinde bulunur, sonuna “n” sesi ekler: “en”. Çoğu zaman yanında okunmayan bir elif yazılır.
+
+- **Örnekler:** أَبَدًا (98:8:12) · صُحُفًا (98:2:5) · كُفُوًا (112:4:4) · هُدًى (47:17:4)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.tanwin-fath` · `f49904352e28c4bb`
+
+### İki esre
+
+Kelimenin son harfinin altında bulunur: “in”.
+
+- **Örnekler:** عَمَدٍ (104:9:2) · عَلَقٍ (96:2:4) · كَبَدٍ (90:4:5) · طَبَقٍ (84:19:4)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.tanwin-kasr` · `1beb2f72f477446f`
+
+### İki ötre
+
+Kelimenin son harfinin üstünde bulunur: “ün”.
+
+- **Örnekler:** أَحَدٌ (112:1:4) · كُتُبٌ (98:3:2) · قَسَمٌ (89:5:4) · سُرُرٌ (88:13:2)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.tanwin-damm` · `9dad75a17eb4df6a`
+
+### Harekeler testi
+
+Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.vowels-test` · `1b4f10cc2e6df969`
+
+## Seviye 4: Cezm, şedde ve uzatma
+
+### Cezm
+
+Harfin harekesiz olduğunu gösterir. Harf kendinden önceki harfe bağlanarak okunur.
+
+- **Örnekler:** قُلْ (114:1:1) · لَمْ (112:3:1) · لَكُمْ (109:6:1) · نَصْرُ (110:1:3) · شَهْرٍ (97:3:6) · فَرَغْتَ (94:7:2)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.sukun` · `e9dce64994c91a64`
+
+### Şedde
+
+Harfin iki kez okunduğunu gösterir: önce cezmli, sonra harekeli. Üzerinde kısaca durulur.
+
+- **Örnekler:** رَبَّ (106:3:2) · بِرَبِّ (114:1:3) · كُلِّ (97:4:8) · قَدَّرَ (87:3:2) · ثُمَّ (102:4:1) · إِنَّ (108:3:1)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.shadda` · `ed6fe69cc2650249`
+
+### Uzatan elif
+
+Üstünlü harften sonra gelen harekesiz elif o harfi uzatır: “bâ”. Uzatma iki hareke kadardır.
+
+- **Örnekler:** إِذَا (113:3:4) · وَلَا (107:3:1) · كَانَ (110:3:6) · ذَاتَ (111:3:3) · لَهَا (99:3:4)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.long-alif` · `0d6da9732efad9a9`
+
+### Uzatan vav
+
+Ötreli harften sonra gelen harekesiz vav o harfi uzatır: “bû”.
+
+- **Örnekler:** أَعُوذُ (114:1:2) · صُدُورِ (114:5:4) · يَقُولُ (90:6:1) · رَسُولُ (91:13:3) · يَكُونُ (101:4:2)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.long-waw` · `dbbdb8f7346a957e`
+
+### Uzatan ye
+
+Esreli harften sonra gelen harekesiz ye o harfi uzatır: “bî”.
+
+- **Örnekler:** فِى (114:5:3) · دِينِ (110:2:5) · فِيهَا (98:3:1) · فِيهِ (78:3:3) · يُغْنِى (92:11:2)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.long-ya` · `2ea4723afdf19acf`
+
+### Küçük elif
+
+Harfin üstündeki küçük elif, normal elif gibi uzatır. Yanındaki vav veya ye varsa ayrıca okunmaz.
+
+- **Örnekler:** إِلَـٰهِ (114:3:1) · هَـٰذَا (106:3:3) · ذَٰلِكَ (100:7:3) · سَلَـٰمٌ (97:5:1) · إِلَىٰ (96:8:2)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.small-alif` · `40e90dda9aacf22f`
+
+### Küçük vav ve küçük ye
+
+Çoğunlukla kelime sonundaki he'den sonra görülür. O harfi uzatır: “hû”, “hî”. Üzerinde durulursa uzatılmaz.
+
+- **Örnekler:** إِنَّهُۥ (110:3:5) · رَبَّهُۥ (98:8:21) · بِهِۦ (100:4:2) · رَبِّهِۦ (87:15:3)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.small-waw-ya` · `48b8b636e3e7a99f`
+
+### Med işareti
+
+Dalgalı çizgi, harfin iki harekeden daha uzun okunacağını gösterir. Ne kadar uzatılacağını tecvid derslerinde öğreneceksiniz.
+
+- **Örnekler:** جَآءَ (110:1:2) · شَآءَ (87:7:3) · إِنَّآ (108:1:1) · وَلَآ (109:3:1)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.madd-sign` · `8f88edd719ea5461`
+
+### Okunmayan elif
+
+Üstünde küçük yuvarlak işaret olan harf yazılır ama okunmaz. En çok çoğul fiillerin sonundaki elifte görülür.
+
+- **Örnekler:** كَفَرُوا۟ (98:1:4) · وَرَضُوا۟ (98:8:16) · فَلْيَعْبُدُوا۟ (106:3:1) · يَتْلُوا۟ (98:2:4)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.silent-letter` · `3f4c64d4a1ac05f3`
+
+### İşaretler testi
+
+Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.signs-test` · `62ebc01670eba1da`
+
+## Seviye 5: Kelime ve ibare okuma
+
+### Kısa kelimeler
+
+Harfleri tek tek değil, hece hece okuyun. Cezmli harfi önceki heceye katın.
+
+- **Örnekler:** يَلِدْ (112:3:2) · لَقَدْ (95:4:1) · نَشْرَحْ (94:1:2) · يَجْعَلْ (105:2:2) · نَعْبُدُ (1:5:2)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.short-words` · `9565de6c23ba7601`
+
+### Uzun kelimeler
+
+Önce heceleri ayırın, sonra durmadan birleştirin. Hızlı değil, doğru okumaya çalışın.
+
+- **Örnekler:** صَدْرَكَ (94:1:4) · نَسْتَعِينُ (1:5:4) · أَنْعَمْتَ (1:7:3) · عَلَيْهِمْ (1:7:4) · تَقْوِيمٍ (95:4:6)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.longer-words` · `38038615014f0d47`
+
+### Vasıl elifi
+
+Üzerinde küçük sad başı olan elif (ٱ), okumaya onunla başlanırsa okunur. Öncesinden geçilerek gelinirse okunmaz.
+
+- **Örnekler:** ٱقْرَأْ (96:1:1) · ٱهْدِنَا (1:6:1) · بِٱسْمِ (96:1:2) · ٱلْحَمْدُ (1:2:1)
+- **Karşılaştırılacak kaynak:** Cezeriyye, vasıl hemzesi bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.hamzat-wasl` · `091285e3058664d5`
+
+### El takısı
+
+Kelimenin başındaki “el” takısının lam'ı bazı harflerden önce okunur, bazılarından önce okunmaz.
+
+Lam cezmli yazılmışsa okunur. Sonraki harf şeddeli ise lam okunmaz, o harf iki kez okunur.
+
+- **Örnekler:** ٱلْفَلَقِ (113:1:4) · ٱلْفِيلِ (105:1:7) · ٱلْقَدْرِ (97:1:5) · ٱلنَّاسِ (114:1:4) · ٱلصَّمَدُ (112:2:2) · وَٱلشَّمْسِ (91:1:1)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, lam-ı tarif bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.al-lam` · `c6eb03409df2e175`
+
+### İki kelimeyi birleştirme
+
+İki kelimeyi arada durmadan, tek kelime gibi okuyun.
+
+- **Örnekler:** رَبِّ ٱلْعَـٰلَمِينَ (1:2:3-4) · نَصْرُ ٱللَّهِ (110:1:3-4) · لَيْلَةِ ٱلْقَدْرِ (97:1:4-5) · بِرَبِّ ٱلنَّاسِ (114:1:3-4)
+- **Karşılaştırılacak kaynak:** Cezeriyye, vasıl hemzesi bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.phrases` · `f195d1bd2110f617`
+
+### Kelime sonunda durma
+
+Durulan kelimenin son harekesi okunmaz, harf cezmli gibi okunur.
+
+İki üstünde durulursa “n” okunmaz, elif gibi uzatılır. Yuvarlak te he sesiyle okunur.
+
+- **Örnekler:** أَحَدٌ (112:1:4) · ٱلدِّينِ (1:4:3) · أَبَدًا (98:8:12) · لَيْلَةِ (97:1:4)
+- **Karşılaştırılacak kaynak:** Cezeriyye, vakıf ve ibtida bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.stopping` · `68f39a2443c22f5b`
+
+### Okuma testi
+
+Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.reading-test` · `04f040ee5b7205bf`
+
+## Seviye 6: Tecvid
+
+### Harflerin çıkış yerleri
+
+Her harfin ağızda ve boğazda belli bir çıkış yeri (mahreç) vardır. Yeri bulmak için harfi cezmli yapıp önüne hemze getirerek söyleyin.
+
+- **Harfler:** ء ه ع ح غ خ ق ك ج ش ي ض ل ن ر ط د ت ص ز س ظ ذ ث ف ب م و
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.makharij` · `12a5a05c62782561`
+
+### Kalın ve ince harfler
+
+Yedi harf her zaman kalındır: hı, sad, dad, gayn, tı, kaf, zı. Ra ve Allah lafzının lam'ı yerine göre değişir. Elif, önündeki harfe uyar. Diğerleri incedir.
+
+- **Harfler:** خ ص ض غ ط ق ظ
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.heavy-light` · `a29191d0484a9db9`
+
+### Gunne
+
+Genizden gelen sestir. Şeddeli mim ve şeddeli nunda yaklaşık iki hareke tutulur.
+
+- **Harfler:** م ن
+- **Örnekler:** إِنَّ (108:3:1) · ٱلنَّاسَ (110:2:2) · ثُمَّ (102:4:1) · ٱلنَّاسِ (114:1:4)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, şeddeli mim ve nun bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.ghunnah` · `a934ae75f1894fb5`
+
+### İzhar
+
+Cezmli nun veya tenvinden sonra boğaz harflerinden biri gelirse nun açıkça okunur, gunne ile uzatılmaz. Harfler: hemze, he, ayn, ha, gayn, hı.
+
+- **Harfler:** ء ه ع ح غ خ
+- **Örnekler:** أَنْعَمْتَ (1:7:3) · كُفُوًا أَحَدٌۢ (112:4:4-5) · مِّنْ خَوْفٍۭ (106:4:6-7)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin nun ve tenvin bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.izhar` · `6693c9b48420236f`
+
+### İhfa
+
+Cezmli nun veya tenvinden sonra on beş harften biri gelirse nun gizlenir: dil damağa değmeden gunne ile okunur.
+
+- **Harfler:** ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك
+- **Örnekler:** فَٱنصَبْ (94:7:3) · أَنزَلْنَـٰهُ (97:1:2) · وَأَنتَ (90:2:1) · مَن ثَقُلَتْ (101:6:2-3)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin nun ve tenvin bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.ikhfa` · `94ace0a8e0036969`
+
+### İklab
+
+Cezmli nun veya tenvinden sonra be gelirse nun, mim'e çevrilir ve gunne ile okunur. Mushafta küçük mim ile gösterilir.
+
+- **Harfler:** ب
+- **Örnekler:** لَيُنۢبَذَنَّ (104:4:2) · مِنۢ بَعْدِ (98:4:7-8) · لَنَسْفَعًۢا بِٱلنَّاصِيَةِ (96:15:5-6)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin nun ve tenvin bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.iqlab` · `0124fb25a36db5f3`
+
+### Gunneli idgam
+
+Cezmli nun veya tenvinden sonraki kelime ye, nun, mim veya vav ile başlarsa nun o harfe katılır ve gunne yapılır.
+
+- **Harfler:** ي ن م و
+- **Örnekler:** يَوْمَئِذٍ يَصْدُرُ (99:6:1-2) · خَيْرٌ مِّنْ (97:3:3-4) · مِن نِّعْمَةٍ (92:19:4-5) · حَبْلٌ مِّن (111:5:3-4)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin nun ve tenvin bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.idgham-ghunnah` · `1552bcd1d2750999`
+
+### Gunnesiz idgam
+
+Cezmli nun veya tenvinden sonraki kelime lam veya ra ile başlarsa nun o harfe tamamen katılır, gunne yapılmaz.
+
+- **Harfler:** ل ر
+- **Örnekler:** يَكُن لَّهُۥ (112:4:2-3) · خَيْرٌ لَّكَ (93:4:2-3) · أَن رَّءَاهُ (96:7:1-2)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin nun ve tenvin bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.idgham-no-ghunnah` · `09b235da499d782f`
+
+### Dudak izharı
+
+Cezmli mimden sonra be ve mim dışında bir harf gelirse mim açıkça okunur.
+
+- **Harfler:** م
+- **Örnekler:** لَكُمْ دِينُكُمْ (109:6:1-2) · عَلَيْهِمْ غَيْرِ (1:7:4-5) · أَلَمْ نَشْرَحْ (94:1:1-2)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin mim bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.mim-izhar` · `0cdbf90a6f1313b6`
+
+### Dudak ihfası
+
+Cezmli mimden sonra be gelirse mim, dudaklar hafifçe kapanarak gunne ile okunur.
+
+- **Harfler:** م ب
+- **Örnekler:** تَرْمِيهِم بِحِجَارَةٍ (105:4:1-2) · يَعْلَم بِأَنَّ (96:14:2-3)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin mim bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.mim-ikhfa` · `48d117b2d93720dd`
+
+### Mim idgamı
+
+Cezmli mimden sonra mim gelirse ikisi tek, şeddeli mim gibi gunne ile okunur.
+
+- **Harfler:** م
+- **Örnekler:** أَطْعَمَهُم مِّن (106:4:2-3) · وَءَامَنَهُم مِّنْ (106:4:5-6) · رَبِّهِم مِّن (97:4:6-7)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, sakin mim bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.mim-idgham` · `b713588795002476`
+
+### Tabii med
+
+Uzatma harfinden sonra hemze veya cezm yoksa iki hareke uzatılır. Bütün uzatmaların temelidir.
+
+- **Harfler:** ا و ي
+- **Örnekler:** ذَٰلِكَ (100:7:3) · هَـٰذَا (106:3:3) · أَعُوذُ (114:1:2) · دِينِ (110:2:5)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.madd-natural` · `79bdd19ea5304e74`
+
+### Bitişik med
+
+Uzatma harfi ile hemze aynı kelimedeyse uzatma iki harekeden fazladır. Hafs okuyuşunda dört veya beş hareke uzatılır.
+
+- **Harfler:** ء
+- **Örnekler:** جَآءَ (110:1:2) · ٱلسَّمَآءِ (88:18:2) · ٱلْمَلَـٰٓئِكَةُ (97:4:2) · ٱلشِّتَآءِ (106:2:3)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.madd-muttasil` · `5fee5c322692bc28`
+
+### Ayrık med
+
+Uzatma harfi kelimenin sonunda, hemze sonraki kelimenin başındaysa uzatılır. Yaygın Hafs okuyuşunda dört veya beş hareke uzatılır; hocanızın ölçüsüne uyun.
+
+- **Harfler:** ء
+- **Örnekler:** إِنَّآ أَعْطَيْنَـٰكَ (108:1:1-2) · إِنَّآ أَنزَلْنَـٰهُ (97:1:1-2) · وَمَآ أَدْرَىٰكَ (97:2:1-2) · مَآ أَعْبُدُ (109:3:4-5)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.madd-munfasil` · `d9800914c3faaf75`
+
+### Lazım med
+
+Uzatma harfinden sonra kalıcı bir cezm veya şedde varsa altı hareke uzatılır.
+
+- **Örnekler:** ٱلضَّآلِّينَ (1:7:9) · تَحَـٰٓضُّونَ (89:18:2)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.madd-lazim` · `b3856a2c4301d4da`
+
+### Arız med
+
+Uzatma harfinden sonraki harf, orada durulduğu için cezmli okunursa iki, dört veya altı hareke uzatılabilir.
+
+- **Örnekler:** ٱلْعَـٰلَمِينَ (1:2:4) · ٱلرَّحِيمِ (1:3:2) · ٱلدِّينِ (1:4:3) · ٱلْأَمِينِ (95:3:3)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.madd-arid` · `766cde4a2a305ee1`
+
+### Lin med
+
+Üstünden sonra gelen cezmli vav veya ye'den sonraki harfte durulursa yumuşakça uzatılır.
+
+- **Harfler:** و ي
+- **Örnekler:** قُرَيْشٍ (106:1:2) · ٱلْبَيْتِ (106:3:4) · خَوْفٍۭ (106:4:7)
+- **Karşılaştırılacak kaynak:** Tuhfetü'l-Etfâl, med bölümleri
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.madd-lin` · `b9ea5ba9d6ecb1ff`
+
+### Kalkale
+
+Kaf, tı, be, cim ve dal cezmli olduğunda veya üzerinde durulduğunda ses hafifçe sarsılır. Hareke eklenmez.
+
+- **Harfler:** ق ط ب ج د
+- **Örnekler:** أَحَدٌ (112:1:4) · ٱلْفَلَقِ (113:1:4) · ٱلْفَجْرِ (97:5:5) · لَقَدْ (95:4:1) · يَجْعَلْ (105:2:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin sıfatları bölümü (kalkale)
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.qalqalah` · `504ed7bb7d0a562e`
+
+### Allah lafzı
+
+Öncesi üstün veya ötre ise lam kalın, esre ise ince okunur.
+
+- **Harfler:** ل
+- **Örnekler:** نَصْرُ ٱللَّهِ (110:1:3-4) · هُوَ ٱللَّهُ (112:1:2-3) · بِسْمِ ٱللَّهِ (1:1:1-2) · دِينِ ٱللَّهِ (110:2:5-6)
+- **Karşılaştırılacak kaynak:** Cezeriyye, lam harfi bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.allah-lam` · `e34f02287e387c15`
+
+### Ra harfi
+
+Ra üstünlü veya ötreli ise kalın, esreli ise ince okunur.
+
+Cezmli ise genellikle önündeki harekeye bakılır: üstün veya ötreden sonra kalın, esreden sonra ince. İstisnaları hocanızla çalışın.
+
+- **Harfler:** ر
+- **Örnekler:** رَبَّ (106:3:2) · شَرُّ (98:6:15) · رِحْلَةَ (106:2:2) · شَرِّ (114:4:2) · نَشْرَحْ (94:1:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, ra harfi bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.ra` · `7a42d29cc60c7ee2`
+
+### Durak işaretleri
+
+Ayet içindeki küçük işaretler nerede durulacağını gösterir. Anlamı bozacak yerde durulmaz.
+
+Buradaki işaretler Medine mushafına yakındır; Türkiye'de basılan mushaflarda farklı işaretler görebilirsiniz.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, vakıf ve ibtida bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.pause-signs` · `ad264383395eb2bc`
+
+### Tecvid testi
+
+Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.tajwid-test` · `43e86c2f2796d6e0`
+
+## Seviye 7: Kur'an okuma
+
+### Okumaya başlarken
+
+Kur'an okumaya eûzü ve besmele ile başlanır. Tevbe suresinin başında besmele okunmaz.
+
+- **Örnekler:** بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ (1:1:1-4)
+- **Karşılaştırılacak kaynak:** Uzman, kullanacağı kaynağı belirtmeli
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.before-reading` · `0879db8c09f276b8`
+
+### Fatiha suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 1
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-fatiha` · `dc0b395a14c1c8ff`
+
+### İhlas suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 112
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-ikhlas` · `c056c8f5466490f5`
+
+### Kevser suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 108
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-kawthar` · `a525acf3c9bdf5af`
+
+### Asr suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 103
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-asr` · `07e4715e2a969ff4`
+
+### Nas suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 114
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-nas` · `248d744147210d0f`
+
+### Felak suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 113
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-falaq` · `94a50e84fef53cd0`
+
+### Nasr suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 110
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-nasr` · `981a2ba85c6f7a13`
+
+### Fil suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 105
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-fil` · `eed1e499eef23c63`
+
+### Kureyş suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 106
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-quraysh` · `77d3f4e1b586920b`
+
+### Kâfirun suresi
+
+Önce dinleyin, sonra ayet ayet tekrar edin. Zorlandığınız kelimeyi tek başına çalışın.
+
+- **Okunacak sure:** 109
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.surah-kafirun` · `234cea043793f0b6`
+
+### Okuma değerlendirmesi
+
+Bu seviyede öğrendiklerinizi deneyin. Yanlış yaptığınız harf veya kuralın dersine dönüp tekrar edebilirsiniz.
+
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `lesson.quran-test` · `99eb60c8c5ff2582`
+
+## Harflerin sesleri
+
+### Elif
+
+Tek başına ses vermez. Önündeki üstünlü harfi uzatır: “â”.
+
+- **Harf:** ا · ince
+- **Mahreç:** Ağız ve boğaz boşluğu
+- **Örnekler:** ortada: كَانَ (110:3:6) · sonda: إِذَا (113:3:4)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.alif` · `2ec8964e64f928d3`
+
+### Be
+
+Türkçedeki “b” gibi, dudaklar kapanıp açılarak.
+
+- **Harf:** ب · ince
+- **Mahreç:** İki dudak
+- **Örnekler:** başta: بِرَبِّ (114:1:3) · ortada: رَبِّكَ (110:3:3) · sonda: وَقَبَ (113:3:5)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.ba` · `1217e318bba1211c`
+
+### Te
+
+Türkçedeki “t” gibi, ince.
+
+- **Harf:** ت · ince
+- **Mahreç:** Dil ucu ile diş dipleri
+- **Örnekler:** başta: تَطَّلِعُ (104:7:2) · ortada: كِتَـٰبَ (83:7:3) · sonda: ذَاتَ (111:3:3)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.ta` · `7d24d6e8d638bf9c`
+
+### Se
+
+Peltek “s”. Dilin ucu üst ön dişlerin ucuna hafifçe değer; İngilizce “think” kelimesinin başındaki sese benzer.
+
+- **Harf:** ث · ince
+- **Mahreç:** Dil ucu ile diş uçları
+- **Örnekler:** başta: ثَمُودُ (91:11:2) · ortada: بُعْثِرَ (100:9:4) · sonda: فَحَدِّثْ (93:11:4)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.tha` · `605291c569478bec`
+
+### Cim
+
+Türkçedeki “c” gibi.
+
+- **Harf:** ج · ince
+- **Mahreç:** Dil ortası
+- **Örnekler:** başta: جَآءَ (110:1:2) · ortada: وَجْهِ (92:20:3) · sonda: أَخْرَجَ (87:4:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.jim` · `209224a96b533a56`
+
+### Ha
+
+Boğazın ortasından, nefes sıkıştırılarak çıkan hırıltısız “h”. Türkçede yoktur.
+
+- **Harf:** ح · ince
+- **Mahreç:** Boğazın ortası
+- **Örnekler:** başta: حَبْلٌ (111:5:3) · ortada: أَحَدٌ (112:1:4) · sonda: فَسَبِّحْ (110:3:1)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.hah` · `b03a3dd497caa33c`
+
+### Hı
+
+Boğazın ağza yakın yerinden, hırıltılı ve kalın “h”. Türkçede yoktur.
+
+- **Harf:** خ · kalın
+- **Mahreç:** Boğazın başı
+- **Örnekler:** başta: خَلَقَ (113:2:4) · ortada: بَخِلَ (92:8:3) · sonda: نُفِخَ (69:13:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.kha` · `9acb85933c5fdc74`
+
+### Dal
+
+Türkçedeki “d” gibi, ince.
+
+- **Harf:** د · ince
+- **Mahreç:** Dil ucu ile diş dipleri
+- **Örnekler:** başta: دِينِ (110:2:5) · ortada: عَدْنٍ (98:8:5) · sonda: يَلِدْ (112:3:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.dal` · `3a2c63d32fef7782`
+
+### Zel
+
+Peltek “z”. Dilin ucu üst ön dişlerin ucuna değer; İngilizce “this” kelimesinin başındaki sese benzer.
+
+- **Harf:** ذ · ince
+- **Mahreç:** Dil ucu ile diş uçları
+- **Örnekler:** başta: ذَٰلِكَ (100:7:3) · ortada: هَـٰذَا (106:3:3) · sonda: أَعُوذُ (114:1:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.dhal` · `8ff74ff8392a9477`
+
+### Ra
+
+Türkçedeki “r”ye benzer. Yerine göre kalın veya ince okunur.
+
+- **Harf:** ر · yerine göre değişir
+- **Mahreç:** Dil ucu: ra
+- **Örnekler:** başta: رَبِّكَ (110:3:3) · ortada: يَرَهُۥ (99:7:6) · sonda: نَصْرُ (110:1:3)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.ra` · `505d6eabb5f1a65b`
+
+### Ze
+
+Türkçedeki “z” gibi, ince.
+
+- **Harf:** ز · ince
+- **Mahreç:** Dil ucu ile ön dişler
+- **Örnekler:** başta: زُلْزِلَتِ (99:1:2) · ortada: تَنَزَّلُ (97:4:1) · sonda: فَازَ (33:71:12)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.zay` · `01368063c4c3bdc6`
+
+### Sin
+
+Türkçedeki “s” gibi, ince.
+
+- **Harf:** س · ince
+- **Mahreç:** Dil ucu ile ön dişler
+- **Örnekler:** başta: سَلَـٰمٌ (97:5:1) · ortada: خُسْرٍ (103:2:4) · sonda: أَلَيْسَ (95:8:1)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.sin` · `e1d31a4e2cd40136`
+
+### Şın
+
+Türkçedeki “ş” gibi.
+
+- **Harf:** ش · ince
+- **Mahreç:** Dil ortası
+- **Örnekler:** başta: شَهْرٍ (97:3:6) · ortada: نَشْرَحْ (94:1:2) · sonda: قُرَيْشٍ (106:1:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.shin` · `d569e2a8d478c6f9`
+
+### Sad
+
+Kalın “s”. Dilin arkası üst damağa doğru kalkar.
+
+- **Harf:** ص · kalın
+- **Mahreç:** Dil ucu ile ön dişler
+- **Örnekler:** başta: صُحُفِ (87:19:1) · ortada: نَصْرُ (110:1:3) · sonda: نَّقُصُّ (11:120:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.sad` · `cf104d998ce3993e`
+
+### Dad
+
+Dilin yan kenarı üst azı dişlerine dayanarak çıkan kalın ses. Türkçede yoktur; “d” veya “z” değildir. Mutlaka hocadan öğrenilmelidir.
+
+- **Harf:** ض · kalın
+- **Mahreç:** Dilin yan kenarı
+- **Örnekler:** başta: ضَآلًّا (93:7:2) · ortada: يَرْضَىٰ (92:21:2) · sonda: أَنقَضَ (94:3:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.dad` · `3ecd3aaf624f0741`
+
+### Tı
+
+Kalın “t”. Dilin arkası üst damağa yapışır gibi kalkar.
+
+- **Harf:** ط · kalın
+- **Mahreç:** Dil ucu ile diş dipleri
+- **Örnekler:** başta: طَبَقٍ (84:19:4) · ortada: مَطْلَعِ (97:5:4) · sonda: صِرَٰطَ (1:7:1)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.tah` · `b8b7da48c42adcb7`
+
+### Zı
+
+Peltek ve kalın “z”. Zel harfinin kalın olanıdır.
+
+- **Harf:** ظ · kalın
+- **Mahreç:** Dil ucu ile diş uçları
+- **Örnekler:** başta: ظَهْرَكَ (94:3:3) · ortada: يَنظُرُ (78:40:6) · sonda: حَافِظٌ (86:4:6)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.zah` · `13478e893ac9b0c2`
+
+### Ayn
+
+Boğazın ortası sıkılarak çıkan sesli bir harf. Türkçede yoktur.
+
+- **Harf:** ع · ince
+- **Mahreç:** Boğazın ortası
+- **Örnekler:** başta: عِلْمَ (102:5:4) · ortada: بَعْدِ (98:4:8) · sonda: جَمَعَ (104:2:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.ayn` · `825cf605bf9a5b94`
+
+### Gayn
+
+Boğazın ağza yakın yerinden çıkan kalın “ğ”. Türkçedeki yumuşak g gibi kaybolmaz, duyulur.
+
+- **Harf:** غ · kalın
+- **Mahreç:** Boğazın başı
+- **Örnekler:** başta: غَيْرُ (95:6:8) · ortada: فَرَغْتَ (94:7:2) · sonda: بَلَغَ (46:15:16)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.ghayn` · `356da8ec9faf9dc7`
+
+### Fe
+
+Türkçedeki “f” gibi.
+
+- **Harf:** ف · ince
+- **Mahreç:** Alt dudak ile üst dişler
+- **Örnekler:** başta: فَعَلَ (105:1:4) · ortada: خَفَّتْ (101:8:3) · sonda: سَوْفَ (102:3:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.fa` · `a0c892904b709173`
+
+### Kaf
+
+Dilin kökünden çıkan kalın “k”.
+
+- **Harf:** ق · kalın
+- **Mahreç:** Dil kökü
+- **Örnekler:** başta: قَدَّرَ (87:3:2) · ortada: لَقَدْ (95:4:1) · sonda: خَلَقَ (113:2:4)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.qaf` · `a0758d1e4da5b5e8`
+
+### Kef
+
+İnce “k”; “kâğıt” kelimesinin başındaki sese benzer.
+
+- **Harf:** ك · ince
+- **Mahreç:** Dil kökünün önü
+- **Örnekler:** başta: كَيْفَ (105:1:3) · ortada: لَكُمْ (109:6:1) · sonda: مَلِكِ (114:2:1)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.kaf` · `9dc6e7a2b9ec2e9c`
+
+### Lam
+
+Türkçedeki ince “l” gibi. Yalnızca “Allah” lafzında bazen kalın okunur.
+
+- **Harf:** ل · yerine göre değişir
+- **Mahreç:** Dilin ön kenarı
+- **Örnekler:** başta: لَكُمْ (109:6:1) · ortada: مَلِكِ (114:2:1) · sonda: فَصَلِّ (108:2:1)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.lam` · `44eade2cb1d0d942`
+
+### Mim
+
+Türkçedeki “m” gibi, dudaklar kapanarak.
+
+- **Harf:** م · ince
+- **Mahreç:** İki dudak
+- **Örnekler:** başta: مَلِكِ (114:2:1) · ortada: جَمَعَ (104:2:2) · sonda: وَلَمْ (112:3:3)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.mim` · `2de488b46a88110e`
+
+### Nun
+
+Türkçedeki “n” gibi.
+
+- **Harf:** ن · ince
+- **Mahreç:** Dil ucu: nun
+- **Örnekler:** başta: نَصْرُ (110:1:3) · ortada: عَنْهُ (111:2:3) · sonda: دِينِ (110:2:5)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.nun` · `cbc820d13c6057a2`
+
+### Vav
+
+Dudaklar yuvarlanarak çıkar; İngilizcedeki “w” gibidir. Dişler dudağa değmez, yani Türkçe “v” değildir.
+
+- **Harf:** و · ince
+- **Mahreç:** İki dudak
+- **Örnekler:** başta: وَقَبَ (113:3:5) · ortada: سَوْفَ (102:3:2) · sonda: فَهُوَ (101:7:1)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.waw` · `0801a543f6e23425`
+
+### He
+
+Göğüsten gelen hafif “h”; Türkçedeki “h” gibi.
+
+- **Harf:** ه · ince
+- **Mahreç:** Boğazın dibi
+- **Örnekler:** başta: هَـٰذَا (106:3:3) · ortada: فَهُوَ (101:7:1) · sonda: عَنْهُ (111:2:3)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.ha` · `c813443f7a16aa7b`
+
+### Ye
+
+Türkçedeki “y” gibi. Bu metinde kelime sonunda noktasız yazılır.
+
+- **Harf:** ي · ince
+- **Mahreç:** Dil ortası
+- **Örnekler:** başta: يَلِدْ (112:3:2) · ortada: كَيْفَ (105:1:3) · sonda: يُغْنِى (92:11:2)
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.ya` · `92c0ce569fcdeb5e`
+
+### Hemze
+
+Sesin boğazda bir an kesilmesidir. Tek başına (ء) veya elif, vav, ye üzerinde yazılır.
+
+- **Harf:** ء · ince
+- **Mahreç:** Boğazın dibi
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `letter.hamza` · `c1432d85b339a339`
+
+## Mahreçler
+
+### Ağız ve boğaz boşluğu
+
+Uzatma (med) harfleri buradan çıkar: elif, vav ve ye.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.jawf` · `d9ed7e0abcb74e33`
+
+### Boğazın dibi
+
+Boğazın göğse en yakın yeri: hemze ve he.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.throat-bottom` · `c2880f99bf5db514`
+
+### Boğazın ortası
+
+Ayn ve ha.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.throat-middle` · `0c3e23e06d0c182e`
+
+### Boğazın başı
+
+Boğazın ağza en yakın yeri: gayn ve hı.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.throat-top` · `1d08fa4ddce1d7d8`
+
+### Dil kökü
+
+Dil kökünün en arkası ile karşısındaki üst damak: kaf.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-root-qaf` · `81ab174cd6849393`
+
+### Dil kökünün önü
+
+Kafın çıktığı yerin biraz önü: kef.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-root-kaf` · `bde0f75fb96d2f45`
+
+### Dil ortası
+
+Dilin ortası ile karşısındaki üst damak: cim, şın ve ye.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-middle` · `f46694308f4421f8`
+
+### Dilin yan kenarı
+
+Dilin yan kenarı ile üst azı dişleri: dad.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-side` · `e8c27bd5d0b00ccd`
+
+### Dilin ön kenarı
+
+Dilin ön yan kenarı ucuna kadar, üst ön dişlerin etlerine değerek: lam.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-edge-lam` · `a49172c12b7f80ea`
+
+### Dil ucu: nun
+
+Dilin ucu ile üst ön dişlerin etleri, lamın çıktığı yerin biraz altı: nun.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-tip-nun` · `caa8e512333dfff9`
+
+### Dil ucu: ra
+
+Nunun çıktığı yere yakın, dil ucunun biraz üstü: ra.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-tip-ra` · `6e025100b5d8a569`
+
+### Dil ucu ile diş dipleri
+
+Dilin ucu ile üst ön dişlerin dibi: tı, dal ve te.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-tip-gums` · `b5fad779630d5ff7`
+
+### Dil ucu ile ön dişler
+
+Dilin ucu alt ön dişlerin üstüne yaklaşır, ses araya sıkışarak çıkar: sad, ze ve sin.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-tip-whistle` · `54d36da63ee6bba5`
+
+### Dil ucu ile diş uçları
+
+Dilin ucu ile üst ön dişlerin uçları: zı, zel ve peltek se.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.tongue-tip-teeth` · `2395463c1bf16d3e`
+
+### Alt dudak ile üst dişler
+
+Alt dudağın içi ile üst ön dişlerin uçları: fe.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.lip-teeth` · `bc9e3ec1ef3245ff`
+
+### İki dudak
+
+Be ve mim dudaklar kapanarak, vav dudaklar yuvarlanarak çıkar.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.lips` · `011e25db3026b985`
+
+### Geniz
+
+Harf değil, ses çıkar: gunne. Mim ve nunda duyulur.
+
+- **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü
+- **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
+- `makhraj.nasal` · `9172f0af45a33296`
