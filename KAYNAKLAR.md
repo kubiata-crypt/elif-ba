@@ -71,6 +71,8 @@ Okuyanın ve denetleyenin adı `content/src/main/assets/audio/recordings.json` d
 
 | Kaynak | Adres | Etiketteki lisans | Atıf | Ticari | Çevrimdışı dağıtım | Engel |
 |---|---|---|---|---|---|---|
+| Harf adları (28), Lingua Libre | https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-ara | AlNatiq: CC0; Rashed Aljahdali (ز ظ): CC BY 4.0; Zinou2go (ب د و): CC BY-SA 3.0 | CC0 dışındakilerde zorunlu | Evet | Evet; CC BY-SA kesiti aynı lisansla | Hoca dinlemedi. Lisanslar 25.12.2026'da Commons'tan tek tek okundu; konuşan ve yükleyen aynı kişi |
+| Harf adları (29), Ruaa Ghareeb | https://commons.wikimedia.org/wiki/File:Bapron.wav ve aynı yükleyenin öbür dosyaları | CC BY-SA 4.0 | Zorunlu | Evet | Evet; aynı lisansla | Hoca dinlemedi; ض/ظ ve ح/ه dosyalarının hangi harfe ait olduğu belirsiz |
 | Mahreç sesleri | https://archive.org/details/tajweed_AEAE | CC0 | Gerekmez | Evet | Evet | Dinlenmedi; hak sahipliği ve okuyucu belirsiz |
 | The Arabic Alphabet 2 | https://archive.org/details/TheArabicAlphabet2_201603 | CC0 | Gerekmez | Evet | Evet | Dinlenmedi; tek parça kayıt |
 | Commons kısa sureler | https://commons.wikimedia.org | Dosyaya göre CC0 veya CC BY-SA 4.0 | Dosyaya göre | Evet | Evet | Okuyucu doğrulanmış bir kâri değil |
@@ -83,4 +85,5 @@ Okuyanın ve denetleyenin adı `content/src/main/assets/audio/recordings.json` d
 | QuranicAudio | Yalnızca kişisel kullanım izni |
 | EveryAyah | Lisans koşulları doğrulanamadı |
 | Kral Fahd Kompleksi yazı tipleri ve metni | Çoğaltma için yazılı izin gerektiği görünüyor; metin yalnızca karşılaştırmada kullanıldı, depoda yoktur |
+| Kaide-i Nuraniyye, Alaa Masri (github.com/tahaaljabre/qaida-noorania-audio) | Belgesinde serbest lisanslı olmadığı ve okuyanın izni gerektiği yazıyor |
 | Yapay ses | Harf ve Kur'an telaffuzunda güvenilir değil |
