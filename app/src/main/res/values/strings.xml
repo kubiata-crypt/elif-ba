@@ -10,7 +10,6 @@
     <string name="section_language">Language</string>
     <string name="section_settings">Settings</string>
     <string name="section_preparing">This section is being prepared.</string>
-    <string name="back">Back</string>
     <string name="language_system">Phone language</string>
     <string name="theme_title">Appearance</string>
     <string name="theme_system">Same as phone</string>
@@ -23,4 +22,5 @@
     <string name="sources_title">Sources and licences</string>
     <string name="quran_text_source">Quran text: Tanzil Project</string>
     <string name="license_text">Apache 2.0 licence text</string>
+    <string name="ofl_text">OFL 1.1 licence text</string>
 </resources>

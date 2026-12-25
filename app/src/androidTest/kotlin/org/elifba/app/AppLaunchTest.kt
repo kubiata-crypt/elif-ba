@@ -18,6 +18,8 @@ import androidx.compose.ui.test.tryPerformAccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import org.elifba.content.QuranText
+import org.elifba.core.ui.R as CoreUiR
+import org.elifba.feature.letters.R as LettersR
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -38,8 +40,9 @@ class AppLaunchTest {
     fun everySectionOpensAndReturnsHome() {
         for (section in Section.entries) {
             open(section.title)
-            compose.onNodeWithContentDescription(text(R.string.back)).performClick()
-            compose.onNodeWithText(text(R.string.app_name)).assertIsDisplayed()
+            compose.onNodeWithContentDescription(text(CoreUiR.string.back)).performClick()
+            // Ana ekran kaldığı yerde açılır; başlık yukarıda kalmış olabilir.
+            compose.onNodeWithText(text(R.string.app_name)).performScrollTo().assertIsDisplayed()
         }
     }
 
@@ -64,10 +67,26 @@ class AppLaunchTest {
         compose.onRoot().tryPerformAccessibilityChecks()
         open(R.string.section_language)
         compose.onRoot().tryPerformAccessibilityChecks()
-        compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+        compose.onNodeWithContentDescription(text(CoreUiR.string.back)).performClick()
         open(R.string.section_settings)
         compose.onRoot().tryPerformAccessibilityChecks()
         open(R.string.sources_title)
+        compose.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    @Test
+    fun letterPageShowsShapesAndNextLetter() {
+        openFirstLetter()
+        compose.onNodeWithText(text(LettersR.string.next_letter)).performScrollTo().performClick()
+        compose.onAllNodesWithText("ب")[0].assertIsDisplayed()
+        compose.onNodeWithText(text(LettersR.string.shape_middle), substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 34)
+    fun letterScreensPassAccessibilityChecks() {
+        compose.enableAccessibilityChecks()
+        openFirstLetter()
         compose.onRoot().tryPerformAccessibilityChecks()
     }
 
@@ -83,6 +102,16 @@ class AppLaunchTest {
             PackageManager.PERMISSION_DENIED,
             compose.activity.checkSelfPermission(Manifest.permission.INTERNET),
         )
+    }
+
+    /** İçerik dosyaları arka planda okunur. */
+    private fun openFirstLetter() {
+        open(R.string.section_letters)
+        compose.waitUntil(timeoutMillis = 30_000) {
+            compose.onAllNodesWithText("ا").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onRoot().tryPerformAccessibilityChecks()
+        compose.onNodeWithText("ا").performClick()
     }
 
     private fun open(@StringRes title: Int) {

@@ -10,7 +10,6 @@
     <string name="section_language">Dil seçimi</string>
     <string name="section_settings">Ayarlar</string>
     <string name="section_preparing">Bu bölüm hazırlanıyor.</string>
-    <string name="back">Geri</string>
     <string name="language_system">Telefonun dili</string>
     <string name="theme_title">Görünüm</string>
     <string name="theme_system">Telefonla aynı</string>
@@ -23,4 +22,5 @@
     <string name="sources_title">Kaynaklar ve lisanslar</string>
     <string name="quran_text_source">Kur\'an metni: Tanzil Project</string>
     <string name="license_text">Apache 2.0 lisans metni</string>
+    <string name="ofl_text">OFL 1.1 lisans metni</string>
 </resources>

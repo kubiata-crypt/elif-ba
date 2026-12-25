@@ -10,7 +10,6 @@
     <string name="section_language">اللغة</string>
     <string name="section_settings">الإعدادات</string>
     <string name="section_preparing">هذا القسم قيد الإعداد.</string>
-    <string name="back">رجوع</string>
     <string name="language_system">لغة الهاتف</string>
     <string name="theme_title">المظهر</string>
     <string name="theme_system">مثل الهاتف</string>
@@ -23,4 +22,5 @@
     <string name="sources_title">المصادر والتراخيص</string>
     <string name="quran_text_source">نص القرآن: مشروع تنزيل</string>
     <string name="license_text">نص ترخيص Apache 2.0</string>
+    <string name="ofl_text">نص ترخيص OFL 1.1</string>
 </resources>

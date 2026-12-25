@@ -732,10 +732,10 @@ Tek başına ses vermez. Önündeki üstünlü harfi uzatır: “â”.
 
 - **Harf:** ا · ince
 - **Mahreç:** Ağız ve boğaz boşluğu
-- **Örnekler:** ortada: كَانَ (110:3:6) · sonda: إِذَا (113:3:4)
+- **Örnekler:** ortada: كَانَ (110:3:6) · sonda: لَهَا (99:3:4)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.alif` · `2ec8964e64f928d3`
+- `letter.alif` · `534de5e765256a28`
 
 ### Be
 
@@ -743,10 +743,10 @@ Türkçedeki “b” gibi, dudaklar kapanıp açılarak.
 
 - **Harf:** ب · ince
 - **Mahreç:** İki dudak
-- **Örnekler:** başta: بِرَبِّ (114:1:3) · ortada: رَبِّكَ (110:3:3) · sonda: وَقَبَ (113:3:5)
+- **Örnekler:** başta: بِرَبِّ (114:1:3) · ortada: حَبْلٌ (111:5:3) · sonda: وَقَبَ (113:3:5)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.ba` · `1217e318bba1211c`
+- `letter.ba` · `1f9e5f7c633f93d1`
 
 ### Te
 
@@ -754,10 +754,10 @@ Türkçedeki “t” gibi, ince.
 
 - **Harf:** ت · ince
 - **Mahreç:** Dil ucu ile diş dipleri
-- **Örnekler:** başta: تَطَّلِعُ (104:7:2) · ortada: كِتَـٰبَ (83:7:3) · sonda: ذَاتَ (111:3:3)
+- **Örnekler:** başta: تَطَّلِعُ (104:7:2) · ortada: كِتَـٰبَ (83:7:3) · sonda: أَنتَ (88:21:3)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.ta` · `7d24d6e8d638bf9c`
+- `letter.ta` · `23c4f712e8b312e8`
 
 ### Se
 
@@ -765,10 +765,10 @@ Peltek “s”. Dilin ucu üst ön dişlerin ucuna hafifçe değer; İngilizce �
 
 - **Harf:** ث · ince
 - **Mahreç:** Dil ucu ile diş uçları
-- **Örnekler:** başta: ثَمُودُ (91:11:2) · ortada: بُعْثِرَ (100:9:4) · sonda: فَحَدِّثْ (93:11:4)
+- **Örnekler:** başta: ثَمُودُ (91:11:2) · ortada: بُعْثِرَ (100:9:4) · sonda: حَدِيثُ (88:1:3)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.tha` · `605291c569478bec`
+- `letter.tha` · `771f7028f2d020a2`
 
 ### Cim
 
@@ -776,10 +776,10 @@ Türkçedeki “c” gibi.
 
 - **Harf:** ج · ince
 - **Mahreç:** Dil ortası
-- **Örnekler:** başta: جَآءَ (110:1:2) · ortada: وَجْهِ (92:20:3) · sonda: أَخْرَجَ (87:4:2)
+- **Örnekler:** başta: جَآءَ (110:1:2) · ortada: يَجْعَلْ (105:2:2) · sonda: يَلِجُ (57:4:15)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.jim` · `209224a96b533a56`
+- `letter.jim` · `40047ff753ef49e0`
 
 ### Ha
 
@@ -787,10 +787,10 @@ Boğazın ortasından, nefes sıkıştırılarak çıkan hırıltısız “h”.
 
 - **Harf:** ح · ince
 - **Mahreç:** Boğazın ortası
-- **Örnekler:** başta: حَبْلٌ (111:5:3) · ortada: أَحَدٌ (112:1:4) · sonda: فَسَبِّحْ (110:3:1)
+- **Örnekler:** başta: حَبْلٌ (111:5:3) · ortada: صُبْحًا (100:3:2) · sonda: فَسَبِّحْ (110:3:1)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.hah` · `b03a3dd497caa33c`
+- `letter.hah` · `4313f830021707bb`
 
 ### Hı
 
@@ -820,10 +820,10 @@ Peltek “z”. Dilin ucu üst ön dişlerin ucuna değer; İngilizce “this”
 
 - **Harf:** ذ · ince
 - **Mahreç:** Dil ucu ile diş uçları
-- **Örnekler:** başta: ذَٰلِكَ (100:7:3) · ortada: هَـٰذَا (106:3:3) · sonda: أَعُوذُ (114:1:2)
+- **Örnekler:** başta: ذَٰلِكَ (100:7:3) · ortada: هَـٰذَا (106:3:3) · sonda: يَوْمَئِذٍ (102:8:3)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.dhal` · `8ff74ff8392a9477`
+- `letter.dhal` · `7e1db945aae32059`
 
 ### Ra
 
@@ -842,10 +842,10 @@ Türkçedeki “z” gibi, ince.
 
 - **Harf:** ز · ince
 - **Mahreç:** Dil ucu ile ön dişler
-- **Örnekler:** başta: زُلْزِلَتِ (99:1:2) · ortada: تَنَزَّلُ (97:4:1) · sonda: فَازَ (33:71:12)
+- **Örnekler:** başta: زُلْزِلَتِ (99:1:2) · ortada: تَنَزَّلُ (97:4:1) · sonda: عَزِيزٌ (58:21:9)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.zay` · `01368063c4c3bdc6`
+- `letter.zay` · `43c55590ef2f0ec7`
 
 ### Sin
 
@@ -886,10 +886,10 @@ Dilin yan kenarı üst azı dişlerine dayanarak çıkan kalın ses. Türkçede 
 
 - **Harf:** ض · kalın
 - **Mahreç:** Dilin yan kenarı
-- **Örnekler:** başta: ضَآلًّا (93:7:2) · ortada: يَرْضَىٰ (92:21:2) · sonda: أَنقَضَ (94:3:2)
+- **Örnekler:** başta: ضَآلًّا (93:7:2) · ortada: تَضْلِيلٍ (105:2:5) · sonda: أَنقَضَ (94:3:2)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.dad` · `3ecd3aaf624f0741`
+- `letter.dad` · `90938621a876db5f`
 
 ### Tı
 
@@ -897,10 +897,10 @@ Kalın “t”. Dilin arkası üst damağa yapışır gibi kalkar.
 
 - **Harf:** ط · kalın
 - **Mahreç:** Dil ucu ile diş dipleri
-- **Örnekler:** başta: طَبَقٍ (84:19:4) · ortada: مَطْلَعِ (97:5:4) · sonda: صِرَٰطَ (1:7:1)
+- **Örnekler:** başta: طَبَقٍ (84:19:4) · ortada: مَطْلَعِ (97:5:4) · sonda: مُحِيطٌ (3:120:21)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.tah` · `b8b7da48c42adcb7`
+- `letter.tah` · `c253a9182f02dc1b`
 
 ### Zı
 
@@ -930,10 +930,10 @@ Boğazın ağza yakın yerinden çıkan kalın “ğ”. Türkçedeki yumuşak g
 
 - **Harf:** غ · kalın
 - **Mahreç:** Boğazın başı
-- **Örnekler:** başta: غَيْرُ (95:6:8) · ortada: فَرَغْتَ (94:7:2) · sonda: بَلَغَ (46:15:16)
+- **Örnekler:** başta: غَيْرُ (95:6:8) · ortada: يُغْنِى (92:11:2) · sonda: بَلَغَ (46:15:16)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.ghayn` · `356da8ec9faf9dc7`
+- `letter.ghayn` · `cdafe1a999c623c1`
 
 ### Fe
 
@@ -941,10 +941,10 @@ Türkçedeki “f” gibi.
 
 - **Harf:** ف · ince
 - **Mahreç:** Alt dudak ile üst dişler
-- **Örnekler:** başta: فَعَلَ (105:1:4) · ortada: خَفَّتْ (101:8:3) · sonda: سَوْفَ (102:3:2)
+- **Örnekler:** başta: فَعَلَ (105:1:4) · ortada: خَفَّتْ (101:8:3) · sonda: كَيْفَ (105:1:3)
 - **Karşılaştırılacak kaynak:** Cezeriyye, harflerin mahreçleri bölümü; Cezeriyye, harflerin sıfatları bölümü
 - **Onay:** ☐ Doğru  ☐ Düzeltilmeli: ……………………
-- `letter.fa` · `a0c892904b709173`
+- `letter.fa` · `a81748765864bbf2`
 
 ### Kaf
 

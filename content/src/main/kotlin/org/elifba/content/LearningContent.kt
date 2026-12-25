@@ -59,7 +59,11 @@ class LearningContent(
             .take(HASH_LENGTH)
     }
 
-    fun isApproved(item: String): Boolean = hash(item) in approvedHashes[item].orEmpty()
+    fun isApproved(item: String): Boolean = item in text.items && hash(item) in approvedHashes[item].orEmpty()
+
+    /** Gösterilebilecek metin; bu dilde yoksa veya onaysızsa ve taslaklar kapalıysa `null`. */
+    fun visibleText(item: String, includeDrafts: Boolean): ItemText? =
+        text.items[item]?.takeIf { includeDrafts || isApproved(item) }
 
     /**
      * Gösterilebilecek dersler. Yayın sürümünde [includeDrafts] `false` olmalıdır: ders metni
@@ -84,9 +88,11 @@ class LearningContent(
         const val ASSET_DIR = "curriculum"
         private const val HASH_LENGTH = 16
 
-        fun parse(curriculumJson: String, textJson: String, approvalsJson: String) = LearningContent(
+        /** [textJson], bu dilde ders metni yoksa `null`. */
+        fun parse(curriculumJson: String, textJson: String?, approvalsJson: String) = LearningContent(
             curriculum = Json.decodeFromString(curriculumJson),
-            text = Json.decodeFromString(textJson),
+            text = textJson?.let { Json.decodeFromString(it) }
+                ?: CurriculumText("", emptyMap(), emptyMap(), emptyMap()),
             approvals = Json.decodeFromString(approvalsJson),
         )
     }

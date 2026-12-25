@@ -1,0 +1,113 @@
+package org.elifba.core.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.times
+
+/** Kur'an metnindeki bütün işaretleri içerir; her cihazda aynı görünür. */
+private val QuranFont = FontFamily(Font(R.font.amiri_quran))
+
+private const val MAX_ARABIC_SCALE = 1.5f
+
+/** Yazı tipindeki harfler taban çizgisinin 0,58 altı ile 1,01 üstü arasındadır. */
+private const val LETTER_LINE_HEIGHT = 1.8f
+
+/** Harekeli Kur'an kelimesi; satır, en yüksek işaret için bile yeterince geniştir. */
+@Composable
+fun ArabicText(text: String, size: Dp, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = arabicStyle(size))
+}
+
+/** Harekesiz tek harf; harekeler için ayrılan üst boşluk kısaltılır. */
+@Composable
+fun LetterText(letter: String, size: Dp, modifier: Modifier = Modifier) {
+    val style = arabicStyle(size).copy(
+        lineHeight = LETTER_LINE_HEIGHT.em,
+        lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Bottom, LineHeightStyle.Trim.None),
+    )
+    Text(letter, modifier, style = style)
+}
+
+/**
+ * [size] baştan büyüktür; yazı boyutu ayarıyla en çok bir buçuk kat büyür ki kelime
+ * ekrana sığsın.
+ */
+@Composable
+private fun arabicStyle(size: Dp): TextStyle {
+    val density = LocalDensity.current
+    return TextStyle(
+        fontFamily = QuranFont,
+        fontSize = with(density) { (fontScale.coerceIn(1f, MAX_ARABIC_SCALE) * size).toSp() },
+        textAlign = TextAlign.Center,
+        textDirection = TextDirection.Rtl,
+        // Ekran okuyucu Arapça sesiyle okusun.
+        localeList = LocaleList("ar"),
+    )
+}
+
+/** [name], bu dilde harf adı yoksa `null`. */
+data class LetterTile(val id: String, val char: String, val name: String?)
+
+/** Harfler, dil ne olursa olsun alfabedeki gibi sağdan sola dizilir. */
+@Composable
+fun LetterGrid(letters: List<LetterTile>, onOpen: (String) -> Unit) {
+    BoxWithConstraints {
+        val columns = (maxWidth / (76.dp * LocalDensity.current.fontScale)).toInt().coerceIn(2, 6)
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (row in letters.chunked(columns)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (letter in row) Tile(letter, onOpen, Modifier.weight(1f))
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Tile(letter: LetterTile, onOpen: (String) -> Unit, modifier: Modifier) {
+    Surface(
+        onClick = { onOpen(letter.id) },
+        modifier = modifier.semantics { role = Role.Button },
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            LetterText(letter.char, 40.dp)
+            if (letter.name != null) Text(letter.name, style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}

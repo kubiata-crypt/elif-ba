@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import org.elifba.core.ui.Screen
 
 // Adı gezinme adresinde saklandığı için küçültmede değişmemeli.
 @Keep

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Zurück</string>
+    <string name="draft_notice">Entwurf: noch nicht von einer Koranlehrkraft geprüft.</string>
+    <string name="content_preparing">Erklärungen in dieser Sprache sind in Vorbereitung.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letters_title">Буквы</string>
+    <string name="shapes_title">Написание</string>
+    <string name="shape_isolated">Отдельно</string>
+    <string name="shape_start">В начале</string>
+    <string name="shape_middle">В середине</string>
+    <string name="shape_end">В конце</string>
+    <string name="makhraj_title">Место произношения</string>
+    <string name="previous_letter">Предыдущая буква</string>
+    <string name="next_letter">Следующая буква</string>
+</resources>

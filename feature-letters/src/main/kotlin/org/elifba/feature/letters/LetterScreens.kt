@@ -1,0 +1,117 @@
+package org.elifba.feature.letters
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import org.elifba.content.ContentLibrary
+import org.elifba.content.Letter
+import org.elifba.core.ui.ArabicText
+import org.elifba.core.ui.BodyText
+import org.elifba.core.ui.DraftNotice
+import org.elifba.core.ui.Heading
+import org.elifba.core.ui.LetterGrid
+import org.elifba.core.ui.LetterText
+import org.elifba.core.ui.LetterTile
+import org.elifba.core.ui.R as CoreUiR
+import org.elifba.core.ui.Screen
+
+/** Harfler ekranındaki ve derslerdeki harf düğmesi. */
+fun ContentLibrary.tile(letter: Letter) = LetterTile(letter.id, letter.char, text("letter.${letter.id}")?.title)
+
+@Composable
+fun LettersScreen(content: ContentLibrary, onOpen: (String) -> Unit, onBack: () -> Unit) {
+    Screen(title = stringResource(R.string.letters_title), onBack = onBack) {
+        LetterGrid(content.letters.map(content::tile), onOpen)
+    }
+}
+
+@Composable
+fun LetterScreen(content: ContentLibrary, letterId: String, onOpen: (String) -> Unit, onBack: () -> Unit) {
+    val index = content.letters.indexOfFirst { it.id == letterId }
+    val letter = content.letters[index]
+    val item = "letter.${letter.id}"
+    val text = content.text(item)
+
+    Screen(title = text?.title ?: letter.char, onBack = onBack) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.primary,
+        ) {
+            LetterText(letter.char, 112.dp, Modifier.padding(bottom = 24.dp))
+        }
+        if (text == null) {
+            BodyText(stringResource(CoreUiR.string.content_preparing))
+        } else {
+            if (content.isDraft(item)) DraftNotice()
+            text.body.forEach { BodyText(it) }
+        }
+
+        Heading(stringResource(R.string.shapes_title))
+        if (shapesOf(letter).isEmpty()) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                HAMZA_SHAPES.forEach { LetterText(it, 48.dp) }
+            }
+        }
+        for (shape in shapesOf(letter)) {
+            // Örneğin kurala uyduğu, harfin metniyle birlikte onaylanır.
+            ShapeCard(shape, word = shape.example?.takeIf { text != null }?.let(content::words))
+        }
+
+        content.text("makhraj.${letter.makhraj}")?.let { makhraj ->
+            Heading(stringResource(R.string.makhraj_title))
+            Text(makhraj.title, style = MaterialTheme.typography.titleMedium)
+            makhraj.body.forEach { BodyText(it) }
+        }
+
+        content.letters.getOrNull(index + 1)?.let { next ->
+            Button(onClick = { onOpen(next.id) }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
+                ButtonText(stringResource(R.string.next_letter))
+            }
+        }
+        content.letters.getOrNull(index - 1)?.let { previous ->
+            OutlinedButton(onClick = { onOpen(previous.id) }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
+                ButtonText(stringResource(R.string.previous_letter))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ButtonText(text: String) {
+    Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+}
+
+@Composable
+private fun ShapeCard(shape: LetterShape, word: String?) {
+    Surface(
+        // Ekran okuyucu yeri, şekli ve örneği birlikte okur.
+        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Text(stringResource(shape.label), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                LetterText(shape.text, 48.dp, Modifier.weight(1f))
+                if (word != null) ArabicText(word, 36.dp, Modifier.weight(2f))
+            }
+        }
+    }
+}

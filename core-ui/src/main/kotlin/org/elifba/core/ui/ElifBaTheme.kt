@@ -23,6 +23,8 @@ private val LightColors = lightColorScheme(
     onSurface = Color(0xFF1A1C1A),
     surfaceContainer = Color(0xFFE6EFEA),
     onSurfaceVariant = Color(0xFF404945),
+    tertiaryContainer = Color(0xFFFFE9B8),
+    onTertiaryContainer = Color(0xFF3D2E00),
 )
 
 private val DarkColors = darkColorScheme(
@@ -34,6 +36,8 @@ private val DarkColors = darkColorScheme(
     onSurface = Color(0xFFE2E3DF),
     surfaceContainer = Color(0xFF1E2A25),
     onSurfaceVariant = Color(0xFFC0C9C4),
+    tertiaryContainer = Color(0xFF4A3A12),
+    onTertiaryContainer = Color(0xFFFFE9B8),
 )
 
 // Çocuklar ve yaşlılar için Material varsayılanlarından büyük.

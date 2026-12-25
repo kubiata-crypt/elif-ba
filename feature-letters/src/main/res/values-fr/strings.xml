@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letters_title">Lettres</string>
+    <string name="shapes_title">Formes</string>
+    <string name="shape_isolated">Isolée</string>
+    <string name="shape_start">Au début</string>
+    <string name="shape_middle">Au milieu</string>
+    <string name="shape_end">À la fin</string>
+    <string name="makhraj_title">Point d\'articulation</string>
+    <string name="previous_letter">Lettre précédente</string>
+    <string name="next_letter">Lettre suivante</string>
+</resources>

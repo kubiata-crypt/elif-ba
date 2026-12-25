@@ -7,4 +7,5 @@ dependencies {
     implementation(project(":core-data"))
     implementation(project(":core-audio"))
     implementation(project(":content"))
+    implementation(project(":feature-letters"))
 }

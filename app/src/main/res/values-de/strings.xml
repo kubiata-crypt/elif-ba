@@ -10,7 +10,6 @@
     <string name="section_language">Sprache</string>
     <string name="section_settings">Einstellungen</string>
     <string name="section_preparing">Dieser Bereich wird vorbereitet.</string>
-    <string name="back">Zurück</string>
     <string name="language_system">Sprache des Telefons</string>
     <string name="theme_title">Darstellung</string>
     <string name="theme_system">Wie das Telefon</string>
@@ -23,4 +22,5 @@
     <string name="sources_title">Quellen und Lizenzen</string>
     <string name="quran_text_source">Korantext: Tanzil Project</string>
     <string name="license_text">Lizenztext Apache 2.0</string>
+    <string name="ofl_text">Lizenztext OFL 1.1</string>
 </resources>

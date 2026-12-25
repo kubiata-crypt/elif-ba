@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+    <string name="draft_notice">Черновик: ещё не проверено преподавателем Корана.</string>
+    <string name="content_preparing">Объяснения на этом языке готовятся.</string>
+</resources>

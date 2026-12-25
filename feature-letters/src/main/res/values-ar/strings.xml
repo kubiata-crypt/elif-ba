@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letters_title">الحروف</string>
+    <string name="shapes_title">أشكال الحرف</string>
+    <string name="shape_isolated">منفردًا</string>
+    <string name="shape_start">في أول الكلمة</string>
+    <string name="shape_middle">في وسط الكلمة</string>
+    <string name="shape_end">في آخر الكلمة</string>
+    <string name="makhraj_title">مخرج الحرف</string>
+    <string name="previous_letter">الحرف السابق</string>
+    <string name="next_letter">الحرف التالي</string>
+</resources>

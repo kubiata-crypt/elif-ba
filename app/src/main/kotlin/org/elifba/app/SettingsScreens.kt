@@ -1,16 +1,15 @@
 package org.elifba.app
 
-import androidx.compose.foundation.clickable
+import androidx.annotation.Keep
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -22,16 +21,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.elifba.core.data.Settings
 import org.elifba.core.data.TextSize
 import org.elifba.core.data.ThemeChoice
+import org.elifba.core.ui.BodyText
+import org.elifba.core.ui.Heading
+import org.elifba.core.ui.LinkRow
+import org.elifba.core.ui.Screen
 
 @Composable
 fun LanguageScreen(onBack: () -> Unit) {
@@ -77,8 +77,15 @@ fun SettingsScreen(
                 Choice(stringResource(label), settings.theme == theme) { onThemeChange(theme) }
             }
         }
-        LinkRow(stringResource(R.string.sources_title), detail = null, onClick = onOpenSources)
+        LinkRow(stringResource(R.string.sources_title), onClick = onOpenSources)
     }
+}
+
+// Adı gezinme adresinde saklandığı için küçültmede değişmemeli.
+@Keep
+enum class License(@param:StringRes val title: Int, val asset: String) {
+    APACHE(R.string.license_text, "licenses/apache-2.0.txt"),
+    OFL(R.string.ofl_text, "licenses/ofl-1.1.txt"),
 }
 
 private data class Source(val name: String, val license: String, val url: String)
@@ -88,11 +95,11 @@ private val SOFTWARE_SOURCES = listOf(
     Source("AndroidX, Jetpack Compose", "Apache 2.0", "https://developer.android.com/jetpack/androidx"),
     Source("Kotlin", "Apache 2.0", "https://kotlinlang.org"),
     Source("Material Symbols", "Apache 2.0", "https://fonts.google.com/icons"),
-    Source("Amiri", "SIL Open Font License 1.1", "https://github.com/aliftype/amiri"),
+    Source("Amiri, Amiri Quran", "SIL Open Font License 1.1", "https://github.com/aliftype/amiri"),
 )
 
 @Composable
-fun SourcesScreen(onOpenLicense: () -> Unit, onBack: () -> Unit) {
+fun SourcesScreen(onOpenLicense: (License) -> Unit, onBack: () -> Unit) {
     // Tanzil'in kullanım koşulu: kaynak ve bağlantı uygulamada görünmeli.
     val quran = Source(
         stringResource(R.string.quran_text_source),
@@ -103,7 +110,7 @@ fun SourcesScreen(onOpenLicense: () -> Unit, onBack: () -> Unit) {
     Screen(title = stringResource(R.string.sources_title), onBack = onBack) {
         Column {
             for (source in listOf(quran) + SOFTWARE_SOURCES) {
-                LinkRow(source.name, "${source.license}\n${source.url.removePrefix("https://")}", external = true) {
+                LinkRow(source.name, "${source.license}\n${source.url.removePrefix("https://")}", icon = R.drawable.ic_open_in_new) {
                     try {
                         uriHandler.openUri(source.url)
                     } catch (_: IllegalArgumentException) {
@@ -111,26 +118,22 @@ fun SourcesScreen(onOpenLicense: () -> Unit, onBack: () -> Unit) {
                     }
                 }
             }
-            LinkRow(stringResource(R.string.license_text), detail = null, onClick = onOpenLicense)
+            LinkRow(stringResource(R.string.license_text)) { onOpenLicense(License.APACHE) }
+            LinkRow(stringResource(R.string.ofl_text)) { onOpenLicense(License.OFL) }
         }
     }
 }
 
 @Composable
-fun LicenseScreen(onBack: () -> Unit) {
+fun LicenseScreen(license: License, onBack: () -> Unit) {
     val context = LocalContext.current
-    val text = remember { context.assets.open("licenses/apache-2.0.txt").bufferedReader().use { it.readText() } }
-    Screen(title = stringResource(R.string.license_text), onBack = onBack) {
+    val text = remember { context.assets.open(license.asset).bufferedReader().use { it.readText() } }
+    Screen(title = stringResource(license.title), onBack = onBack) {
         // Lisans İngilizcedir; Arapça ve Urducada da soldan sağa gösterilir.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Text(text.trimIndent(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium)
         }
     }
-}
-
-@Composable
-private fun Heading(text: String) {
-    Text(text, Modifier.padding(top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
 }
 
 @Composable
@@ -146,32 +149,5 @@ private fun Choice(label: String, selected: Boolean, onSelect: () -> Unit) {
     ) {
         RadioButton(selected, onClick = null)
         BodyText(label)
-    }
-}
-
-@Composable
-private fun LinkRow(label: String, detail: String?, external: Boolean = false, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 60.dp)
-            .padding(vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            if (detail != null) {
-                Text(
-                    detail,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        if (external) {
-            Icon(painterResource(R.drawable.ic_open_in_new), contentDescription = null, Modifier.size(28.dp))
-        }
     }
 }

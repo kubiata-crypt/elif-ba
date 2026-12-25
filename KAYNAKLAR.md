@@ -29,7 +29,19 @@ JUnit ve Robolectric yalnızca testlerde kullanılır, APK'ya girmez.
 
 ### Uygulama simgesi
 
-Elif ve be harflerinin çizgileri [Amiri](https://github.com/aliftype/amiri) yazı tipinden (SIL OFL 1.1) alındı. Yazı tipinin kendisi henüz APK'da yoktur.
+Elif ve be harflerinin çizgileri [Amiri](https://github.com/aliftype/amiri) yazı tipinden (SIL OFL 1.1) alındı.
+
+### Amiri Quran yazı tipi (1.003)
+
+| | |
+|---|---|
+| Adres | https://github.com/aliftype/amiri |
+| Dosya | `core-ui/src/main/res/font/amiri_quran.ttf`, 1.003 sürümünden değiştirilmeden |
+| Lisans | SIL Open Font License 1.1 |
+| Atıf | Lisans metni uygulamada görünür |
+| Ticari kullanım | Evet; yazı tipi tek başına satılamaz |
+| Çevrimdışı dağıtım | Evet |
+| Denetim | Kur'an metnindeki bütün karakterleri içerir |
 
 ### Ders metinleri
 
@@ -46,7 +58,6 @@ Tecvid ve mahreç metinlerinin yanında, uzmanın karşılaştıracağı klasik 
 
 | Kaynak | Adres | Lisans | Atıf | Ticari | Çevrimdışı dağıtım |
 |---|---|---|---|---|---|
-| Amiri Quran yazı tipi | https://github.com/aliftype/amiri | SIL OFL 1.1 | Lisans metni | Evet, tek başına satılamaz | Evet |
 | Scheherazade New yazı tipi | https://software.sil.org/scheherazade/ | SIL OFL 1.1 | Lisans metni | Evet, tek başına satılamaz | Evet |
 | Noto yazı tipleri | https://github.com/notofonts | SIL OFL 1.1 | Lisans metni | Evet, tek başına satılamaz | Evet |
 | quran-tajweed işaretleri | https://github.com/cpfair/quran-tajweed | CC BY 4.0 | Zorunlu | Evet | Evet; bakımı bırakılmış, uzman kontrolü şart |

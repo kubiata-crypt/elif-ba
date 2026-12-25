@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Geri</string>
+    <string name="draft_notice">Taslak: Kur\'an hocası henüz kontrol etmedi.</string>
+    <string name="content_preparing">Bu dildeki anlatımlar hazırlanıyor.</string>
+</resources>

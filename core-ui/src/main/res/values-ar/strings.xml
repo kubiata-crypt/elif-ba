@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+    <string name="draft_notice">مسودة: لم يراجعها معلّم القرآن بعد.</string>
+    <string name="content_preparing">الشروح بهذه اللغة قيد الإعداد.</string>
+</resources>

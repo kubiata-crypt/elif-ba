@@ -3,7 +3,7 @@
 Kur'an okumayı öğreten ücretsiz, reklamsız ve çevrimdışı Android uygulaması.
 Hesap istemez; ilerleme yalnızca cihazda saklanır.
 
-**Durum:** 4. aşama (ana ekran). Ana ekran, dil seçimi ve ayarlar çalışır. Ders içeriği uzman onayı bekliyor; ders ekranları henüz yok.
+**Durum:** 5. aşama (harf eğitimi). 29 harfin sayfası ve ilk iki seviyenin dersleri çalışır. Ders metinleri yalnızca Türkçedir ve uzman onayı bekler; onaysız metin yayın sürümünde görünmez. Ses ve testler henüz yok.
 
 ## Derleme
 
@@ -28,7 +28,7 @@ GitHub her gönderimde APK'yı derler: **Actions → son çalışma → Artifact
 | `content` | Ders içeriği ve Kur'an metni |
 | `feature-*` | Dersler, harfler, testler, ilerleme ekranları |
 
-`core-audio` ve `feature-*` modülleri şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
+`core-audio`, `feature-quiz` ve `feature-progress` modülleri şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
 
 ## Ders içeriği
 

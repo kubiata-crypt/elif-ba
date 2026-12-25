@@ -10,7 +10,6 @@
     <string name="section_language">Язык</string>
     <string name="section_settings">Настройки</string>
     <string name="section_preparing">Этот раздел готовится.</string>
-    <string name="back">Назад</string>
     <string name="language_system">Язык телефона</string>
     <string name="theme_title">Оформление</string>
     <string name="theme_system">Как на телефоне</string>
@@ -23,4 +22,5 @@
     <string name="sources_title">Источники и лицензии</string>
     <string name="quran_text_source">Текст Корана: Tanzil Project</string>
     <string name="license_text">Текст лицензии Apache 2.0</string>
+    <string name="ofl_text">Текст лицензии OFL 1.1</string>
 </resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Atrás</string>
+    <string name="draft_notice">Borrador: aún no revisado por un profesor de Corán.</string>
+    <string name="content_preparing">Las explicaciones en este idioma están en preparación.</string>
+</resources>

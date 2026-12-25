@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+    <string name="draft_notice">Draft: not yet checked by a Quran teacher.</string>
+    <string name="content_preparing">Explanations in this language are being prepared.</string>
+</resources>

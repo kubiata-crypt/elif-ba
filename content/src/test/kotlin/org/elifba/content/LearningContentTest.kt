@@ -66,6 +66,38 @@ class LearningContentTest {
         }
     }
 
+    /** Harfin yanında gösterilen bitişik şekil, örnek kelimede de görünmeli. */
+    @Test
+    fun letterExamplesShowTheJoinedShape() {
+        val nonConnecting = "\u0621\u0622\u0623\u0624\u0625\u0627\u0629\u062F\u0630\u0631\u0632\u0648\u0671"
+        for (letter in curriculum.letters) {
+            for (ref in listOfNotNull(letter.middle, letter.end)) {
+                val word = quran.words(WordRef.parse(ref)).single()
+                    .filter { it in '\u0621'..'\u064A' && it != '\u0640' || it == '\u0671' }
+                val joined = word.indices.drop(1).any { i ->
+                    letters(word[i].toString()).first() == letter.char.single() &&
+                        word[i - 1] !in nonConnecting && (ref != letter.end || i == word.lastIndex)
+                }
+                assertTrue("${letter.id} $ref $word", joined)
+            }
+        }
+    }
+
+    @Test
+    fun draftsAreHiddenUnlessAskedFor() {
+        assertEquals("Be", content.visibleText("letter.ba", includeDrafts = true)?.title)
+        val unapproved = LearningContent(curriculum, content.text, emptyList())
+        assertEquals(null, unapproved.visibleText("letter.ba", includeDrafts = false))
+    }
+
+    @Test
+    fun languageWithoutTextShowsNoText() {
+        val untranslated = LearningContent.parse(File(dir, "curriculum.json").readText(), null, "[]")
+        assertEquals(29, untranslated.curriculum.letters.size)
+        assertEquals(null, untranslated.visibleText("letter.ba", includeDrafts = true))
+        assertEquals(emptyList<Level>(), untranslated.levels(includeDrafts = false))
+    }
+
     /** Kolaydan zora: tecvid öncesindeki örneklerde henüz öğretilmemiş işaret bulunmaz. */
     @Test
     fun examplesUseOnlyMarksAlreadyTaught() {

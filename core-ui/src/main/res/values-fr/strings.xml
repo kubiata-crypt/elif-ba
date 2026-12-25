@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Retour</string>
+    <string name="draft_notice">Brouillon : pas encore vérifié par un enseignant du Coran.</string>
+    <string name="content_preparing">Les explications dans cette langue sont en préparation.</string>
+</resources>

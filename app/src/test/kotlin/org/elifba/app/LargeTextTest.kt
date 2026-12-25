@@ -1,6 +1,7 @@
 package org.elifba.app
 
 import android.graphics.Bitmap
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -18,6 +20,10 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
 import java.io.File
+import org.elifba.core.ui.R as CoreUiR
+import org.elifba.feature.lessons.R as LessonsR
+import org.elifba.feature.letters.R as LettersR
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -63,6 +69,57 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
         assertNothingCutOff()
     }
 
+    /** Harf listesinden başlayıp "sonraki harf" ile alfabenin sonuna kadar gider. */
+    @Test
+    fun everyLetterPageIsReadable() {
+        compose.onNodeWithText(title(Section.LETTERS)).performClick()
+        waitFor(LettersR.string.letters_title)
+        assertNothingCutOff()
+        screenshot("harfler")
+
+        compose.onNodeWithText("ا").performClick()
+        val next = compose.activity.getString(LettersR.string.next_letter)
+        var pages = 0
+        do {
+            pages++
+            waitFor(LettersR.string.shapes_title)
+            assertNothingCutOff()
+            if (pages in listOf(2, 14, 29)) screenshot("harf$pages")
+            val hasNext = compose.onAllNodesWithText(next).fetchSemanticsNodes().isNotEmpty()
+            if (hasNext) compose.onNodeWithText(next).performScrollTo().performClick()
+        } while (hasNext)
+        assertEquals(29, pages)
+
+        // Tek geri dokunuşu harf listesine döner.
+        compose.onNodeWithContentDescription(compose.activity.getString(CoreUiR.string.back)).performScrollTo().performClick()
+        compose.onNodeWithText(compose.activity.getString(LettersR.string.letters_title)).assertIsDisplayed()
+    }
+
+    @Test
+    fun everyLessonIsReadable() {
+        compose.onNodeWithText(title(Section.START)).performClick()
+        waitFor(LessonsR.string.lessons_title)
+        assertNothingCutOff()
+        screenshot("dersler")
+        if (language != "tr") {
+            compose.onNodeWithText(compose.activity.getString(CoreUiR.string.content_preparing)).assertIsDisplayed()
+            return
+        }
+
+        compose.onNodeWithText("Başlarken").performClick()
+        val next = compose.activity.getString(LessonsR.string.next_lesson)
+        var pages = 0
+        do {
+            pages++
+            compose.waitForIdle()
+            assertNothingCutOff()
+            if (pages in listOf(2, 18, 19)) screenshot("ders$pages")
+            val hasNext = compose.onAllNodesWithText(next).fetchSemanticsNodes().isNotEmpty()
+            if (hasNext) compose.onNodeWithText(next).performScrollTo().performClick()
+        } while (hasNext)
+        assertEquals(19, pages)
+    }
+
     @Test
     fun darkThemeIsReadable() {
         assumeTrue(language == "tr" && fontScale == 1f)
@@ -73,9 +130,14 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
             compose.onAllNodes(hasText(compose.activity.getString(R.string.theme_dark)) and isSelected())
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithContentDescription(compose.activity.getString(R.string.back)).performScrollTo().performClick()
+        compose.onNodeWithContentDescription(compose.activity.getString(CoreUiR.string.back)).performScrollTo().performClick()
         compose.onNodeWithText(title(Section.START)).assertIsDisplayed()
         screenshot("koyu")
+    }
+
+    /** İçerik dosyaları arka planda okunur. */
+    private fun waitFor(@StringRes text: Int) = compose.waitUntil(timeoutMillis = 10_000) {
+        compose.onAllNodesWithText(compose.activity.getString(text)).fetchSemanticsNodes().isNotEmpty()
     }
 
     private fun title(section: Section) = compose.activity.getString(section.title)

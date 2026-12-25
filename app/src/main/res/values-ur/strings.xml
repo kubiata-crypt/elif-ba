@@ -10,7 +10,6 @@
     <string name="section_language">زبان</string>
     <string name="section_settings">ترتیبات</string>
     <string name="section_preparing">یہ حصہ تیار کیا جا رہا ہے۔</string>
-    <string name="back">واپس</string>
     <string name="language_system">فون کی زبان</string>
     <string name="theme_title">ظاہری شکل</string>
     <string name="theme_system">فون کے مطابق</string>
@@ -23,4 +22,5 @@
     <string name="sources_title">ماخذ اور لائسنس</string>
     <string name="quran_text_source">قرآن کا متن: Tanzil Project</string>
     <string name="license_text">Apache 2.0 لائسنس کا متن</string>
+    <string name="ofl_text">OFL 1.1 لائسنس کا متن</string>
 </resources>

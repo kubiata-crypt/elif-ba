@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="letters_title">Harfler</string>
+    <string name="shapes_title">Yazılışları</string>
+    <string name="shape_isolated">Tek başına</string>
+    <string name="shape_start">Başta</string>
+    <string name="shape_middle">Ortada</string>
+    <string name="shape_end">Sonda</string>
+    <string name="makhraj_title">Çıkış yeri (mahreç)</string>
+    <string name="previous_letter">Önceki harf</string>
+    <string name="next_letter">Sonraki harf</string>
+</resources>
