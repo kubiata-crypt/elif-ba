@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="content_language">fr</string>
     <string name="app_name">Elif Ba</string>
     <string name="section_start">Commencer les leçons</string>
     <string name="section_letters">Apprendre les lettres</string>

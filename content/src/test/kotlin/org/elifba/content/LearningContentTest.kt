@@ -169,13 +169,6 @@ class LearningContentTest {
     }
 
     @Test
-    fun oldIndonesianCodeFindsTheText() {
-        assertEquals("text-id.json", textFile("in"))
-        assertEquals("text-id.json", textFile("id"))
-        assertEquals("text-tr.json", textFile("tr"))
-    }
-
-    @Test
     fun everyLanguageIsComplete() {
         assertEquals(setOf("tr", "en", "ar", "de", "fr", "es", "ru", "id", "ur"), languages.toSet())
         for (language in languages) {

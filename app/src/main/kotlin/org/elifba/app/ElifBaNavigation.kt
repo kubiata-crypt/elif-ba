@@ -5,8 +5,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -243,7 +243,8 @@ fun ElifBaNavigation(
 @Composable
 private fun rememberContent(): ContentLibrary? {
     val app = LocalContext.current.applicationContext as ElifBaApp
-    val language = LocalConfiguration.current.locales[0].language
+    // Telefonun dili uygulamada yoksa dersler de düğmelerle aynı dilde açılsın.
+    val language = stringResource(R.string.content_language)
     val content by produceState<ContentLibrary?>(initialValue = null, language) {
         value = withContext(Dispatchers.IO) { app.content.load(language) }
     }

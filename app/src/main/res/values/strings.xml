@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Ders metinlerinin dosyası: text-<dil>.json. Çevrilmez, bu klasörün dili yazılır. -->
+    <string name="content_language">en</string>
     <string name="app_name">Elif Ba</string>
     <string name="section_start">Start lessons</string>
     <string name="section_letters">Learn the letters</string>

@@ -60,7 +60,7 @@ class ContentRepository(private val assets: AssetManager, val includeDrafts: Boo
     private val quran by lazy { assets.open(QuranText.ASSET_PATH).use(QuranText::parse) }
 
     fun load(language: String): ContentLibrary {
-        val textFile = textFile(language)
+        val textFile = "text-$language.json"
         val hasText = textFile in assets.list(LearningContent.ASSET_DIR).orEmpty()
         val learning = LearningContent.parse(
             curriculumJson = read("curriculum.json"),
@@ -76,6 +76,3 @@ class ContentRepository(private val assets: AssetManager, val includeDrafts: Boo
 
     private fun readAsset(path: String): String = assets.open(path).bufferedReader().use { it.readText() }
 }
-
-/** Eski Android sürümleri Endonezce için "in" kodunu verir. */
-internal fun textFile(language: String) = "text-${if (language == "in") "id" else language}.json"

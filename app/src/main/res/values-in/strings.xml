@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="content_language">id</string>
     <string name="app_name">Elif Ba</string>
     <string name="section_start">Mulai pelajaran</string>
     <string name="section_letters">Belajar huruf</string>

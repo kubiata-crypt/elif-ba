@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="content_language">ur</string>
     <string name="app_name">الف با</string>
     <string name="section_start">اسباق شروع کریں</string>
     <string name="section_letters">حروف سیکھیں</string>
