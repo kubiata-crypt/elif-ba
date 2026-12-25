@@ -12,10 +12,10 @@ from pathlib import Path
 
 # (test, ölçü) -> (hangi değer, üst sınır)
 LIMITS = {
-    ("coldStartNotCompiled", "timeToInitialDisplayMs"): ("median", 4000),
-    ("coldStartWithProfile", "timeToInitialDisplayMs"): ("median", 3000),
-    # Bir ekran karesini hazırlama süresi. 700 ms, gözle görülen takılmadır.
-    ("walkThroughScreens", "frameDurationCpuMs"): ("P99", 700),
+    ("coldStartNotCompiled", "timeToInitialDisplayMs"): ("median", 2500),
+    ("coldStartWithProfile", "timeToInitialDisplayMs"): ("median", 1500),
+    # Bir ekran karesini hazırlama süresi. 300 ms, gözle görülen takılmadır.
+    ("walkThroughScreens", "frameDurationCpuMs"): ("P99", 300),
 }
 
 
