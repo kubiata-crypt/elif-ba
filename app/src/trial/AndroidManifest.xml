@@ -2,8 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <application>
-        <!-- Yalnızca ölçüm sürümünde: hız kaydı alınabilsin. -->
+    <!-- Adı, yayın sürümüyle karışmasın diye her dilde böyledir. -->
+    <application
+        android:label="Elif Ba (deneme)"
+        tools:ignore="HardcodedText"
+        tools:replace="android:label">
+        <!-- Hız kaydı alınabilsin. -->
         <profileable
             android:shell="true"
             tools:targetApi="29" />

@@ -7,7 +7,8 @@ android {
 
     defaultConfig {
         applicationId = "org.elifba.app"
-        versionCode = 1
+        // Yayın akışı her seferinde artan bir sayı verir; küçük sayı büyüğün üzerine kurulamaz.
+        versionCode = providers.gradleProperty("versionCode").getOrElse("1").toInt()
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -22,9 +23,12 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             buildConfigField("boolean", "SHOW_DRAFTS", "false")
         }
-        // Hız ölçümü: yayın sürümüyle aynı derlenir, ama taslak dersler de açılabilir. Dağıtılmaz.
-        create("benchmark") {
+        // Hocanın ve deneyenlerin sürümü, hız ölçümü de bununla yapılır: yayın sürümüyle aynı derlenir,
+        // ama taslak dersler açıktır. Telefonda yayın sürümünden ayrı bir uygulama olarak durur.
+        create("trial") {
             initWith(getByName("release"))
+            applicationIdSuffix = ".deneme"
+            versionNameSuffix = "-deneme"
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += "release"
             buildConfigField("boolean", "SHOW_DRAFTS", "true")

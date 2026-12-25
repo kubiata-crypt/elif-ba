@@ -1,0 +1,61 @@
+name: İmza araçları
+
+# Anahtar betiği yalnızca Windows'ta çalışır; bu yüzden orada, tek kullanımlık bir anahtarla denenir.
+on:
+  push:
+    branches: [main]
+    paths: [tools/anahtar_olustur.ps1, tools/imzala.sh, .github/workflows/signing-test.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  key:
+    name: Windows'ta anahtar oluştur
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Anahtar oluştur
+        shell: powershell # kullanıcının bilgisayarındaki 5.1 sürümü
+        run: |
+          powershell -File tools/anahtar_olustur.ps1 -Klasor "$env:RUNNER_TEMP\anahtar" -Sessiz
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Get-ChildItem "$env:RUNNER_TEMP\anahtar"
+          if (Get-ChildItem Cert:\CurrentUser\My | Where-Object Subject -eq 'CN=Elif Ba') { throw 'Anahtar Windows deposunda kaldı' }
+          $once = Get-FileHash "$env:RUNNER_TEMP\anahtar\elif-ba.pfx"
+          powershell -File tools/anahtar_olustur.ps1 -Klasor "$env:RUNNER_TEMP\anahtar" -Sessiz
+          if ($LASTEXITCODE -eq 0) { throw 'Var olan anahtarın üzerine yazmamalıydı' }
+          if ((Get-FileHash "$env:RUNNER_TEMP\anahtar\elif-ba.pfx").Hash -ne $once.Hash) { throw 'Anahtar değişti' }
+          exit 0
+      # Bu anahtar yalnızca denemedir, hiçbir yayında kullanılmaz.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tek-kullanimlik-anahtar
+          path: ${{ runner.temp }}/anahtar/*.txt
+          retention-days: 1
+
+  sign:
+    name: Yayın APK'sını imzala
+    needs: key
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - run: ./gradlew :app:assembleRelease
+      - name: Anahtarı al, imzala ve denetle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ github.run_id }} -n tek-kullanimlik-anahtar -D "$RUNNER_TEMP/anahtar"
+          ELIFBA_ANAHTAR="$(cat "$RUNNER_TEMP/anahtar/1-ELIFBA_ANAHTAR.txt")"
+          ELIFBA_SIFRE="$(cat "$RUNNER_TEMP/anahtar/2-ELIFBA_SIFRE.txt")"
+          export ELIFBA_ANAHTAR ELIFBA_SIFRE
+          sh tools/imzala.sh app/build/outputs/apk/release/app-release-unsigned.apk imzali.apk

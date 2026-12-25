@@ -5,5 +5,6 @@
 *.ogg binary
 *.mp3 binary
 gradlew.bat text eol=crlf
+*.ps1 text eol=crlf
 # Tanzil koşulu: metin bayt bayt aynı kalmalı.
 content/src/main/assets/quran/*.txt -text

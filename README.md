@@ -5,6 +5,12 @@ Hesap istemez; ilerleme yalnızca cihazda saklanır.
 
 **Durum:** Yedi seviyenin bütün dersleri ve testleri çalışır: harfler, yazılış, harekeler, cezm-şedde-uzatma, kelime okuma, tecvid ve kısa sureler. İlerleme ve günlük hedef yalnızca cihazda tutulur. Ses sistemi hazırdır, hocanın kayıtları beklenir. Ders metinleri dokuz dilde taslaktır ve uzman onayı bekler (`docs/mufredat-inceleme.md`, `docs/inceleme/`); onaysız metin ve kayıt yayın sürümünde yer almaz. Çevrimdışı çalışma ve hız, eski ve yeni sanal telefonda sürekli denenir ([sonuçlar](docs/hiz-olcumleri.md)).
 
+## Belgeler
+
+- [Telefona kurulum](docs/kurulum.md) · [Kullanım kılavuzu](docs/kullanim.md)
+- [APK yayımlamak](docs/yayin.md) · [Gerçek telefonda deneme listesi](docs/telefon-denemesi.md)
+- [Kaynaklar ve lisanslar](KAYNAKLAR.md)
+
 ## Derleme
 
 JDK 21 ve Android SDK gerekir. Android Studio ile açın ya da:
@@ -28,7 +34,7 @@ GitHub her gönderimde APK'yı derler: **Actions → son çalışma → Artifact
 | `content` | Ders içeriği ve Kur'an metni |
 | `feature-*` | Dersler, harfler, testler, ilerleme ekranları |
 
-`feature-quiz` ve `feature-progress` modülleri şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
+`benchmark` modülü hız ölçümüdür, uygulamaya girmez. Ortak derleme ayarları `build-logic/` içindedir.
 
 ## Ders içeriği
 

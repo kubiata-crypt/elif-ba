@@ -1,0 +1,67 @@
+name: APK yayımla
+
+on:
+  workflow_dispatch:
+    inputs:
+      surum:
+        description: "Deneme: taslak dersler görünür. Yayın: yalnızca onaylı dersler."
+        type: choice
+        options: [deneme, yayın]
+        default: deneme
+
+permissions:
+  contents: write
+
+concurrency: yayin
+
+jobs:
+  release:
+    name: Derle, imzala, yayımla
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Onayları denetle
+        if: inputs.surum == 'yayın'
+        run: python3 tools/yayin_denetimi.py
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Test et ve derle
+        env:
+          TYPE: ${{ inputs.surum == 'yayın' && 'Release' || 'Trial' }}
+        run: ./gradlew testDebugUnitTest lintDebug ":app:assemble$TYPE" -PversionCode=${{ github.run_number }}
+      - name: İmzala
+        env:
+          ELIFBA_ANAHTAR: ${{ secrets.ELIFBA_ANAHTAR }}
+          ELIFBA_SIFRE: ${{ secrets.ELIFBA_SIFRE }}
+          APK: ${{ inputs.surum == 'yayın' && 'release/app-release-unsigned.apk' || 'trial/app-trial.apk' }}
+          NAME: ${{ inputs.surum == 'yayın' && 'elif-ba' || 'elif-ba-deneme' }}
+        run: |
+          mkdir cikti
+          sh tools/imzala.sh "app/build/outputs/apk/$APK" "cikti/$NAME.apk"
+          cd cikti && sha256sum *.apk | tee sha256.txt
+      - name: GitHub'da yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIAL: ${{ inputs.surum == 'deneme' }}
+        run: |
+          version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          if [ "$TRIAL" = true ]; then
+            title="Elif Ba deneme $version (${{ github.run_number }})"
+            tag="deneme-${{ github.run_number }}"
+            note='**Deneme sürümü.** Dersler taslaktır, henüz bir Kur’an hocası onaylamadı. Öğrenmek için değil, incelemek ve denemek içindir.'
+            set -- --prerelease
+          else
+            title="Elif Ba $version"
+            tag="v$version"
+            note='Ücretsiz, reklamsız, internetsiz çalışır.'
+            set --
+          fi
+          note="$note
+
+          Kurulum: https://github.com/${{ github.repository }}/blob/main/docs/kurulum.md"
+          gh release create "$tag" cikti/* --target "$GITHUB_SHA" --title "$title" --notes "$note" "$@"

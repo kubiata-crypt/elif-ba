@@ -7,9 +7,9 @@ if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -lt 31 ]; then
     adb root
     adb wait-for-device
 fi
-./gradlew :app:assembleBenchmark :benchmark:assembleBenchmark
-adb install -r -g app/build/outputs/apk/benchmark/app-benchmark.apk
-adb install -r -g benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk
+./gradlew :app:assembleTrial :benchmark:assembleTrial
+adb install -r -g app/build/outputs/apk/trial/app-trial.apk
+adb install -r -g benchmark/build/outputs/apk/trial/benchmark-trial.apk
 
 out=benchmark/build/olcum
 mkdir -p "$out"

@@ -9,7 +9,7 @@ android {
     experimentalProperties["android.experimental.self-instrumenting"] = true
 
     buildTypes {
-        create("benchmark") {
+        create("trial") {
             isDebuggable = true
             matchingFallbacks += "release"
             signingConfig = signingConfigs.getByName("debug")
@@ -18,7 +18,7 @@ android {
 }
 
 androidComponents {
-    beforeVariants { it.enable = it.buildType == "benchmark" }
+    beforeVariants { it.enable = it.buildType == "trial" }
 }
 
 dependencies {

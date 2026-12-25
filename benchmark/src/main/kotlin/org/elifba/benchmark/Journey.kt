@@ -4,7 +4,7 @@ import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
 
-internal const val APP = "org.elifba.app"
+internal const val APP = "org.elifba.app.deneme"
 
 // Ölçüm, dili İngilizce olan öykünücüde yapılır.
 private const val TIMEOUT = 20_000L
