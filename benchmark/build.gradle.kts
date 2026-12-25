@@ -8,10 +8,6 @@ android {
     targetProjectPath = ":app"
     experimentalProperties["android.experimental.self-instrumenting"] = true
 
-    defaultConfig {
-        // Ölçümler gerçek telefon yerine öykünücüde yapılır.
-        testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR"
-    }
     buildTypes {
         create("benchmark") {
             isDebuggable = true
@@ -28,7 +24,6 @@ androidComponents {
 dependencies {
     implementation(libs.androidx.benchmark.macro)
     implementation(libs.androidx.test.junit)
-    implementation(libs.androidx.test.runner)
     implementation(libs.androidx.test.uiautomator)
     implementation(libs.junit)
 }

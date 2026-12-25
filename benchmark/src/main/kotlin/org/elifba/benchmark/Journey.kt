@@ -42,7 +42,7 @@ internal fun MacrobenchmarkScope.walkThroughApp() {
     repeat(2) { back() }
     waitFor(START)
 
-    open("My progress", expect = "Daily goal")
+    open("My progress", expect = "Today")
     scroll()
     back()
     waitFor(START)
