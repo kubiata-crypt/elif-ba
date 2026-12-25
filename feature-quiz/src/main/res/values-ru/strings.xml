@@ -18,4 +18,12 @@
     <string name="letters_to_review">Буквы для повторения</string>
     <string name="try_again">Попробовать снова</string>
     <string name="finish_quiz">Закончить</string>
+    <string name="ask_name_of_sign">Как называется этот знак?</string>
+    <string name="ask_word_with_sign">В каком слове есть этот знак?</string>
+    <string name="ask_heard">Что вы слышите?</string>
+    <string name="ask_letters_of_word">Из каких букв состоит это слово?</string>
+    <string name="ask_rule_of_example">Какое правило есть в этом примере?</string>
+    <string name="ask_example_of_rule">В каком примере есть это правило: %1$s?</string>
+    <string name="ask_next_ayah">Какой аят следующий?</string>
+    <string name="lessons_to_review">Уроки для повторения</string>
 </resources>

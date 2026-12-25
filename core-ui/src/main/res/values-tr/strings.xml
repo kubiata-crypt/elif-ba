@@ -9,4 +9,10 @@
     <string name="best_result">En iyi sonuç: %1$s</string>
     <string name="continue_with">Devam et: %1$s</string>
     <string name="completed">Tamamlandı</string>
+    <string name="completed_lessons">Tamamlanan ders: %1$d / %2$d</string>
+    <string name="level_vowels">Harekeler</string>
+    <string name="level_signs">Cezm, şedde ve uzatma</string>
+    <string name="level_reading">Kelime ve ibare okuma</string>
+    <string name="level_tajwid">Tecvid</string>
+    <string name="level_quran">Kur\'an okuma</string>
 </resources>

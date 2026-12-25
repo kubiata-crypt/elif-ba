@@ -10,6 +10,8 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -113,19 +115,26 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
             return
         }
 
-        compose.onNodeWithText("Başlarken").performClick()
-        assertEquals("Harf dersleri", 10, walkLessons())
-        // Seviyenin son dersinden sonra testi açılır.
-        assertNothingCutOff()
-        back()
-
-        compose.onNodeWithText("Başta, ortada, sonda").performScrollTo().performClick()
-        assertEquals("Yazılış dersleri", 9, walkLessons())
-        back()
-        compose.waitUntil(timeoutMillis = 10_000) {
-            compose.onAllNodesWithContentDescription("Tamamlandı").fetchSemanticsNodes().size == 19
+        val lessonCounts = listOf(10, 9, 6, 9, 6, 21, 11)
+        val levels = listOf(
+            "Harfler", "Harflerin yazılışı", "Harekeler", "Cezm, şedde ve uzatma", "Kelime ve ibare okuma",
+            "Tecvid", "Kur'an okuma",
+        )
+        levels.zip(lessonCounts).forEach { (level, count) ->
+            compose.onNodeWithText(level).performScrollTo().performClick()
+            assertNothingCutOff()
+            // İlk satır geri düğmesidir.
+            compose.onAllNodes(hasClickAction() and !hasContentDescription("Geri")).onFirst().performClick()
+            assertEquals(level, count, walkLessons())
+            // Seviyenin son dersinden sonra testi açılır.
+            assertNothingCutOff()
+            back()
+            compose.waitUntil(timeoutMillis = 10_000) {
+                compose.onAllNodesWithContentDescription("Tamamlandı").fetchSemanticsNodes().size == count
+            }
+            back()
         }
-        compose.onNodeWithText("Devam et: Yazılış testi").assertExists()
+        compose.onNodeWithText("Devam et: Okuma değerlendirmesi").assertExists()
         assertNothingCutOff()
         screenshot("dersler-bitti")
     }
@@ -137,9 +146,37 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
         while (compose.onAllNodesWithText(next).fetchSemanticsNodes().isNotEmpty()) {
             pages++
             assertNothingCutOff()
+            if (fontScale == 1f) screenshot("ders-${lessonTitle()}")
             compose.onNodeWithText(next).performScrollTo().performClick()
         }
         return pages
+    }
+
+    private fun lessonTitle() = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)).onFirst()
+        .fetchSemanticsNode().config[SemanticsProperties.Text].first().text
+
+    /** Her seviyenin testi açılır, baştan sona çözülür. */
+    @Test
+    fun everyQuizIsReadable() {
+        compose.onNodeWithText(title(Section.TESTS)).performScrollTo().performClick()
+        val names = listOf(
+            CoreUiR.string.level_vowels, CoreUiR.string.level_signs, CoreUiR.string.level_reading,
+            CoreUiR.string.level_tajwid, CoreUiR.string.level_quran,
+        ).map(compose.activity::getString)
+        compose.waitUntil(timeoutMillis = 10_000) { compose.onAllNodesWithText(names.last()).fetchSemanticsNodes().isNotEmpty() }
+        // Kural adları yalnızca Türkçede var.
+        for (name in names.filter { language == "tr" || it != names[3] }) {
+            compose.onNodeWithText(name).performScrollTo().performClick()
+            repeat(10) { number ->
+                assertNothingCutOff()
+                compose.onAllNodes(isOption).onFirst().performScrollTo().performClick()
+                if (number < 2) screenshot("test-${names.indexOf(name)}-$number")
+                compose.onNodeWithText(compose.activity.getString(QuizR.string.next_question)).performScrollTo().performClick()
+            }
+            assertNothingCutOff()
+            screenshot("test-${names.indexOf(name)}-sonuc")
+            back()
+        }
     }
 
     /** Testi baştan sona çözer; puanın ekranda görülen doğrularla ve ilerleme ekranıyla tuttuğuna bakar. */

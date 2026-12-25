@@ -2,7 +2,9 @@
 <resources>
     <string name="lessons_title">Уроки</string>
     <string name="examples_title">Примеры из Корана</string>
-    <string name="more_levels_soon">Следующие уровни готовятся.</string>
     <string name="finish_and_continue">Готово, дальше</string>
     <string name="finish_lesson">Готово</string>
+    <string name="signs_title">Знак</string>
+    <string name="syllables_title">С буквами</string>
+    <string name="listen_all">Прослушать всё</string>
 </resources>

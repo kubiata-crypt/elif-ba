@@ -18,4 +18,12 @@
     <string name="letters_to_review">Letters to review</string>
     <string name="try_again">Try again</string>
     <string name="finish_quiz">Finish</string>
+    <string name="ask_name_of_sign">What is this sign called?</string>
+    <string name="ask_word_with_sign">Which word has this sign?</string>
+    <string name="ask_heard">Which one do you hear?</string>
+    <string name="ask_letters_of_word">Which letters make up this word?</string>
+    <string name="ask_rule_of_example">Which rule is in this example?</string>
+    <string name="ask_example_of_rule">Which example has this rule: %1$s?</string>
+    <string name="ask_next_ayah">Which verse comes next?</string>
+    <string name="lessons_to_review">Lessons to review</string>
 </resources>

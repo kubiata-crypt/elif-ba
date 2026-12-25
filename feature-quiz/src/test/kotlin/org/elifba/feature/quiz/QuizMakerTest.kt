@@ -3,10 +3,14 @@ package org.elifba.feature.quiz
 import java.io.File
 import org.elifba.content.ContentLibrary
 import org.elifba.content.LearningContent
+import org.elifba.content.LetterSound
 import org.elifba.content.QuranText
+import org.elifba.content.TajwidRules
+import org.elifba.content.lookalikes
+import org.elifba.content.markChar
+import org.elifba.content.syllable
 import org.elifba.feature.letters.shapesOf
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -26,57 +30,95 @@ class QuizMakerTest {
 
     private fun name(id: String) = turkish.text("letter.$id")?.title
 
-    @Test
-    fun everyQuestionHasExactlyOneRightAnswer() {
-        val kinds = mutableSetOf<String>()
-        for (seed in 0 until 300) {
-            for (level in ContentLibrary.READY_LEVELS) {
-                val quiz = makeQuiz(level, turkish, { true }, seed)
-                assertEquals(QUESTION_COUNT, quiz.size)
-                assertEquals("Harf yinelenmiş", QUESTION_COUNT, quiz.map { it.letter.id }.toSet().size)
-                quiz.forEach { kinds += it::class.java.simpleName }
-                quiz.forEach(::check)
-            }
-        }
-        assertEquals(setOf("LetterByName", "NameByLetter", "LetterBySound", "LetterByShape", "PlaceOfShape"), kinds)
+    private fun text(item: Item) = when (item) {
+        is Item.Letters -> item.text
+        is Item.Arabic -> item.text
+        is Item.Name -> item.text
+        is Item.Label -> item.id.toString()
     }
 
-    private fun check(question: Question) {
-        val id = question.letter.id
-        val options: List<Any> = when (question) {
-            is Question.LetterByName -> question.options.also {
-                assertEquals(name(id), question.name)
-                assertEquals(listOf(question.correct), it.indices.filter { i -> name(it[i].id) == question.name })
-            }
-            is Question.NameByLetter -> question.names.also { assertEquals(name(id), it[question.correct]) }
-            is Question.LetterBySound -> question.options.also {
-                assertEquals("letter.${it[question.correct].id}.name", question.clip)
-            }
-            is Question.LetterByShape -> question.options.also {
-                assertNotEquals("Şekil seçeneğin aynısı", question.letter.char, question.shape.text)
-                val matching = it.indices.filter { i -> shapesOf(it[i]).any { s -> s.text == question.shape.text } }
-                assertEquals(listOf(question.correct), matching)
-            }
-            is Question.PlaceOfShape -> question.places.also {
-                val matching = shapesOf(question.letter).filter { s -> s.text == question.shape.text }.map { s -> s.label }
-                assertEquals(listOf(it[question.correct]), matching)
+    @Test
+    fun everyQuestionHasExactlyOneRightAnswer() {
+        val asked = mutableSetOf<Ask>()
+        for (seed in 0 until 200) {
+            for (level in turkish.levelIds) {
+                val quiz = makeQuiz(level, turkish, { true }, seed)
+                assertEquals(QUESTION_COUNT, quiz.size)
+                assertEquals("Konu yinelenmiş", QUESTION_COUNT, quiz.map { it.subject }.toSet().size)
+                quiz.forEach(::check)
+                asked += quiz.map { it.ask }
             }
         }
-        assertEquals(id, 4, options.toSet().size)
+        assertEquals(Ask.entries.toSet(), asked)
+    }
+
+    /** Doğru cevap, soruyu üreten koddan bağımsız olarak veriden yeniden bulunur. */
+    private fun check(question: Question) {
+        val options = question.options.map(::text)
+        val prompt = question.prompt?.let(::text).orEmpty()
+        val letters = turkish.letters
+        fun letter(char: String) = letters.single { it.char == char }
+        val isRight: (String) -> Boolean = when (question.ask) {
+            Ask.LETTER_BY_NAME -> { option -> name(letter(option).id) == question.name }
+            Ask.NAME_BY_LETTER -> { option -> option == name(letter(prompt).id) }
+            Ask.LETTER_BY_SOUND -> { option -> question.clip == "letter.${letter(option).id}.name" }
+            Ask.LETTER_BY_SHAPE -> { option -> shapesOf(letter(option)).any { it.text == prompt } }
+            Ask.PLACE_OF_SHAPE -> { option ->
+                shapesOf(question.letter!!).filter { it.text == prompt }.map { it.label.toString() } == listOf(option)
+            }
+            Ask.NAME_OF_SIGN -> { option ->
+                val lesson = lessons.single { "lesson.${it.id}".let(turkish::text)?.title == option }
+                lesson.marks.any { markChar(it) in lookalikes(prompt.last()) }
+            }
+            Ask.WORD_WITH_SIGN -> { option -> option.any { it in lookalikes(prompt.last()) } }
+            Ask.HEARD -> { option -> option in textsOf(question.clip!!) }
+            Ask.LETTERS_OF_WORD -> { option -> option.replace(" ", "") == prompt.filter { it in '\u0621'..'\u064A' } }
+            Ask.RULE_OF_EXAMPLE -> { option -> option in rulesIn(prompt) }
+            Ask.EXAMPLE_OF_RULE -> { option -> question.name in rulesIn(option) }
+            Ask.NEXT_AYAH -> { option -> lessons.flatMap { it.passages }.any { "$prompt $option" in turkish.ayahs(it).joinToString(" ") } }
+        }
+        assertEquals("$question", listOf(question.correct), options.indices.filter { isRight(options[it]) })
+        assertEquals("$question", if (question.clip != null && question.letter != null && question.ask == Ask.HEARD) 3 else 4, options.toSet().size)
+        assertTrue("$question", question.letter != null || question.lesson in lessons.map { it.id })
+    }
+
+    private val lessons = turkish.levels.flatMap { it.lessons }
+
+    private fun rulesIn(words: String) = TajwidRules.find(words).map { turkish.text("lesson.$it")?.title }
+
+    /** Kayıt kimliğinin okunuşu. */
+    private fun textsOf(clip: String): List<String> {
+        val parts = clip.split('.')
+        return when (parts[0]) {
+            "letter" -> listOfNotNull(
+                syllable(turkish.letters.single { it.id == parts[1] }, LetterSound.entries.single { it.key == parts[2] }),
+            )
+            "word" -> listOf(turkish.words(parts.drop(1).joinToString(":")))
+            else -> listOf(turkish.ayahs(parts[1])[parts[2].toInt() - 1])
+        }
     }
 
     @Test
     fun sameSeedGivesSameQuiz() {
-        assertEquals(makeQuiz("letters", turkish, { true }, 7), makeQuiz("letters", turkish, { true }, 7))
+        for (level in turkish.levelIds) {
+            assertEquals(makeQuiz(level, turkish, { true }, 7), makeQuiz(level, turkish, { true }, 7))
+        }
     }
 
-    /** Harf adları çevrilmemiş veya onaylanmamışsa yalnızca şekil soruları sorulur. */
+    /** Ders metni çevrilmemişse yalnızca yazıya ve doğrulanmış metne dayanan sorular sorulur. */
     @Test
-    fun withoutNamesOnlyShapesAreAsked() {
-        for (content in listOf(library(null, includeDrafts = true), library("text-tr.json", includeDrafts = false))) {
-            assertEquals(emptyList<Question>(), makeQuiz("letters", content, { false }, 1))
-            assertEquals(QUESTION_COUNT, makeQuiz("forms", content, { false }, 1).size)
-            assertTrue(makeQuiz("letters", content, { true }, 1).all { it is Question.LetterBySound })
+    fun untranslatedLanguageHasNoNameQuestions() {
+        val untranslated = library(null, includeDrafts = true)
+        assertEquals(listOf("forms", "vowels", "signs", "reading", "quran"), quizLevels(untranslated) { false })
+        val named = setOf(Ask.LETTER_BY_NAME, Ask.NAME_BY_LETTER, Ask.NAME_OF_SIGN, Ask.RULE_OF_EXAMPLE, Ask.EXAMPLE_OF_RULE)
+        for (level in untranslated.levelIds) {
+            assertTrue(makeQuiz(level, untranslated, { true }, 1).none { it.ask in named })
         }
+    }
+
+    /** Yayın sürümünde onaysız derslerin testi açılmaz. */
+    @Test
+    fun unapprovedLessonsAreNotTestedInRelease() {
+        assertEquals(listOf("forms"), quizLevels(library("text-tr.json", includeDrafts = false)) { false })
     }
 }

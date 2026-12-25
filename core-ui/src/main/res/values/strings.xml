@@ -9,4 +9,10 @@
     <string name="best_result">Best result: %1$s</string>
     <string name="continue_with">Continue: %1$s</string>
     <string name="completed">Completed</string>
+    <string name="completed_lessons">Completed lessons: %1$d / %2$d</string>
+    <string name="level_vowels">Vowel signs</string>
+    <string name="level_signs">Sukun, shadda, long vowels</string>
+    <string name="level_reading">Reading words</string>
+    <string name="level_tajwid">Tajweed</string>
+    <string name="level_quran">Reading the Quran</string>
 </resources>

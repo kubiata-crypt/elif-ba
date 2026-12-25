@@ -16,8 +16,8 @@ class ContentLibrary(
 
     val passPercent: Int get() = learning.curriculum.passPercent
 
-    /** Ekranları hazır seviyeler ve bu dilde gösterilebilen dersleri. */
-    val readyLevels: List<Level> = levels.filter { it.id in READY_LEVELS }
+    /** Seviyeler ve bu dilde gösterilebilen dersleri. */
+    val readyLevels: List<Level> = levels
         .map { level -> level.copy(lessons = level.lessons.filter { text("lesson.${it.id}") != null }) }
         .filter { it.lessons.isNotEmpty() }
 
@@ -42,10 +42,17 @@ class ContentLibrary(
     /** [WordRef] adresindeki kelimeler, doğrulanmış metinden. */
     fun words(ref: String): String = quran.words(WordRef.parse(ref)).joinToString(" ")
 
-    companion object {
-        /** Sonraki seviyeler kendi aşamalarında eklenir. */
-        val READY_LEVELS = listOf("letters", "forms")
-    }
+    /** Surenin ayetleri, sure başındaki besmele hariç. */
+    fun ayahs(surah: String): List<String> =
+        surah.toInt().let { number -> (1..quran.ayahCount(number)).map { quran.ayah(number, it) } }
+
+    /** Sure başında ayrı satırda gösterilen besmele; Fatiha'da ilk ayettir, Tevbe'de yoktur. */
+    fun basmala(surah: String): String? = if (surah == "1" || surah == "9") null else quran.verse(1, 1)
+
+    /** Bütün seviyelerin kimlikleri, sırasıyla. */
+    val levelIds: List<String> get() = learning.curriculum.levels.map { it.id }
+
+    val makharij: List<String> get() = learning.curriculum.makharij
 }
 
 /** Dosyaları okur; ana iş parçacığında çağrılmamalıdır. */

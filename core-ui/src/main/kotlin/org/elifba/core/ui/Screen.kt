@@ -148,5 +148,10 @@ fun Choice(label: String, selected: Boolean, onSelect: () -> Unit) {
 fun levelName(id: String): String = when (id) {
     "letters" -> stringResource(R.string.level_letters)
     "forms" -> stringResource(R.string.level_forms)
+    "vowels" -> stringResource(R.string.level_vowels)
+    "signs" -> stringResource(R.string.level_signs)
+    "reading" -> stringResource(R.string.level_reading)
+    "tajwid" -> stringResource(R.string.level_tajwid)
+    "quran" -> stringResource(R.string.level_quran)
     else -> error("Bilinmeyen seviye: $id")
 }

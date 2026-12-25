@@ -121,6 +121,8 @@ def main():
         "2. **Hareke okunuşu:** Üstün “e/a”, esre “i/ı”, ötre “ü/u” diye anlatıldı. Türkçe öğrenenler için uygun mu?",
         "3. **Dad harfi:** Tarif yeterli mi?",
         "4. **Durak işaretleri:** Medine mushafının mı, Türkiye mushaflarının mı işaretleri öğretilsin?",
+        "5. **Cezm şekli:** Uygulamada cezm küçük daire olarak çizilir ve okunmayan elifin işaretiyle neredeyse aynı "
+        "görünür. Böyle kalsın mı, yoksa Medine mushafındaki gibi küçük hı başı mı kullanılsın?",
         "",
     ]
     OUTPUT.write_text("\n".join(head + body), encoding="utf-8", newline="\n")

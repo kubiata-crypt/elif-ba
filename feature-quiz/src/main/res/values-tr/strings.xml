@@ -18,4 +18,12 @@
     <string name="letters_to_review">Tekrar edilecek harfler</string>
     <string name="try_again">Yeniden dene</string>
     <string name="finish_quiz">Bitir</string>
+    <string name="ask_name_of_sign">Bu işaretin adı nedir?</string>
+    <string name="ask_word_with_sign">Bu işaret hangi kelimede var?</string>
+    <string name="ask_heard">Hangisini duydunuz?</string>
+    <string name="ask_letters_of_word">Bu kelime hangi harflerden oluşur?</string>
+    <string name="ask_rule_of_example">Bu örnekte hangi kural var?</string>
+    <string name="ask_example_of_rule">Hangi örnekte şu kural var: %1$s?</string>
+    <string name="ask_next_ayah">Sonraki ayet hangisi?</string>
+    <string name="lessons_to_review">Tekrar edilecek dersler</string>
 </resources>

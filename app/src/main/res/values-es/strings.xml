@@ -9,7 +9,6 @@
     <string name="section_progress">Mi progreso</string>
     <string name="section_language">Idioma</string>
     <string name="section_settings">Ajustes</string>
-    <string name="section_preparing">Esta sección está en preparación.</string>
     <string name="language_system">Idioma del teléfono</string>
     <string name="theme_title">Apariencia</string>
     <string name="theme_system">Igual que el teléfono</string>

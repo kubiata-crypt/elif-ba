@@ -9,4 +9,10 @@
     <string name="best_result">Hasil terbaik: %1$s</string>
     <string name="continue_with">Lanjutkan: %1$s</string>
     <string name="completed">Selesai</string>
+    <string name="completed_lessons">Pelajaran selesai: %1$d / %2$d</string>
+    <string name="level_vowels">Harakat</string>
+    <string name="level_signs">Sukun, tasydid, dan mad</string>
+    <string name="level_reading">Membaca kata</string>
+    <string name="level_tajwid">Tajwid</string>
+    <string name="level_quran">Membaca Al-Qur’an</string>
 </resources>

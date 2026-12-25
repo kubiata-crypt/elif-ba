@@ -42,8 +42,8 @@ import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import kotlin.random.Random
 import org.elifba.content.ContentLibrary
-import org.elifba.content.Letter
 import org.elifba.core.audio.ClipAudio
+import org.elifba.core.ui.ArabicText
 import org.elifba.core.ui.BodyText
 import org.elifba.core.ui.Heading
 import org.elifba.core.ui.LetterGrid
@@ -63,7 +63,7 @@ fun QuizListScreen(
     onOpen: (String) -> Unit,
     onBack: () -> Unit,
 ) {
-    val levels = ContentLibrary.READY_LEVELS.filter { makeQuiz(it, content, audio::has, seed = 0).isNotEmpty() }
+    val levels = remember(content, audio) { quizLevels(content, audio::has) }
     Screen(title = stringResource(R.string.quizzes_title), onBack = onBack) {
         Column {
             for (level in levels) {
@@ -92,6 +92,7 @@ fun QuizScreen(
     onAnswer: () -> Unit,
     onFinish: (Int) -> Unit,
     onOpenLetter: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     DisposableEffect(audio) { onDispose(audio::stop) }
@@ -131,9 +132,10 @@ fun QuizScreen(
             ResultScreen(
                 correctCount = correctCount,
                 passed = correctCount * 100 / questions.size >= content.passPercent,
-                missed = questions.filterIndexed { i, q -> answers[i] != q.correct }.map { it.letter },
+                missed = questions.filterIndexed { i, q -> answers[i] != q.correct },
                 content = content,
                 onOpenLetter = onOpenLetter,
+                onOpenLesson = onOpenLesson,
                 onRetry = {
                     answers = emptyList()
                     current = 0
@@ -164,41 +166,15 @@ private fun QuestionScreen(
             // Sayı zaten okunuyor.
             modifier = Modifier.fillMaxWidth().height(8.dp).clearAndSetSemantics {},
         )
-        when (question) {
-            is Question.LetterByName -> {
-                Heading(stringResource(R.string.ask_letter_by_name, question.name))
-                LetterOptions(question.options, question.correct, answer, onAnswer)
-            }
-            is Question.NameByLetter -> {
-                Heading(stringResource(R.string.ask_name))
-                Prompt(question.letter.char)
-                question.names.forEachIndexed { i, name -> TextOption(name, i, question.correct, answer, onAnswer) }
-            }
-            is Question.LetterBySound -> {
-                Heading(stringResource(R.string.ask_letter_by_sound))
-                LaunchedEffect(question) { if (answer == null) audio.play(listOf(question.clip)) }
-                OutlinedButton(
-                    onClick = { audio.play(listOf(question.clip)) },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
-                ) {
-                    Icon(
-                        painterResource(CoreUiR.drawable.ic_play_arrow),
-                        contentDescription = stringResource(R.string.play_again),
-                        modifier = Modifier.size(40.dp),
-                    )
-                }
-                LetterOptions(question.options, question.correct, answer, onAnswer)
-            }
-            is Question.LetterByShape -> {
-                Heading(stringResource(R.string.ask_letter_by_shape))
-                Prompt(question.shape.text)
-                LetterOptions(question.options, question.correct, answer, onAnswer)
-            }
-            is Question.PlaceOfShape -> {
-                Heading(stringResource(R.string.ask_place))
-                Prompt(question.shape.text)
-                question.places.forEachIndexed { i, place ->
-                    TextOption(stringResource(place), i, question.correct, answer, onAnswer)
+        Heading(questionText(question))
+        question.clip?.let { SoundPrompt(it, audio, playNow = answer == null) }
+        question.prompt?.let { Prompt(it) }
+        // Tek harf ve heceler yan yana sığar.
+        val columns = if (question.options.all { it.isShort }) 2 else 1
+        for (row in question.options.indices.chunked(columns)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                for (i in row) {
+                    Option(i, question.correct, answer, onAnswer, Modifier.weight(1f)) { OptionLabel(question.options[i]) }
                 }
             }
         }
@@ -212,14 +188,81 @@ private fun QuestionScreen(
 }
 
 @Composable
-private fun Prompt(letter: String) {
+private fun questionText(question: Question): String = when (question.ask) {
+    Ask.LETTER_BY_NAME -> stringResource(R.string.ask_letter_by_name, question.name.orEmpty())
+    Ask.NAME_BY_LETTER -> stringResource(R.string.ask_name)
+    Ask.LETTER_BY_SOUND -> stringResource(R.string.ask_letter_by_sound)
+    Ask.LETTER_BY_SHAPE -> stringResource(R.string.ask_letter_by_shape)
+    Ask.PLACE_OF_SHAPE -> stringResource(R.string.ask_place)
+    Ask.NAME_OF_SIGN -> stringResource(R.string.ask_name_of_sign)
+    Ask.WORD_WITH_SIGN -> stringResource(R.string.ask_word_with_sign)
+    Ask.HEARD -> stringResource(R.string.ask_heard)
+    Ask.LETTERS_OF_WORD -> stringResource(R.string.ask_letters_of_word)
+    Ask.RULE_OF_EXAMPLE -> stringResource(R.string.ask_rule_of_example)
+    Ask.EXAMPLE_OF_RULE -> stringResource(R.string.ask_example_of_rule, question.name.orEmpty())
+    Ask.NEXT_AYAH -> stringResource(R.string.ask_next_ayah)
+}
+
+private const val MAX_SHORT = 3
+
+private val Item.isShort: Boolean
+    get() = when (this) {
+        is Item.Letters -> text.length <= MAX_SHORT
+        is Item.Arabic -> text.length <= MAX_SHORT
+        else -> false
+    }
+
+/** Soru açılınca kayıt bir kez kendiliğinden çalar. */
+@Composable
+private fun SoundPrompt(clip: String, audio: ClipAudio, playNow: Boolean) {
+    LaunchedEffect(clip) { if (playNow) audio.play(listOf(clip)) }
+    OutlinedButton(
+        onClick = { audio.play(listOf(clip)) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
+    ) {
+        Icon(
+            painterResource(CoreUiR.drawable.ic_play_arrow),
+            contentDescription = stringResource(R.string.play_again),
+            modifier = Modifier.size(40.dp),
+        )
+    }
+}
+
+@Composable
+private fun Prompt(item: Item) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
-        LetterText(letter, 80.dp, Modifier.padding(bottom = 16.dp))
+        when (item) {
+            is Item.Letters -> LetterText(item.text, 80.dp, Modifier.padding(bottom = 16.dp))
+            is Item.Arabic -> ArabicText(item.text, if (item.isShort) 64.dp else 36.dp, Modifier.padding(12.dp))
+            is Item.Name -> Heading(item.text)
+            is Item.Label -> Heading(stringResource(item.id))
+        }
     }
+}
+
+@Composable
+private fun OptionLabel(item: Item) {
+    val modifier = Modifier.fillMaxWidth()
+    when (item) {
+        is Item.Letters -> LetterText(item.text, if (item.isShort) 52.dp else 36.dp, modifier.padding(bottom = 8.dp))
+        is Item.Arabic -> ArabicText(item.text, if (item.isShort) 44.dp else 32.dp, modifier.padding(horizontal = 40.dp, vertical = 8.dp))
+        is Item.Name -> NameLabel(item.text)
+        is Item.Label -> NameLabel(stringResource(item.id))
+    }
+}
+
+@Composable
+private fun NameLabel(text: String) {
+    Text(
+        text,
+        Modifier.fillMaxWidth().padding(horizontal = 48.dp, vertical = 18.dp),
+        textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.titleMedium,
+    )
 }
 
 @Composable
@@ -241,31 +284,6 @@ private fun Feedback(right: Boolean) {
             stringResource(if (right) R.string.right_answer else R.string.wrong_answer),
             style = MaterialTheme.typography.titleLarge,
             color = color,
-        )
-    }
-}
-
-@Composable
-private fun LetterOptions(options: List<Letter>, correct: Int, answer: Int?, onAnswer: (Int) -> Unit) {
-    for (row in options.indices.chunked(2)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (i in row) {
-                Option(i, correct, answer, onAnswer, Modifier.weight(1f)) {
-                    LetterText(options[i].char, 52.dp, Modifier.fillMaxWidth().padding(bottom = 8.dp))
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun TextOption(text: String, index: Int, correct: Int, answer: Int?, onAnswer: (Int) -> Unit) {
-    Option(index, correct, answer, onAnswer, Modifier.fillMaxWidth()) {
-        Text(
-            text,
-            Modifier.fillMaxWidth().padding(horizontal = 48.dp, vertical = 18.dp),
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleMedium,
         )
     }
 }
@@ -323,9 +341,10 @@ private fun Option(
 private fun ResultScreen(
     correctCount: Int,
     passed: Boolean,
-    missed: List<Letter>,
+    missed: List<Question>,
     content: ContentLibrary,
     onOpenLetter: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
     onRetry: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -338,9 +357,19 @@ private fun ResultScreen(
                 stringResource(R.string.test_not_passed, percentText(content.passPercent))
             },
         )
-        if (missed.isNotEmpty()) {
+        val letters = missed.mapNotNull { it.letter }
+        if (letters.isNotEmpty()) {
             Heading(stringResource(R.string.letters_to_review))
-            LetterGrid(missed.map(content::tile), onOpen = onOpenLetter)
+            LetterGrid(letters.map(content::tile), onOpen = onOpenLetter)
+        }
+        // Metni çevrilmemiş dersin adı da sayfası da yoktur.
+        val lessons = missed.mapNotNull { it.lesson }.distinct()
+            .mapNotNull { id -> content.text("lesson.$id")?.let { id to it.title } }
+        if (lessons.isNotEmpty()) {
+            Heading(stringResource(R.string.lessons_to_review))
+            Column {
+                for ((id, title) in lessons) LinkRow(title) { onOpenLesson(id) }
+            }
         }
         Button(onClick = onRetry, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
             Text(stringResource(R.string.try_again), style = MaterialTheme.typography.titleMedium)

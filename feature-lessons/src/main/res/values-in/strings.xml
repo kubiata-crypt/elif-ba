@@ -2,7 +2,9 @@
 <resources>
     <string name="lessons_title">Pelajaran</string>
     <string name="examples_title">Contoh dari Al-Qur\'an</string>
-    <string name="more_levels_soon">Tingkat berikutnya sedang disiapkan.</string>
     <string name="finish_and_continue">Selesai, berikutnya</string>
     <string name="finish_lesson">Selesai</string>
+    <string name="signs_title">Tanda</string>
+    <string name="syllables_title">Dengan huruf</string>
+    <string name="listen_all">Dengarkan semua</string>
 </resources>

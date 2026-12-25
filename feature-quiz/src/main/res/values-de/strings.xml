@@ -18,4 +18,12 @@
     <string name="letters_to_review">Buchstaben zum Wiederholen</string>
     <string name="try_again">Noch einmal</string>
     <string name="finish_quiz">Beenden</string>
+    <string name="ask_name_of_sign">Wie heißt dieses Zeichen?</string>
+    <string name="ask_word_with_sign">In welchem Wort steht dieses Zeichen?</string>
+    <string name="ask_heard">Was hörst du?</string>
+    <string name="ask_letters_of_word">Aus welchen Buchstaben besteht dieses Wort?</string>
+    <string name="ask_rule_of_example">Welche Regel steckt in diesem Beispiel?</string>
+    <string name="ask_example_of_rule">Welches Beispiel enthält diese Regel: %1$s?</string>
+    <string name="ask_next_ayah">Welcher Vers kommt als Nächstes?</string>
+    <string name="lessons_to_review">Lektionen zum Wiederholen</string>
 </resources>

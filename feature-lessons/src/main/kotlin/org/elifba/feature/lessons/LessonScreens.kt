@@ -14,55 +14,81 @@ import androidx.compose.ui.unit.dp
 import org.elifba.content.Clips
 import org.elifba.content.ContentLibrary
 import org.elifba.content.Lesson
+import org.elifba.content.LessonKind
 import org.elifba.core.audio.ClipAudio
 import org.elifba.core.ui.BodyText
 import org.elifba.core.ui.DraftNotice
 import org.elifba.core.ui.Heading
 import org.elifba.core.ui.LetterGrid
 import org.elifba.core.ui.LinkRow
-import org.elifba.core.ui.PlayableWord
 import org.elifba.core.ui.R as CoreUiR
 import org.elifba.core.ui.Screen
+import org.elifba.core.ui.levelName
 import org.elifba.feature.letters.ListeningOptions
-import org.elifba.feature.letters.R as LettersR
 import org.elifba.feature.letters.rememberListening
 import org.elifba.feature.letters.tile
 
+/** Bütün seviyeler; her biri kendi ders listesini açar. */
 @Composable
-fun LessonListScreen(
+fun LevelListScreen(
     content: ContentLibrary,
     finished: Set<String>,
     lastOpened: String?,
-    onOpen: (Lesson) -> Unit,
+    onOpenLevel: (String) -> Unit,
+    onOpenLesson: (Lesson) -> Unit,
     onBack: () -> Unit,
 ) {
-    val levels = content.readyLevels
     Screen(title = stringResource(R.string.lessons_title), onBack = onBack) {
-        if (levels.isEmpty()) {
+        if (content.readyLevels.isEmpty()) {
             BodyText(stringResource(CoreUiR.string.content_preparing))
             return@Screen
         }
         // Hiç ders açılmadıysa liste zaten baştan başlar.
         val next = lastOpened?.let { content.nextLesson(finished, it) }
         if (next != null) {
-            Button(onClick = { onOpen(next) }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
+            Button(onClick = { onOpenLesson(next) }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
                 ButtonText(stringResource(CoreUiR.string.continue_with, content.text("lesson.${next.id}")?.title.orEmpty()))
             }
         }
-        for (level in levels) {
-            Heading(content.levelTitle(level).orEmpty())
-            Column {
-                for (lesson in level.lessons) {
-                    val done = lesson.id in finished
-                    LinkRow(
-                        label = content.text("lesson.${lesson.id}")?.title.orEmpty(),
-                        icon = CoreUiR.drawable.ic_check.takeIf { done },
-                        iconDescription = stringResource(CoreUiR.string.completed),
-                    ) { onOpen(lesson) }
-                }
+        Column {
+            for (level in content.readyLevels) {
+                val lessons = level.lessons.filter { it.kind == LessonKind.LESSON }
+                val done = lessons.count { it.id in finished }
+                LinkRow(
+                    label = content.levelTitle(level).orEmpty(),
+                    detail = stringResource(CoreUiR.string.completed_lessons, done, lessons.size),
+                    icon = CoreUiR.drawable.ic_check.takeIf { level.lessons.all { it.id in finished } },
+                    iconDescription = stringResource(CoreUiR.string.completed),
+                ) { onOpenLevel(level.id) }
             }
         }
-        BodyText(stringResource(R.string.more_levels_soon))
+    }
+}
+
+@Composable
+fun LevelScreen(
+    content: ContentLibrary,
+    levelId: String,
+    finished: Set<String>,
+    onOpen: (Lesson) -> Unit,
+    onBack: () -> Unit,
+) {
+    val level = content.readyLevels.find { it.id == levelId }
+    Screen(title = level?.let(content::levelTitle) ?: levelName(levelId), onBack = onBack) {
+        if (level == null) {
+            BodyText(stringResource(CoreUiR.string.content_preparing))
+            return@Screen
+        }
+        Column {
+            for (lesson in level.lessons) {
+                val done = lesson.id in finished
+                LinkRow(
+                    label = content.text("lesson.${lesson.id}")?.title.orEmpty(),
+                    icon = CoreUiR.drawable.ic_check.takeIf { done },
+                    iconDescription = stringResource(CoreUiR.string.completed),
+                ) { onOpen(lesson) }
+            }
+        }
     }
 }
 
@@ -93,24 +119,24 @@ fun LessonScreen(
     Screen(title = text.title, onBack = onBack) {
         if (content.isDraft(item)) DraftNotice()
         text.body.forEach { BodyText(it) }
-        if (lesson.letters.isNotEmpty()) {
+        val clips = lesson.examples.map(Clips::word) +
+            lesson.passages.flatMap { surah -> content.ayahs(surah).indices.map { Clips.ayah(surah, it + 1) } }
+        if (clips.any(audio::has)) ListeningOptions(listening)
+
+        Signs(lesson)
+        Syllables(content, lesson, listening, onOpenLetter)
+        if (lesson.id == MAKHARIJ_LESSON) {
+            Makharij(content, onOpenLetter)
+        } else if (lesson.letters.isNotEmpty()) {
             val byId = content.letters.associateBy { it.id }
             LetterGrid(lesson.letters.map { content.tile(byId.getValue(it)) }, onOpen = onOpenLetter)
         }
         if (lesson.examples.isNotEmpty()) {
             Heading(stringResource(R.string.examples_title))
-            if (lesson.examples.any { audio.has(Clips.word(it)) }) ListeningOptions(listening)
-            for (example in lesson.examples) {
-                val clip = Clips.word(example).takeIf(audio::has)
-                PlayableWord(
-                    word = content.words(example),
-                    size = 40.dp,
-                    playLabel = stringResource(LettersR.string.listen),
-                    modifier = Modifier.fillMaxWidth(),
-                    onPlay = clip?.let { { listening.play(it) } },
-                )
-            }
+            for (example in lesson.examples) PlayableText(content.words(example), Clips.word(example), 40.dp, listening)
         }
+        for (surah in lesson.passages) Surah(surah, content, listening)
+
         val next = lessons.getOrNull(index + 1)
         Button(onClick = { onFinish(next) }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
             ButtonText(stringResource(if (next != null) R.string.finish_and_continue else R.string.finish_lesson))
@@ -119,6 +145,6 @@ fun LessonScreen(
 }
 
 @Composable
-private fun ButtonText(text: String) {
+internal fun ButtonText(text: String) {
     Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
 }

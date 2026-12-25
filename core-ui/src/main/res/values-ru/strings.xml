@@ -9,4 +9,10 @@
     <string name="best_result">Лучший результат: %1$s</string>
     <string name="continue_with">Продолжить: %1$s</string>
     <string name="completed">Завершено</string>
+    <string name="completed_lessons">Пройдено уроков: %1$d / %2$d</string>
+    <string name="level_vowels">Огласовки</string>
+    <string name="level_signs">Сукун, шадда и долгие гласные</string>
+    <string name="level_reading">Чтение слов</string>
+    <string name="level_tajwid">Таджвид</string>
+    <string name="level_quran">Чтение Корана</string>
 </resources>

@@ -2,7 +2,9 @@
 <resources>
     <string name="lessons_title">اسباق</string>
     <string name="examples_title">قرآن سے مثالیں</string>
-    <string name="more_levels_soon">اگلے درجے تیار کیے جا رہے ہیں۔</string>
     <string name="finish_and_continue">مکمل، اگلا</string>
     <string name="finish_lesson">مکمل</string>
+    <string name="signs_title">علامت</string>
+    <string name="syllables_title">حروف کے ساتھ</string>
+    <string name="listen_all">سب سنیں</string>
 </resources>

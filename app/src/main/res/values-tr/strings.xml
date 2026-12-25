@@ -9,7 +9,6 @@
     <string name="section_progress">İlerlemem</string>
     <string name="section_language">Dil seçimi</string>
     <string name="section_settings">Ayarlar</string>
-    <string name="section_preparing">Bu bölüm hazırlanıyor.</string>
     <string name="language_system">Telefonun dili</string>
     <string name="theme_title">Görünüm</string>
     <string name="theme_system">Telefonla aynı</string>

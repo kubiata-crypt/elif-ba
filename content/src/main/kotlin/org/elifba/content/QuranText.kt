@@ -22,6 +22,13 @@ class QuranText private constructor(private val verses: Map<Pair<Int, Int>, Stri
         return if (startsWithBasmala) words.drop(BASMALA_WORDS) else words
     }
 
+    /** Durak işaretleriyle birlikte ayet; sure başındaki besmele hariç. */
+    fun ayah(surah: Int, ayah: Int): String {
+        val text = verse(surah, ayah)
+        val startsWithBasmala = ayah == 1 && surah != 1 && surah != 9
+        return if (startsWithBasmala) text.split(' ').drop(BASMALA_WORDS).joinToString(" ") else text
+    }
+
     fun words(ref: WordRef): List<String> {
         val words = words(ref.surah, ref.ayah)
         require(ref.last <= words.size) { "Kelime bulunamadı: $ref" }

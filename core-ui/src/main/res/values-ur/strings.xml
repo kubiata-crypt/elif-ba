@@ -9,4 +9,10 @@
     <string name="best_result">بہترین نتیجہ: %1$s</string>
     <string name="continue_with">جاری رکھیں: %1$s</string>
     <string name="completed">مکمل</string>
+    <string name="completed_lessons">مکمل اسباق: %1$d / %2$d</string>
+    <string name="level_vowels">حرکات</string>
+    <string name="level_signs">سکون، شدّ اور مدّ</string>
+    <string name="level_reading">الفاظ پڑھنا</string>
+    <string name="level_tajwid">تجوید</string>
+    <string name="level_quran">قرآن پڑھنا</string>
 </resources>

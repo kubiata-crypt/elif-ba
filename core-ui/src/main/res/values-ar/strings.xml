@@ -9,4 +9,10 @@
     <string name="best_result">أفضل نتيجة: %1$s</string>
     <string name="continue_with">تابع: %1$s</string>
     <string name="completed">مكتمل</string>
+    <string name="completed_lessons">الدروس المكتملة: %1$d / %2$d</string>
+    <string name="level_vowels">الحركات</string>
+    <string name="level_signs">السكون والشدة والمدّ</string>
+    <string name="level_reading">قراءة الكلمات</string>
+    <string name="level_tajwid">التجويد</string>
+    <string name="level_quran">قراءة القرآن</string>
 </resources>

@@ -3,7 +3,7 @@
 Kur'an okumayı öğreten ücretsiz, reklamsız ve çevrimdışı Android uygulaması.
 Hesap istemez; ilerleme yalnızca cihazda saklanır.
 
-**Durum:** 7. aşama (testler ve ilerleme). Harfler ve yazılış testleri, bitirilen dersler, kaldığı yerden devam ve günlük hedef çalışır; kayıtlar yalnızca cihazda tutulur. İlk iki seviyenin dersleri hazırdır; hareke, okuma ve tecvid derslerinin ekranları henüz yoktur. Ses sistemi hazırdır, hocanın kayıtları beklenir. Ders metinleri yalnızca Türkçedir ve uzman onayı bekler; onaysız metin ve kayıt yayın sürümünde yer almaz.
+**Durum:** Yedi seviyenin bütün dersleri ve testleri çalışır: harfler, yazılış, harekeler, cezm-şedde-uzatma, kelime okuma, tecvid ve kısa sureler. İlerleme ve günlük hedef yalnızca cihazda tutulur. Ses sistemi hazırdır, hocanın kayıtları beklenir. Ders metinleri yalnızca Türkçedir ve uzman onayı bekler; onaysız metin ve kayıt yayın sürümünde yer almaz.
 
 ## Derleme
 

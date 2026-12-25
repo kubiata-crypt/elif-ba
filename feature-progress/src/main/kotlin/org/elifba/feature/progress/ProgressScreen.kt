@@ -28,11 +28,13 @@ import org.elifba.core.ui.R as CoreUiR
 import org.elifba.core.ui.Screen
 import org.elifba.core.ui.levelName
 
+/** [testLevels], testi bu dilde çözülebilen seviyeler. */
 @Composable
 fun ProgressScreen(
     content: ContentLibrary,
     progress: Progress,
     dailyGoal: Int,
+    testLevels: List<String>,
     onGoalChange: (Int) -> Unit,
     onOpenLesson: (Lesson) -> Unit,
     onBack: () -> Unit,
@@ -56,23 +58,23 @@ fun ProgressScreen(
             }
         }
 
-        for (id in ContentLibrary.READY_LEVELS) {
-            Heading(levelName(id))
+        for (id in content.levelIds) {
             val lessons = content.readyLevels.find { it.id == id }?.lessons.orEmpty()
                 .filter { it.kind == LessonKind.LESSON }
+            val best = progress.bestResults[id]
+            if (lessons.isEmpty() && best == null && id !in testLevels) continue
+            Heading(levelName(id))
             if (lessons.isNotEmpty()) {
                 val done = lessons.count { it.id in finished }
-                BodyText(stringResource(R.string.completed_lessons, done, lessons.size))
+                BodyText(stringResource(CoreUiR.string.completed_lessons, done, lessons.size))
                 ProgressBar(done, lessons.size)
             }
-            val best = progress.bestResults[id]
-            when {
-                best == null -> BodyText(stringResource(R.string.no_test_result))
-                else -> {
-                    val percent = NumberFormat.getPercentInstance().format(best / 100.0)
-                    BodyText(stringResource(CoreUiR.string.best_result, percent))
-                    if (best >= content.passPercent) BodyText(stringResource(R.string.level_passed))
-                }
+            if (best != null) {
+                val percent = NumberFormat.getPercentInstance().format(best / 100.0)
+                BodyText(stringResource(CoreUiR.string.best_result, percent))
+                if (best >= content.passPercent) BodyText(stringResource(R.string.level_passed))
+            } else if (id in testLevels) {
+                BodyText(stringResource(R.string.no_test_result))
             }
         }
 

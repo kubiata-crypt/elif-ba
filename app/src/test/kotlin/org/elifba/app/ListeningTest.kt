@@ -104,7 +104,7 @@ class ListeningTest {
     @Test
     fun quizAsksBySoundWhenRecorded() {
         val audio = FakeAudio()
-        compose.setContent { ElifBaTheme { QuizScreen(content, audio, "letters", {}, {}, {}, {}) } }
+        compose.setContent { ElifBaTheme { QuizScreen(content, audio, "letters", {}, {}, {}, {}, {}) } }
         // Harf testinde her üçüncü soru dinlemedir ve kaydı kendiliğinden çalar.
         repeat(2) {
             compose.onAllNodes(hasClickAction() and !hasContentDescription("Geri")).onFirst().performClick()

@@ -18,4 +18,12 @@
     <string name="letters_to_review">حروف للمراجعة</string>
     <string name="try_again">حاول مرة أخرى</string>
     <string name="finish_quiz">إنهاء</string>
+    <string name="ask_name_of_sign">ما اسم هذه العلامة؟</string>
+    <string name="ask_word_with_sign">في أيّ كلمة توجد هذه العلامة؟</string>
+    <string name="ask_heard">أيّها سمعت؟</string>
+    <string name="ask_letters_of_word">ما حروف هذه الكلمة؟</string>
+    <string name="ask_rule_of_example">أيّ حكم في هذا المثال؟</string>
+    <string name="ask_example_of_rule">أيّ مثال فيه هذا الحكم: %1$s؟</string>
+    <string name="ask_next_ayah">ما الآية التالية؟</string>
+    <string name="lessons_to_review">دروس للمراجعة</string>
 </resources>

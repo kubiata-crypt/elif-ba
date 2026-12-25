@@ -7,7 +7,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -23,16 +22,16 @@ import org.elifba.core.data.Progress
 import org.elifba.core.data.Settings
 import org.elifba.core.data.TextSize
 import org.elifba.core.data.ThemeChoice
-import org.elifba.core.ui.BodyText
-import org.elifba.core.ui.Screen
-import org.elifba.feature.lessons.LessonListScreen
 import org.elifba.feature.lessons.LessonScreen
+import org.elifba.feature.lessons.LevelListScreen
+import org.elifba.feature.lessons.LevelScreen
 import org.elifba.feature.letters.LetterScreen
 import org.elifba.feature.letters.LettersScreen
 import org.elifba.feature.letters.ListenScreen
 import org.elifba.feature.progress.ProgressScreen
 import org.elifba.feature.quiz.QuizListScreen
 import org.elifba.feature.quiz.QuizScreen
+import org.elifba.feature.quiz.quizLevels
 
 @Serializable
 internal object HomeRoute
@@ -73,9 +72,8 @@ internal object LessonsRoute
 @Serializable
 internal data class LessonRoute(val id: String)
 
-/** Ekranı henüz yazılmamış bölüm. */
 @Serializable
-internal data class PreparingRoute(val section: Section)
+internal data class LevelRoute(val id: String)
 
 @Composable
 fun ElifBaNavigation(
@@ -113,18 +111,15 @@ fun ElifBaNavigation(
                             Section.START -> LessonsRoute
                             Section.LETTERS -> LettersRoute
                             Section.AUDIO -> ListenRoute
+                            Section.TAJWID -> LevelRoute("tajwid")
                             Section.TESTS -> QuizzesRoute
                             Section.PROGRESS -> ProgressRoute
                             Section.LANGUAGE -> LanguageRoute
                             Section.SETTINGS -> SettingsRoute
-                            else -> PreparingRoute(section)
                         },
                     ) { launchSingleTop = true }
                 },
             )
-        }
-        composable<PreparingRoute> { entry ->
-            PreparingScreen(entry.toRoute<PreparingRoute>().section, onBack)
         }
         composable<LettersRoute> {
             if (content != null) LettersScreen(content, openLetter, onBack)
@@ -142,7 +137,16 @@ fun ElifBaNavigation(
         composable<LessonsRoute> {
             if (content != null) {
                 val finished = content.finished(progress.completedLessons, progress.bestResults)
-                LessonListScreen(content, finished, progress.lastOpenedLesson, openLesson, onBack)
+                val openLevel: (String) -> Unit = { navController.navigate(LevelRoute(it)) { launchSingleTop = true } }
+                LevelListScreen(content, finished, progress.lastOpenedLesson, openLevel, openLesson, onBack)
+            }
+        }
+        composable<LevelRoute> { entry ->
+            if (content != null) {
+                val finished = content.finished(progress.completedLessons, progress.bestResults)
+                LevelScreen(content, entry.toRoute<LevelRoute>().id, finished, openLesson) {
+                    navController.popBackStack<LevelRoute>(inclusive = true)
+                }
             }
         }
         composable<LessonRoute> { entry ->
@@ -176,13 +180,15 @@ fun ElifBaNavigation(
                     onAnswer = { app.record { answerQuestion() } },
                     onFinish = { percent -> app.record { finishTest(level, percent) } },
                     onOpenLetter = openLetter,
+                    onOpenLesson = { id -> openLesson(content.levels.flatMap { it.lessons }.first { it.id == id }) },
                     onBack = { navController.popBackStack<QuizRoute>(inclusive = true) },
                 )
             }
         }
         composable<ProgressRoute> {
             if (content != null) {
-                ProgressScreen(content, progress, settings.dailyGoal, onDailyGoalChange, openLesson, onBack)
+                val testLevels = remember(content) { quizLevels(content, app.audio::has) }
+                ProgressScreen(content, progress, settings.dailyGoal, testLevels, onDailyGoalChange, openLesson, onBack)
             }
         }
         composable<LanguageRoute> { LanguageScreen(onBack) }
@@ -217,11 +223,4 @@ private fun rememberContent(): ContentLibrary? {
         value = withContext(Dispatchers.IO) { repository.load(language) }
     }
     return content
-}
-
-@Composable
-private fun PreparingScreen(section: Section, onBack: () -> Unit) {
-    Screen(title = stringResource(section.title), onBack = onBack) {
-        BodyText(stringResource(R.string.section_preparing))
-    }
 }

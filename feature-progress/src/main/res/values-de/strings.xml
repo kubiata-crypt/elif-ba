@@ -4,7 +4,6 @@
     <string name="today">Heute</string>
     <string name="steps_today">Schritte: %1$d / %2$d</string>
     <string name="goal_reached">Du hast dein Tagesziel erreicht.</string>
-    <string name="completed_lessons">Abgeschlossene Lektionen: %1$d / %2$d</string>
     <string name="no_test_result">Test noch nicht versucht.</string>
     <string name="level_passed">Diesen Test hast du bestanden.</string>
     <string name="daily_goal">Tagesziel</string>

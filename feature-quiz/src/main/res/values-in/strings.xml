@@ -18,4 +18,12 @@
     <string name="letters_to_review">Huruf untuk diulang</string>
     <string name="try_again">Coba lagi</string>
     <string name="finish_quiz">Selesai</string>
+    <string name="ask_name_of_sign">Apa nama tanda ini?</string>
+    <string name="ask_word_with_sign">Kata mana yang memiliki tanda ini?</string>
+    <string name="ask_heard">Mana yang Anda dengar?</string>
+    <string name="ask_letters_of_word">Huruf apa saja yang membentuk kata ini?</string>
+    <string name="ask_rule_of_example">Hukum apa yang ada dalam contoh ini?</string>
+    <string name="ask_example_of_rule">Contoh mana yang memiliki hukum ini: %1$s?</string>
+    <string name="ask_next_ayah">Ayat mana yang berikutnya?</string>
+    <string name="lessons_to_review">Pelajaran untuk diulang</string>
 </resources>

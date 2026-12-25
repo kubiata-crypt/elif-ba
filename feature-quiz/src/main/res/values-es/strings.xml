@@ -18,4 +18,12 @@
     <string name="letters_to_review">Letras para repasar</string>
     <string name="try_again">Intentar de nuevo</string>
     <string name="finish_quiz">Terminar</string>
+    <string name="ask_name_of_sign">¿Cómo se llama este signo?</string>
+    <string name="ask_word_with_sign">¿Qué palabra tiene este signo?</string>
+    <string name="ask_heard">¿Cuál oyes?</string>
+    <string name="ask_letters_of_word">¿Qué letras forman esta palabra?</string>
+    <string name="ask_rule_of_example">¿Qué regla hay en este ejemplo?</string>
+    <string name="ask_example_of_rule">¿Qué ejemplo tiene esta regla: %1$s?</string>
+    <string name="ask_next_ayah">¿Qué versículo sigue?</string>
+    <string name="lessons_to_review">Lecciones para repasar</string>
 </resources>

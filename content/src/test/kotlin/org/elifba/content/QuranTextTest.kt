@@ -40,4 +40,15 @@ class QuranTextTest {
         assertTrue("Copyright (C) 2007-2026 Tanzil Project" in text)
         assertTrue("CHANGING IT IS NOT ALLOWED" in text)
     }
+
+    /** Derste gösterilen sure, kaynaktaki ayetin aynısıdır; yalnızca besmele ayrılır. */
+    @Test
+    fun surahLessonsShowTheExactText() {
+        val basmala = quran.verse(1, 1)
+        for (surah in listOf(103, 105, 106, 108, 109, 110, 112, 113, 114)) {
+            assertEquals(quran.verse(surah, 1), "$basmala ${quran.ayah(surah, 1)}")
+            assertEquals(quran.verse(surah, 2), quran.ayah(surah, 2))
+        }
+        assertEquals(basmala, quran.ayah(1, 1))
+    }
 }

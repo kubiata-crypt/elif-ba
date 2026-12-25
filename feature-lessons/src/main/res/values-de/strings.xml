@@ -2,7 +2,9 @@
 <resources>
     <string name="lessons_title">Lektionen</string>
     <string name="examples_title">Beispiele aus dem Koran</string>
-    <string name="more_levels_soon">Die nächsten Stufen sind in Vorbereitung.</string>
     <string name="finish_and_continue">Fertig, weiter</string>
     <string name="finish_lesson">Fertig</string>
+    <string name="signs_title">Das Zeichen</string>
+    <string name="syllables_title">Mit den Buchstaben</string>
+    <string name="listen_all">Alles anhören</string>
 </resources>

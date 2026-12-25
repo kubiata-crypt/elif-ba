@@ -9,7 +9,6 @@
     <string name="section_progress">My progress</string>
     <string name="section_language">Language</string>
     <string name="section_settings">Settings</string>
-    <string name="section_preparing">This section is being prepared.</string>
     <string name="language_system">Phone language</string>
     <string name="theme_title">Appearance</string>
     <string name="theme_system">Same as phone</string>
