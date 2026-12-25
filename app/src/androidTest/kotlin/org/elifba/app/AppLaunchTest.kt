@@ -114,13 +114,14 @@ class AppLaunchTest {
 
     private fun stepsToday(): Int {
         open(R.string.section_progress)
-        waitForText(text(ProgressR.string.progress_title))
+        val prefix = text(ProgressR.string.steps_today).substringBefore('%')
+        // Aynı sözcük aşağıdaki hedef seçeneklerinde de geçer; sayaç en üsttedir.
+        val counter = compose.onAllNodesWithText(prefix, substring = true)
+        compose.waitUntil(timeoutMillis = 30_000) { counter.fetchSemanticsNodes().isNotEmpty() }
         // Kayıtlar arka planda okunur.
         Thread.sleep(1_000)
         compose.waitForIdle()
-        val prefix = text(ProgressR.string.steps_today).substringBefore('%')
-        val line = compose.onNodeWithText(prefix, substring = true).fetchSemanticsNode()
-            .config[SemanticsProperties.Text].single().text
+        val line = counter.onFirst().fetchSemanticsNode().config[SemanticsProperties.Text].single().text
         compose.onNodeWithContentDescription(text(CoreUiR.string.back)).performClick()
         return line.removePrefix(prefix).substringBefore(' ').toInt()
     }
