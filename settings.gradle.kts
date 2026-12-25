@@ -19,6 +19,7 @@ rootProject.name = "elif-ba"
 
 include(
     ":app",
+    ":benchmark",
     ":core-ui",
     ":core-data",
     ":core-audio",

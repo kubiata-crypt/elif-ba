@@ -54,16 +54,15 @@ import org.elifba.core.ui.Screen
 import org.elifba.core.ui.levelName
 import org.elifba.feature.letters.tile
 
-/** [bestResults], seviyeden en iyi yüzdeye. */
+/** [levels], [quizLevels] sonucudur; [bestResults], seviyeden en iyi yüzdeye. */
 @Composable
 fun QuizListScreen(
     content: ContentLibrary,
-    audio: ClipAudio,
+    levels: List<String>,
     bestResults: Map<String, Int>,
     onOpen: (String) -> Unit,
     onBack: () -> Unit,
 ) {
-    val levels = remember(content, audio) { quizLevels(content, audio::has) }
     Screen(title = stringResource(R.string.quizzes_title), onBack = onBack) {
         Column {
             for (level in levels) {

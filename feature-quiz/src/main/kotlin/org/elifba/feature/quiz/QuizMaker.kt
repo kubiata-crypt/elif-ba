@@ -61,7 +61,7 @@ internal data class Question(
     val lesson: String? = null,
 )
 
-/** Testi bu dilde ve bu kayıtlarla çözülebilen seviyeler. */
+/** Testi bu dilde ve bu kayıtlarla çözülebilen seviyeler. Yavaştır, ana iş parçacığında çağrılmamalıdır. */
 fun quizLevels(content: ContentLibrary, hasClip: (String) -> Boolean): List<String> =
     content.levelIds.filter { makeQuiz(it, content, hasClip, seed = 0).isNotEmpty() }
 

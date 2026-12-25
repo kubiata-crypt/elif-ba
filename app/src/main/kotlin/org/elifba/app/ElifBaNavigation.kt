@@ -83,7 +83,8 @@ fun ElifBaNavigation(
     onDailyGoalChange: (Int) -> Unit,
 ) {
     val navController = rememberNavController()
-    val content = rememberContent()
+    val loaded = rememberContent()
+    val content = loaded?.library
     val app = LocalContext.current.applicationContext as ElifBaApp
     val onBack: () -> Unit = { navController.popBackStack(HomeRoute, inclusive = false) }
     // Sonraki harfe veya derse geçince geri tuşu yine listeye döner.
@@ -168,7 +169,7 @@ fun ElifBaNavigation(
             }
         }
         composable<QuizzesRoute> {
-            if (content != null) QuizListScreen(content, app.audio, progress.bestResults, openQuiz, onBack)
+            if (loaded != null) QuizListScreen(loaded.library, loaded.testLevels, progress.bestResults, openQuiz, onBack)
         }
         composable<QuizRoute> { entry ->
             if (content != null) {
@@ -186,9 +187,8 @@ fun ElifBaNavigation(
             }
         }
         composable<ProgressRoute> {
-            if (content != null) {
-                val testLevels = remember(content) { quizLevels(content, app.audio::has) }
-                ProgressScreen(content, progress, settings.dailyGoal, testLevels, onDailyGoalChange, openLesson, onBack)
+            if (loaded != null) {
+                ProgressScreen(loaded.library, progress, settings.dailyGoal, loaded.testLevels, onDailyGoalChange, openLesson, onBack)
             }
         }
         composable<LanguageRoute> { LanguageScreen(onBack) }
@@ -214,13 +214,18 @@ fun ElifBaNavigation(
     }
 }
 
+private class LoadedContent(val library: ContentLibrary, val testLevels: List<String>)
+
 /** Dosyalar arka planda okunur; hazır olana kadar `null`. */
 @Composable
-private fun rememberContent(): ContentLibrary? {
-    val repository = (LocalContext.current.applicationContext as ElifBaApp).content
+private fun rememberContent(): LoadedContent? {
+    val app = LocalContext.current.applicationContext as ElifBaApp
     val language = LocalConfiguration.current.locales[0].language
-    val content by produceState<ContentLibrary?>(initialValue = null, language) {
-        value = withContext(Dispatchers.IO) { repository.load(language) }
+    val content by produceState<LoadedContent?>(initialValue = null, language) {
+        value = withContext(Dispatchers.IO) {
+            val library = app.content.load(language)
+            LoadedContent(library, quizLevels(library, app.availableClips::contains))
+        }
     }
     return content
 }

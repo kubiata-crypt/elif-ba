@@ -1,7 +1,6 @@
 package org.elifba.app
 
 import android.app.Application
-import android.content.pm.ApplicationInfo
 import androidx.core.net.toUri
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
@@ -30,16 +29,15 @@ class ElifBaApp : Application() {
         recording.launch { progress.action() }
     }
 
-    /** Onaysız ders metinleri yalnızca deneme (debug) sürümünde görünür. */
-    val content by lazy {
-        val debuggable = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
-        ContentRepository(assets, includeDrafts = debuggable)
-    }
+    /** Onaysız ders metinleri yayın sürümünde görünmez. */
+    val content by lazy { ContentRepository(assets, BuildConfig.SHOW_DRAFTS) }
 
     val recordings by lazy { content.recordings() }
 
+    val availableClips by lazy { recordings.available(content.includeDrafts) }
+
     val audio: ClipAudio by lazy {
-        ClipPlayer(this, recordings.available(content.includeDrafts)) { clip ->
+        ClipPlayer(this, availableClips) { clip ->
             "asset:///${Recordings.assetPath(clip)}".toUri()
         }
     }

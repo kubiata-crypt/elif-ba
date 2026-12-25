@@ -12,6 +12,29 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildTypes {
+        debug {
+            buildConfigField("boolean", "SHOW_DRAFTS", "true")
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            buildConfigField("boolean", "SHOW_DRAFTS", "false")
+        }
+        // Hız ölçümü: yayın sürümüyle aynı derlenir, ama taslak dersler de açılabilir. Dağıtılmaz.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+            buildConfigField("boolean", "SHOW_DRAFTS", "true")
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
     androidResources {
         // Sistem ayarlarındaki uygulama dili listesini values-* klasörlerinden üretir.
         generateLocaleConfig = true
@@ -42,6 +65,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.profileinstaller)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     testImplementation(platform(libs.androidx.compose.bom))
