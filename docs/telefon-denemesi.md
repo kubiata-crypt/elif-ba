@@ -50,4 +50,4 @@ Telefon: ……………… Android sürümü: ……………… Tarih: ……�
 
 | Telefon | Android | Sürüm | Tarih | Sonuç |
 |---|---|---|---|---|
-| Honor 90 | 16 | 0.1.0 ve sonrası (deneme) | 25.12.2026 | Uçak modunda açılış, harf ve harekeler, Fâtiha, **Devam et**, çok büyük yazı ve koyu ana ekran: sorun yok. Yan çevirme: ekran boşa gidiyordu, 0.1.2'de düzeltildi. Arapça: sorun yok. Harf kutusu ekranı kaplıyordu, 0.1.3'te küçültüldü; telefonda yeniden bakılacak. Testler, yeniden başlatma ve başka kullanıcılar: henüz denenmedi. |
+| Honor 90 | 16 | 0.1.0 ve sonrası (deneme) | 25.12.2026 | Uçak modunda açılış, harf ve harekeler, Fâtiha, **Devam et**, çok büyük yazı ve koyu ana ekran: sorun yok. Yan çevirme: ekran boşa gidiyordu, 0.1.2'de düzeltildi. Arapça: sorun yok. Harf kutusu ekranı kaplıyordu, 0.1.3'te küçültüldü; telefonda yeniden bakılacak. Test soruları ekrana sığmıyordu, 0.1.4'te düzeltildi; telefonda yeniden bakılacak. Yeniden başlatma ve başka kullanıcılar: henüz denenmedi. |

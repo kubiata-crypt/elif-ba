@@ -166,6 +166,11 @@ abstract class ReadableScreens(
             repeat(10) { number ->
                 assertNothingCutOff()
                 compose.onAllNodes(isOption).onFirst().performScrollTo().performClick()
+                // Harf soruları kaydırmadan bütünüyle görünür.
+                if (name == names.first() && !sideways) {
+                    compose.onNodeWithContentDescription(compose.activity.getString(CoreUiR.string.back)).assertIsDisplayed()
+                    compose.onNodeWithText(compose.activity.getString(QuizR.string.next_question)).assertIsDisplayed()
+                }
                 if (number < 2) screenshot("test-${names.indexOf(name)}-$number")
                 compose.onNodeWithText(compose.activity.getString(QuizR.string.next_question)).performScrollTo().performClick()
             }
@@ -315,11 +320,11 @@ class LargeTextTest(language: String) : ReadableScreens(language, fontScale = 2f
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36])
-class SidewaysTest(language: String) : ReadableScreens(language, fontScale = 1f, sideways = true) {
+class SidewaysTest(language: String, fontScale: Float) : ReadableScreens(language, fontScale, sideways = true) {
     companion object {
         @JvmStatic
-        @Parameters(name = "{0}")
-        fun parameters() = listOf("tr", "de", "ar")
+        @Parameters(name = "{0} {1}")
+        fun parameters() = listOf(arrayOf<Any>("tr", 1f), arrayOf<Any>("de", 1f), arrayOf<Any>("ar", 1f), arrayOf<Any>("tr", 1.4f), arrayOf<Any>("de", 1.4f))
     }
 }
 

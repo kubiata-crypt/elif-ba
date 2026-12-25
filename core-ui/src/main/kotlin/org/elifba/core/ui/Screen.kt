@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,9 +39,15 @@ import androidx.compose.ui.unit.dp
 /**
  * Bütün ekranların ortak çerçevesi. Başlık içerikle birlikte kayar; böylece çok büyük
  * yazıda bile kesilmez ve ekranı kaplamaz. İçerik saat ve pil simgelerinin altına girmez.
+ * [besideBack] geri okuyla aynı satırda durur.
  */
 @Composable
-fun Screen(title: String?, onBack: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+fun Screen(
+    title: String?,
+    onBack: (() -> Unit)?,
+    besideBack: @Composable RowScope.() -> Unit = {},
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Scaffold { insets ->
         Box(
             modifier = Modifier.fillMaxSize().padding(insets).consumeWindowInsets(insets).verticalScroll(rememberScrollState()),
@@ -52,12 +59,15 @@ fun Screen(title: String?, onBack: (() -> Unit)?, content: @Composable ColumnSco
             ) {
                 if (onBack != null) {
                     // Okun kendisi başlıkla hizalansın; dokunma alanı dışa taşar.
-                    IconButton(onClick = onBack, modifier = Modifier.offset(x = (-12).dp).size(56.dp)) {
-                        Icon(
-                            painterResource(R.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.back),
-                            modifier = Modifier.size(32.dp),
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = onBack, modifier = Modifier.offset(x = (-12).dp).size(56.dp)) {
+                            Icon(
+                                painterResource(R.drawable.ic_arrow_back),
+                                contentDescription = stringResource(R.string.back),
+                                modifier = Modifier.size(32.dp),
+                            )
+                        }
+                        besideBack()
                     }
                 }
                 if (title != null) {

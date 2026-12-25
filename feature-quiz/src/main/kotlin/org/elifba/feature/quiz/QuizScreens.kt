@@ -2,13 +2,21 @@ package org.elifba.feature.quiz
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -110,7 +118,6 @@ fun QuizScreen(
         val question = questions.getOrNull(current)
         if (question != null) {
             QuestionScreen(
-                title = levelName(level),
                 number = current + 1,
                 question = question,
                 content = content,
@@ -146,9 +153,9 @@ fun QuizScreen(
     }
 }
 
+/** Kaydırmayı azaltmak için sıra sayısı geri okunun yanında durur, seviyenin adı yazılmaz. */
 @Composable
 private fun QuestionScreen(
-    title: String,
     number: Int,
     question: Question,
     content: ContentLibrary,
@@ -158,30 +165,71 @@ private fun QuestionScreen(
     onNext: () -> Unit,
     onBack: () -> Unit,
 ) {
-    Screen(title = title, onBack = onBack) {
-        BodyText(stringResource(CoreUiR.string.count_of, number, QUESTION_COUNT))
-        LinearProgressIndicator(
-            progress = { (number - 1f) / QUESTION_COUNT },
-            // Sayı zaten okunuyor.
-            modifier = Modifier.fillMaxWidth().height(8.dp).clearAndSetSemantics {},
-        )
-        Heading(questionText(question))
-        question.clip?.let { SoundPrompt(it, audio, playNow = answer == null) }
-        question.prompt?.let { Prompt(it) }
-        // Tek harf ve heceler yan yana sığar.
-        val columns = if (question.options.all { it.isShort }) 2 else 1
-        for (row in question.options.indices.chunked(columns)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                for (i in row) {
-                    Option(i, question.correct, answer, onAnswer, Modifier.weight(1f)) { OptionLabel(question.options[i]) }
+    Screen(title = null, onBack = onBack, besideBack = { Progress(number) }) {
+        BoxWithConstraints {
+            val sideways = maxWidth >= 600.dp
+            val hasPrompt = question.clip != null || question.prompt != null
+            val prompt: @Composable () -> Unit = {
+                Heading(questionText(question))
+                question.clip?.let { SoundPrompt(it, audio, playNow = answer == null) }
+                question.prompt?.let { Prompt(it) }
+            }
+            val columns = when {
+                // Tek harf, hece ve harf adları yan yana sığar.
+                question.options.all { it.isShort } -> if (sideways && !hasPrompt) 4 else 2
+                question.ask == Ask.NAME_BY_LETTER -> 2
+                sideways && question.options.none { it is Item.Arabic } -> 2
+                else -> 1
+            }
+            if (sideways && hasPrompt) {
+                Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                    Column(Modifier.weight(2f), Arrangement.spacedBy(16.dp)) { prompt() }
+                    Column(Modifier.weight(3f), Arrangement.spacedBy(12.dp)) { Options(question, columns, answer, onAnswer) }
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    prompt()
+                    Options(question, columns, answer, onAnswer)
                 }
             }
         }
-        if (answer != null) {
-            Feedback(right = answer == question.correct)
-            Button(onClick = onNext, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
-                Text(stringResource(R.string.next_question), style = MaterialTheme.typography.titleMedium)
+        if (answer != null) AnswerFeedback(right = answer == question.correct, onNext)
+    }
+}
+
+@Composable
+private fun RowScope.Progress(number: Int) {
+    LinearProgressIndicator(
+        progress = { (number - 1f) / QUESTION_COUNT },
+        // Sayı zaten okunuyor.
+        modifier = Modifier.weight(1f).height(8.dp).clearAndSetSemantics {},
+    )
+    Spacer(Modifier.width(16.dp))
+    BodyText(stringResource(CoreUiR.string.count_of, number, QUESTION_COUNT))
+}
+
+@Composable
+private fun Options(question: Question, columns: Int, answer: Int?, onAnswer: (Int) -> Unit) {
+    for (row in question.options.indices.chunked(columns)) {
+        Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
+            for (i in row) {
+                Option(i, question.correct, answer, onAnswer, Modifier.weight(1f).fillMaxHeight()) {
+                    OptionLabel(question.options[i], narrow = columns > 1)
+                }
             }
+        }
+    }
+}
+
+/** Uzun sorularda **Devam** düğmesi aşağıda kalmasın diye cevaptan sonra ekran oraya kayar. */
+@Composable
+private fun AnswerFeedback(right: Boolean, onNext: () -> Unit) {
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(Unit) { requester.bringIntoView() }
+    Column(Modifier.bringIntoViewRequester(requester), Arrangement.spacedBy(12.dp)) {
+        Feedback(right)
+        Button(onClick = onNext, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
+            Text(stringResource(R.string.next_question), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
@@ -236,7 +284,11 @@ private fun Prompt(item: Item) {
     ) {
         when (item) {
             is Item.Letters -> CenteredLetter(item.text, 80.dp, Modifier.padding(16.dp), grows = false)
-            is Item.Arabic -> ArabicText(item.text, if (item.isShort) 64.dp else 36.dp, Modifier.padding(12.dp))
+            is Item.Arabic -> if (item.isShort) {
+                CenteredLetter(item.text, 72.dp, Modifier.padding(16.dp), grows = false)
+            } else {
+                ArabicText(item.text, 36.dp, Modifier.padding(12.dp))
+            }
             is Item.Name -> Heading(item.text)
             is Item.Label -> Heading(stringResource(item.id))
         }
@@ -244,21 +296,22 @@ private fun Prompt(item: Item) {
 }
 
 @Composable
-private fun OptionLabel(item: Item) {
+private fun OptionLabel(item: Item, narrow: Boolean) {
     val modifier = Modifier.fillMaxWidth()
     when (item) {
         is Item.Letters -> CenteredLetter(item.text, if (item.isShort) 52.dp else 36.dp, modifier.padding(horizontal = 8.dp, vertical = 16.dp))
         is Item.Arabic -> ArabicText(item.text, if (item.isShort) 44.dp else 32.dp, modifier.padding(horizontal = 40.dp, vertical = 8.dp))
-        is Item.Name -> NameLabel(item.text)
-        is Item.Label -> NameLabel(stringResource(item.id))
+        is Item.Name -> NameLabel(item.text, narrow)
+        is Item.Label -> NameLabel(stringResource(item.id), narrow)
     }
 }
 
+/** Yan yana duran adlar kenara yaklaşır; cevap işareti üstlerinde kalır. */
 @Composable
-private fun NameLabel(text: String) {
+private fun NameLabel(text: String, narrow: Boolean) {
     Text(
         text,
-        Modifier.fillMaxWidth().padding(horizontal = 48.dp, vertical = 18.dp),
+        Modifier.fillMaxWidth().padding(horizontal = if (narrow) 8.dp else 48.dp, vertical = if (narrow) 24.dp else 18.dp),
         textAlign = TextAlign.Center,
         style = MaterialTheme.typography.titleMedium,
     )
@@ -323,7 +376,7 @@ private fun Option(
             else -> colors.onSurface
         },
     ) {
-        Box {
+        Box(contentAlignment = Alignment.Center) {
             label()
             if (isRight || isWrong) {
                 Icon(
