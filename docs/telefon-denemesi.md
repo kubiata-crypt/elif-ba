@@ -45,3 +45,9 @@ Telefon: ……………… Android sürümü: ……………… Tarih: ……�
 - [ ] Her harfin sesi doğru harfe ait
 - [ ] Yavaş ve tekrar çalışıyor
 - [ ] Başka uygulamaya geçince ses duruyor
+
+## Denenen telefonlar
+
+| Telefon | Android | Sürüm | Tarih | Sonuç |
+|---|---|---|---|---|
+| Honor 90 | 16 | 0.1.0 ve sonrası (deneme) | 25.12.2026 | Uçak modunda açılış, harf ve harekeler, Fâtiha, **Devam et**, çok büyük yazı ve koyu ana ekran: sorun yok. Yan çevirme: ekran boşa gidiyordu, 0.1.2'de düzeltildi; telefonda yeniden bakılacak. Testler, yeniden başlatma, Arapça ve başka kullanıcılar: henüz denenmedi. |
