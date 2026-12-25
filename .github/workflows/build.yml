@@ -106,7 +106,7 @@ jobs:
           disable-animations: true
           script: |
             sh tools/interneti_kes.sh
-            ./gradlew :benchmark:connectedBenchmarkAndroidTest
+            sh tools/hiz_olc.sh
       - name: Düşen testleri yazdır
         if: failure()
         run: find benchmark/build -path '*androidTest-results*' -name '*.xml' -exec grep -A 25 '<failure' {} +
@@ -115,6 +115,10 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/olcum_ozeti.py benchmark/build/outputs | tee -a "$GITHUB_STEP_SUMMARY"
+      # Yeni profil: günlükteki satırlar `base64 -d | gunzip` ile açılır.
+      - name: Derleme profilini yazdır
+        if: matrix.api == 36
+        run: find benchmark/build/outputs -name '*baseline-prof.txt' -print -quit | xargs cat | gzip -9 | base64 -w 1000
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

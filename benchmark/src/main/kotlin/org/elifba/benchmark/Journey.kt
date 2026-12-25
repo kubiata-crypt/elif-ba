@@ -30,8 +30,7 @@ internal fun MacrobenchmarkScope.walkThroughApp() {
     repeat(3) { back() }
     waitFor(START)
 
-    open("Tajweed lessons", expect = "Ghunnah")
-    scroll()
+    open("Tajweed lessons", expect = "Where letters are pronounced")
     open("Ghunnah", expect = null)
     scroll()
     repeat(2) { back() }

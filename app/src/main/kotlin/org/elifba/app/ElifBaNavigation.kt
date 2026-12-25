@@ -22,6 +22,7 @@ import org.elifba.core.data.Progress
 import org.elifba.core.data.Settings
 import org.elifba.core.data.TextSize
 import org.elifba.core.data.ThemeChoice
+import org.elifba.core.ui.LoadingScreen
 import org.elifba.feature.lessons.LessonScreen
 import org.elifba.feature.lessons.LevelListScreen
 import org.elifba.feature.lessons.LevelScreen
@@ -83,8 +84,8 @@ fun ElifBaNavigation(
     onDailyGoalChange: (Int) -> Unit,
 ) {
     val navController = rememberNavController()
-    val loaded = rememberContent()
-    val content = loaded?.library
+    val content = rememberContent()
+    val testLevels = rememberTestLevels(content)
     val app = LocalContext.current.applicationContext as ElifBaApp
     val onBack: () -> Unit = { navController.popBackStack(HomeRoute, inclusive = false) }
     // Sonraki harfe veya derse geçince geri tuşu yine listeye döner.
@@ -123,23 +124,35 @@ fun ElifBaNavigation(
             )
         }
         composable<LettersRoute> {
-            if (content != null) LettersScreen(content, openLetter, onBack)
+            if (content != null) {
+                LettersScreen(content, openLetter, onBack)
+            } else {
+                LoadingScreen(onBack)
+            }
         }
         composable<LetterRoute> { entry ->
             if (content != null) {
                 LetterScreen(content, app.audio, entry.toRoute<LetterRoute>().id, openLetter) {
                     navController.popBackStack<LetterRoute>(inclusive = true)
                 }
+            } else {
+                LoadingScreen(onBack)
             }
         }
         composable<ListenRoute> {
-            if (content != null) ListenScreen(content, app.audio, onBack)
+            if (content != null) {
+                ListenScreen(content, app.audio, onBack)
+            } else {
+                LoadingScreen(onBack)
+            }
         }
         composable<LessonsRoute> {
             if (content != null) {
                 val finished = content.finished(progress.completedLessons, progress.bestResults)
                 val openLevel: (String) -> Unit = { navController.navigate(LevelRoute(it)) { launchSingleTop = true } }
                 LevelListScreen(content, finished, progress.lastOpenedLesson, openLevel, openLesson, onBack)
+            } else {
+                LoadingScreen(onBack)
             }
         }
         composable<LevelRoute> { entry ->
@@ -148,6 +161,8 @@ fun ElifBaNavigation(
                 LevelScreen(content, entry.toRoute<LevelRoute>().id, finished, openLesson) {
                     navController.popBackStack<LevelRoute>(inclusive = true)
                 }
+            } else {
+                LoadingScreen(onBack)
             }
         }
         composable<LessonRoute> { entry ->
@@ -166,10 +181,16 @@ fun ElifBaNavigation(
                     onOpenLetter = openLetter,
                     onBack = close,
                 )
+            } else {
+                LoadingScreen(onBack)
             }
         }
         composable<QuizzesRoute> {
-            if (loaded != null) QuizListScreen(loaded.library, loaded.testLevels, progress.bestResults, openQuiz, onBack)
+            if (content != null && testLevels != null) {
+                QuizListScreen(content, testLevels, progress.bestResults, openQuiz, onBack)
+            } else {
+                LoadingScreen(onBack)
+            }
         }
         composable<QuizRoute> { entry ->
             if (content != null) {
@@ -184,11 +205,15 @@ fun ElifBaNavigation(
                     onOpenLesson = { id -> openLesson(content.levels.flatMap { it.lessons }.first { it.id == id }) },
                     onBack = { navController.popBackStack<QuizRoute>(inclusive = true) },
                 )
+            } else {
+                LoadingScreen(onBack)
             }
         }
         composable<ProgressRoute> {
-            if (loaded != null) {
-                ProgressScreen(loaded.library, progress, settings.dailyGoal, loaded.testLevels, onDailyGoalChange, openLesson, onBack)
+            if (content != null && testLevels != null) {
+                ProgressScreen(content, progress, settings.dailyGoal, testLevels, onDailyGoalChange, openLesson, onBack)
+            } else {
+                LoadingScreen(onBack)
             }
         }
         composable<LanguageRoute> { LanguageScreen(onBack) }
@@ -214,18 +239,23 @@ fun ElifBaNavigation(
     }
 }
 
-private class LoadedContent(val library: ContentLibrary, val testLevels: List<String>)
-
 /** Dosyalar arka planda okunur; hazır olana kadar `null`. */
 @Composable
-private fun rememberContent(): LoadedContent? {
+private fun rememberContent(): ContentLibrary? {
     val app = LocalContext.current.applicationContext as ElifBaApp
     val language = LocalConfiguration.current.locales[0].language
-    val content by produceState<LoadedContent?>(initialValue = null, language) {
-        value = withContext(Dispatchers.IO) {
-            val library = app.content.load(language)
-            LoadedContent(library, quizLevels(library, app.availableClips::contains))
-        }
+    val content by produceState<ContentLibrary?>(initialValue = null, language) {
+        value = withContext(Dispatchers.IO) { app.content.load(language) }
     }
     return content
+}
+
+/** Soruları hazırlamak uzun sürer; dersler onu beklemez. */
+@Composable
+private fun rememberTestLevels(content: ContentLibrary?): List<String>? {
+    val app = LocalContext.current.applicationContext as ElifBaApp
+    val levels by produceState<List<String>?>(initialValue = null, content) {
+        value = content?.let { withContext(Dispatchers.Default) { quizLevels(it, app.availableClips::contains) } }
+    }
+    return levels
 }

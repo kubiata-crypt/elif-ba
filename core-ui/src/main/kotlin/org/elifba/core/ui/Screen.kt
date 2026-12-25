@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
  * yazıda bile kesilmez ve ekranı kaplamaz.
  */
 @Composable
-fun Screen(title: String, onBack: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+fun Screen(title: String?, onBack: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
     Scaffold { insets ->
         Box(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(insets),
@@ -59,17 +59,23 @@ fun Screen(title: String, onBack: (() -> Unit)?, content: @Composable ColumnScop
                         )
                     }
                 }
-                Text(
-                    text = title,
-                    modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                if (title != null) {
+                    Text(
+                        text = title,
+                        modifier = Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 content()
             }
         }
     }
 }
+
+/** Dosyalar okunurken: ekran boş kalmasın, geri dönülebilsin. */
+@Composable
+fun LoadingScreen(onBack: () -> Unit) = Screen(title = null, onBack = onBack) {}
 
 @Composable
 fun BodyText(text: String) {
