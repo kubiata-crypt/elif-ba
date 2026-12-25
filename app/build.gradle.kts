@@ -9,7 +9,7 @@ android {
         applicationId = "org.elifba.app"
         // Yayın akışı her seferinde artan bir sayı verir; küçük sayı büyüğün üzerine kurulamaz.
         versionCode = providers.gradleProperty("versionCode").getOrElse("1").toInt()
-        versionName = "0.1.2"
+        versionName = "0.1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

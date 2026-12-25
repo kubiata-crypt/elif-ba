@@ -1,5 +1,8 @@
 package org.elifba.core.ui
 
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.Typeface
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,8 +18,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -30,12 +38,14 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.times
+import kotlin.math.roundToInt
 
 /** Kur'an metnindeki bütün işaretleri içerir; her cihazda aynı görünür. */
 private val QuranFont = FontFamily(Font(R.font.amiri_quran))
@@ -44,6 +54,9 @@ private const val MAX_ARABIC_SCALE = 1.5f
 
 /** Yazı tipindeki harfler taban çizgisinin 0,58 altı ile 1,01 üstü arasındadır. */
 private const val LETTER_LINE_HEIGHT = 1.8f
+
+/** En uzun harfler bile bu yüksekliğe sığar; böylece bütün kutular aynı boydadır. */
+private const val CENTERED_HEIGHT = 1.15f
 
 /** Harekeli Kur'an kelimesi; satır, en yüksek işaret için bile yeterince geniştir. */
 @Composable
@@ -59,6 +72,34 @@ fun LetterText(letter: String, size: Dp, modifier: Modifier = Modifier) {
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Bottom, LineHeightStyle.Trim.None),
     )
     Text(letter, modifier, style = style)
+}
+
+/**
+ * Kutusunda tek duran büyük harf. Kutu yalnızca harf kadardır ve harf tam ortasındadır;
+ * satırdaki boş paylar yer kaplamaz. [grows] değilse yazı boyutu ayarıyla büyümez.
+ */
+@Composable
+fun CenteredLetter(letter: String, size: Dp, modifier: Modifier = Modifier, grows: Boolean = true) {
+    val style = if (grows) arabicStyle(size) else arabicStyle(size, maxScale = 1f)
+    val font by LocalFontFamilyResolver.current.resolve(QuranFont)
+    val fontPx = with(LocalDensity.current) { style.fontSize.toPx() }
+    val ink = remember(letter, fontPx, font) {
+        val paint = Paint().apply {
+            typeface = font as Typeface
+            textSize = fontPx
+        }
+        Rect().also { paint.getTextBounds(letter, 0, letter.length, it) }
+    }
+    Text(
+        letter,
+        modifier.layout { measurable, constraints ->
+            val text = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+            val height = maxOf(ink.height(), (fontPx * CENTERED_HEIGHT).roundToInt())
+            // Mürekkebin ortası kutunun ortasına gelsin.
+            layout(text.width, height) { text.place(0, height / 2 - text[FirstBaseline] - ink.centerY()) }
+        },
+        style = style,
+    )
 }
 
 /** Kaydı varsa dokununca okunan kelime; [onPlay] yoksa düz metindir. */
@@ -87,11 +128,11 @@ fun PlayableWord(word: String, size: Dp, playLabel: String, modifier: Modifier =
  * ekrana sığsın.
  */
 @Composable
-private fun arabicStyle(size: Dp): TextStyle {
+private fun arabicStyle(size: Dp, maxScale: Float = MAX_ARABIC_SCALE): TextStyle {
     val density = LocalDensity.current
     return TextStyle(
         fontFamily = QuranFont,
-        fontSize = with(density) { (fontScale.coerceIn(1f, MAX_ARABIC_SCALE) * size).toSp() },
+        fontSize = with(density) { (fontScale.coerceIn(1f, maxScale) * size).toSp() },
         textAlign = TextAlign.Center,
         textDirection = TextDirection.Rtl,
         // Ekran okuyucu Arapça sesiyle okusun.

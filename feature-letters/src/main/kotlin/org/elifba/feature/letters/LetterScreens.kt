@@ -1,12 +1,14 @@
 package org.elifba.feature.letters
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -24,6 +26,7 @@ import org.elifba.content.ContentLibrary
 import org.elifba.content.Letter
 import org.elifba.core.audio.ClipAudio
 import org.elifba.core.ui.BodyText
+import org.elifba.core.ui.CenteredLetter
 import org.elifba.core.ui.DraftNotice
 import org.elifba.core.ui.Heading
 import org.elifba.core.ui.LetterGrid
@@ -58,20 +61,29 @@ fun LetterScreen(
     val text = content.text(item)
 
     Screen(title = text?.title ?: letter.char, onBack = onBack) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.primary,
-        ) {
-            LetterText(letter.char, 112.dp, Modifier.padding(bottom = 24.dp))
+        BoxWithConstraints {
+            val description: @Composable () -> Unit = {
+                if (text == null) {
+                    BodyText(stringResource(CoreUiR.string.content_preparing))
+                } else {
+                    if (content.isDraft(item)) DraftNotice()
+                    text.body.forEach { BodyText(it) }
+                }
+            }
+            // Yan çevrilmiş telefonda açıklama harfin yanında durur; kaydırmadan okunur.
+            if (maxWidth >= 600.dp) {
+                Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                    LetterCard(letter.char, Modifier.width(220.dp))
+                    Column(Modifier.weight(1f), Arrangement.spacedBy(16.dp)) { description() }
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    LetterCard(letter.char, Modifier.fillMaxWidth())
+                    description()
+                }
+            }
         }
         LetterSounds(letter.id, Clips.soundsOf(letter), listening)
-        if (text == null) {
-            BodyText(stringResource(CoreUiR.string.content_preparing))
-        } else {
-            if (content.isDraft(item)) DraftNotice()
-            text.body.forEach { BodyText(it) }
-        }
 
         Heading(stringResource(R.string.shapes_title))
         if (shapesOf(letter).isEmpty()) {
@@ -106,6 +118,13 @@ fun LetterScreen(
 }
 
 @Composable
+private fun LetterCard(letter: String, modifier: Modifier) {
+    Surface(modifier, MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primary) {
+        CenteredLetter(letter, 96.dp, Modifier.padding(16.dp), grows = false)
+    }
+}
+
+@Composable
 private fun ButtonText(text: String) {
     Text(text, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
 }
@@ -120,9 +139,11 @@ private fun ShapeCard(shape: LetterShape, word: String?, onPlay: (() -> Unit)?) 
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
             Text(stringResource(shape.label), style = MaterialTheme.typography.titleMedium)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                LetterText(shape.text, 48.dp, Modifier.weight(1f))
-                if (word != null) {
+            if (word == null) {
+                CenteredLetter(shape.text, 48.dp, Modifier.fillMaxWidth().padding(vertical = 4.dp))
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    LetterText(shape.text, 48.dp, Modifier.weight(1f))
                     PlayableWord(word, 36.dp, stringResource(R.string.listen), Modifier.weight(2f), onPlay)
                 }
             }

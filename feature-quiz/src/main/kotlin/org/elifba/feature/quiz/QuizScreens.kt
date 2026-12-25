@@ -45,9 +45,9 @@ import org.elifba.content.ContentLibrary
 import org.elifba.core.audio.ClipAudio
 import org.elifba.core.ui.ArabicText
 import org.elifba.core.ui.BodyText
+import org.elifba.core.ui.CenteredLetter
 import org.elifba.core.ui.Heading
 import org.elifba.core.ui.LetterGrid
-import org.elifba.core.ui.LetterText
 import org.elifba.core.ui.LinkRow
 import org.elifba.core.ui.R as CoreUiR
 import org.elifba.core.ui.Screen
@@ -235,7 +235,7 @@ private fun Prompt(item: Item) {
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         when (item) {
-            is Item.Letters -> LetterText(item.text, 80.dp, Modifier.padding(bottom = 16.dp))
+            is Item.Letters -> CenteredLetter(item.text, 80.dp, Modifier.padding(16.dp), grows = false)
             is Item.Arabic -> ArabicText(item.text, if (item.isShort) 64.dp else 36.dp, Modifier.padding(12.dp))
             is Item.Name -> Heading(item.text)
             is Item.Label -> Heading(stringResource(item.id))
@@ -247,7 +247,7 @@ private fun Prompt(item: Item) {
 private fun OptionLabel(item: Item) {
     val modifier = Modifier.fillMaxWidth()
     when (item) {
-        is Item.Letters -> LetterText(item.text, if (item.isShort) 52.dp else 36.dp, modifier.padding(bottom = 8.dp))
+        is Item.Letters -> CenteredLetter(item.text, if (item.isShort) 52.dp else 36.dp, modifier.padding(horizontal = 8.dp, vertical = 16.dp))
         is Item.Arabic -> ArabicText(item.text, if (item.isShort) 44.dp else 32.dp, modifier.padding(horizontal = 40.dp, vertical = 8.dp))
         is Item.Name -> NameLabel(item.text)
         is Item.Label -> NameLabel(stringResource(item.id))

@@ -32,11 +32,12 @@ class ContentLanguageTest {
     fun indonesianPhoneGetsIndonesianLessons() = assertLessonsOpen("Memulai")
 
     private fun assertLessonsOpen(firstLesson: String) {
-        compose.onNodeWithText(compose.activity.getString(R.string.section_start)).performScrollTo().performClick()
+        val start = compose.activity.getString(R.string.section_start)
         val level = compose.activity.getString(CoreUiR.string.level_letters)
-        for (text in listOf(level, firstLesson)) {
+        // Ana ekran da ayarlar okunduktan sonra gelir.
+        for (text in listOf(start, level, firstLesson)) {
             compose.waitUntil(timeoutMillis = 30_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText(text).performClick()
+            compose.onNodeWithText(text).performScrollTo().performClick()
         }
     }
 }
