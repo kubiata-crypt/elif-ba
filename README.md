@@ -3,7 +3,7 @@
 Kur'an okumayı öğreten ücretsiz, reklamsız ve çevrimdışı Android uygulaması.
 Hesap istemez; ilerleme yalnızca cihazda saklanır.
 
-**Durum:** 5. aşama (harf eğitimi). 29 harfin sayfası ve ilk iki seviyenin dersleri çalışır. Ders metinleri yalnızca Türkçedir ve uzman onayı bekler; onaysız metin yayın sürümünde görünmez. Ses ve testler henüz yok.
+**Durum:** 6. aşama (ses). Ses sistemi, yavaş dinleme ve tekrar hazır; hocanın kayıtları bekleniyor, bu yüzden uygulamada henüz ses yok. 29 harfin sayfası ve ilk iki seviyenin dersleri çalışır. Ders metinleri yalnızca Türkçedir ve uzman onayı bekler; onaysız metin ve kayıt yayın sürümünde yer almaz.
 
 ## Derleme
 
@@ -28,7 +28,7 @@ GitHub her gönderimde APK'yı derler: **Actions → son çalışma → Artifact
 | `content` | Ders içeriği ve Kur'an metni |
 | `feature-*` | Dersler, harfler, testler, ilerleme ekranları |
 
-`core-audio`, `feature-quiz` ve `feature-progress` modülleri şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
+`feature-quiz` ve `feature-progress` modülleri şimdilik boştur. Ortak derleme ayarları `build-logic/` içindedir.
 
 ## Ders içeriği
 
@@ -45,6 +45,14 @@ GitHub her gönderimde APK'yı derler: **Actions → son çalışma → Artifact
   `{"language": "tr", "item": "lesson.ikhfa", "hash": "…", "reviewer": "Ad Soyad", "date": "2026-01-31"}`
 - Onaydan sonra metin veya örnek değişirse onay kendiliğinden düşer.
 - İçerik değişince `python3 tools/inceleme_belgesi.py` çalıştırın; belge eskiyse testler başarısız olur.
+
+## Ses kayıtları
+
+1. Hoca [izin metnini](docs/kayit-izni.md) imzalar ve [kayıt listesini](docs/kayit-listesi.md) okuyup `01.m4a`, `02.m4a` … olarak kaydeder.
+2. `python3 tools/ses_aktar.py KLASÖR --okuyan "Ad Soyad"` kayıtları keser ve uygulamaya koyar (ffmpeg gerekir). Okuyuş sayısı tutmazsa hiçbir şey yazmaz.
+3. Bir uzman kayıtları deneme sürümünde dinler. Onaylarsa `recordings.json` içindeki `reviewer` alanına adı yazılır; o zamana kadar kayıtlar yayın sürümünde duyulmaz.
+
+İçerik değişince `python3 tools/kayit_listesi.py`, araç değişince `python3 tools/test_ses_aktar.py` çalıştırın.
 
 ## Kurallar
 

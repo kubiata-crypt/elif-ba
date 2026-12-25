@@ -9,4 +9,16 @@
     <string name="makhraj_title">Point d\'articulation</string>
     <string name="previous_letter">Lettre précédente</string>
     <string name="next_letter">Lettre suivante</string>
+    <string name="listen_title">Leçons audio</string>
+    <string name="listen_hint">Touchez une lettre, écoutez et répétez.</string>
+    <string name="recordings_preparing">Les enregistrements sont en préparation.</string>
+    <string name="listen_slowly">Écouter lentement</string>
+    <string name="repeat_three_times">Répéter trois fois</string>
+    <string name="listen">Écouter</string>
+    <string name="stop">Arrêter</string>
+    <string name="sound_name">Nom</string>
+    <string name="sound_sukun">Sans voyelle</string>
+    <string name="sound_fatha">Avec fatha</string>
+    <string name="sound_kasra">Avec kasra</string>
+    <string name="sound_damma">Avec damma</string>
 </resources>

@@ -9,4 +9,16 @@
     <string name="makhraj_title">Aussprachestelle</string>
     <string name="previous_letter">Voriger Buchstabe</string>
     <string name="next_letter">Nächster Buchstabe</string>
+    <string name="listen_title">Hörlektionen</string>
+    <string name="listen_hint">Tippe auf einen Buchstaben, höre zu und sprich nach.</string>
+    <string name="recordings_preparing">Die Aufnahmen werden vorbereitet.</string>
+    <string name="listen_slowly">Langsam anhören</string>
+    <string name="repeat_three_times">Dreimal wiederholen</string>
+    <string name="listen">Anhören</string>
+    <string name="stop">Stopp</string>
+    <string name="sound_name">Name</string>
+    <string name="sound_sukun">Ohne Vokal</string>
+    <string name="sound_fatha">Mit Fatha</string>
+    <string name="sound_kasra">Mit Kasra</string>
+    <string name="sound_damma">Mit Damma</string>
 </resources>

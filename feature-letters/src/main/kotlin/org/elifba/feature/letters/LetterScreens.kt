@@ -19,15 +19,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.elifba.content.Clips
 import org.elifba.content.ContentLibrary
 import org.elifba.content.Letter
-import org.elifba.core.ui.ArabicText
+import org.elifba.core.audio.ClipAudio
 import org.elifba.core.ui.BodyText
 import org.elifba.core.ui.DraftNotice
 import org.elifba.core.ui.Heading
 import org.elifba.core.ui.LetterGrid
 import org.elifba.core.ui.LetterText
 import org.elifba.core.ui.LetterTile
+import org.elifba.core.ui.PlayableWord
 import org.elifba.core.ui.R as CoreUiR
 import org.elifba.core.ui.Screen
 
@@ -37,12 +39,19 @@ fun ContentLibrary.tile(letter: Letter) = LetterTile(letter.id, letter.char, tex
 @Composable
 fun LettersScreen(content: ContentLibrary, onOpen: (String) -> Unit, onBack: () -> Unit) {
     Screen(title = stringResource(R.string.letters_title), onBack = onBack) {
-        LetterGrid(content.letters.map(content::tile), onOpen)
+        LetterGrid(content.letters.map(content::tile), onOpen = onOpen)
     }
 }
 
 @Composable
-fun LetterScreen(content: ContentLibrary, letterId: String, onOpen: (String) -> Unit, onBack: () -> Unit) {
+fun LetterScreen(
+    content: ContentLibrary,
+    audio: ClipAudio,
+    letterId: String,
+    onOpen: (String) -> Unit,
+    onBack: () -> Unit,
+) {
+    val listening = rememberListening(audio)
     val index = content.letters.indexOfFirst { it.id == letterId }
     val letter = content.letters[index]
     val item = "letter.${letter.id}"
@@ -56,6 +65,7 @@ fun LetterScreen(content: ContentLibrary, letterId: String, onOpen: (String) -> 
         ) {
             LetterText(letter.char, 112.dp, Modifier.padding(bottom = 24.dp))
         }
+        LetterSounds(letter.id, Clips.soundsOf(letter), listening)
         if (text == null) {
             BodyText(stringResource(CoreUiR.string.content_preparing))
         } else {
@@ -71,7 +81,9 @@ fun LetterScreen(content: ContentLibrary, letterId: String, onOpen: (String) -> 
         }
         for (shape in shapesOf(letter)) {
             // Örneğin kurala uyduğu, harfin metniyle birlikte onaylanır.
-            ShapeCard(shape, word = shape.example?.takeIf { text != null }?.let(content::words))
+            val example = shape.example?.takeIf { text != null }
+            val clip = example?.let(Clips::word)?.takeIf(audio::has)
+            ShapeCard(shape, example?.let(content::words), onPlay = clip?.let { { listening.play(it) } })
         }
 
         content.text("makhraj.${letter.makhraj}")?.let { makhraj ->
@@ -99,7 +111,7 @@ private fun ButtonText(text: String) {
 }
 
 @Composable
-private fun ShapeCard(shape: LetterShape, word: String?) {
+private fun ShapeCard(shape: LetterShape, word: String?, onPlay: (() -> Unit)?) {
     Surface(
         // Ekran okuyucu yeri, şekli ve örneği birlikte okur.
         modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
@@ -110,7 +122,9 @@ private fun ShapeCard(shape: LetterShape, word: String?) {
             Text(stringResource(shape.label), style = MaterialTheme.typography.titleMedium)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LetterText(shape.text, 48.dp, Modifier.weight(1f))
-                if (word != null) ArabicText(word, 36.dp, Modifier.weight(2f))
+                if (word != null) {
+                    PlayableWord(word, 36.dp, stringResource(R.string.listen), Modifier.weight(2f), onPlay)
+                }
             }
         }
     }

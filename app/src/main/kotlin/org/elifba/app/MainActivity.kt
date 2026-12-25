@@ -48,4 +48,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    // Uygulama arka plana geçince ders sesi susar.
+    override fun onStop() {
+        super.onStop()
+        (application as ElifBaApp).audio.stop()
+    }
 }

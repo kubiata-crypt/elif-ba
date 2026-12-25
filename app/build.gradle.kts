@@ -24,6 +24,7 @@ android {
 
 dependencies {
     implementation(project(":content"))
+    implementation(project(":core-audio"))
     implementation(project(":core-data"))
     implementation(project(":core-ui"))
     implementation(project(":feature-lessons"))

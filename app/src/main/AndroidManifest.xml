@@ -6,6 +6,13 @@
     <uses-permission
         android:name="android.permission.INTERNET"
         tools:node="remove" />
+    <!-- Media3 ekler; internetten veya ekran kapalıyken çalarken gerekir, burada ikisi de yok. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.WAKE_LOCK"
+        tools:node="remove" />
 
     <!-- İlerleme kaydı buluta yedeklenmez. Android 11 ve altında allowBackup="false" yeterlidir,
          bu yüzden fullBackupContent isteyen lint uyarısı kapatıldı. -->

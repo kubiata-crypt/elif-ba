@@ -9,4 +9,16 @@
     <string name="makhraj_title">Çıkış yeri (mahreç)</string>
     <string name="previous_letter">Önceki harf</string>
     <string name="next_letter">Sonraki harf</string>
+    <string name="listen_title">Sesli eğitim</string>
+    <string name="listen_hint">Bir harfe dokunun, dinleyin ve tekrar edin.</string>
+    <string name="recordings_preparing">Ses kayıtları hazırlanıyor.</string>
+    <string name="listen_slowly">Yavaş dinle</string>
+    <string name="repeat_three_times">Üç kez tekrarla</string>
+    <string name="listen">Dinle</string>
+    <string name="stop">Durdur</string>
+    <string name="sound_name">Adı</string>
+    <string name="sound_sukun">Harekesiz sesi</string>
+    <string name="sound_fatha">Üstün ile</string>
+    <string name="sound_kasra">Esre ile</string>
+    <string name="sound_damma">Ötre ile</string>
 </resources>

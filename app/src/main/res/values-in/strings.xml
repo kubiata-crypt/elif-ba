@@ -23,4 +23,5 @@
     <string name="quran_text_source">Teks Al-Qur\'an: Tanzil Project</string>
     <string name="license_text">Teks lisensi Apache 2.0</string>
     <string name="ofl_text">Teks lisensi OFL 1.1</string>
+    <string name="recordings_source">Rekaman: %1$s</string>
 </resources>

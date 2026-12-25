@@ -20,7 +20,7 @@ Son kontrol: 25 Aralık 2026. Burada "kullanılıyor" olarak yer almayan hiçbir
 
 | Kaynak | Adres | Lisans | Atıf | Ticari | Çevrimdışı dağıtım |
 |---|---|---|---|---|---|
-| AndroidX, Jetpack Compose | https://developer.android.com/jetpack/androidx | Apache 2.0 | Lisans metni | Evet | Evet |
+| AndroidX, Jetpack Compose, Media3 | https://developer.android.com/jetpack/androidx | Apache 2.0 | Lisans metni | Evet | Evet |
 | Kotlin, kotlinx.serialization | https://kotlinlang.org | Apache 2.0 | Lisans metni | Evet | Evet |
 | Material Symbols simgeleri | https://github.com/google/material-design-icons | Apache 2.0 | Lisans metni | Evet | Evet |
 
@@ -47,6 +47,11 @@ Elif ve be harflerinin çizgileri [Amiri](https://github.com/aliftype/amiri) yaz
 
 Projenin kendi metinleridir; hiçbir kitaptan kopyalanmadı. Yapay zekâ taslak olarak yazdı, henüz uzman onayı yok.
 Tecvid ve mahreç metinlerinin yanında, uzmanın karşılaştıracağı klasik eser bölümü yazar (Cezeriyye, Tuhfetü'l-Etfâl).
+
+### Ses kayıtları
+
+Uygulamada henüz kayıt yok. Kayıtlar bir hocaya [listeden](docs/kayit-listesi.md) okutulacak ve [yazılı izinle](docs/kayit-izni.md) CC BY 4.0 olarak yayımlanacak.
+Okuyanın ve denetleyenin adı `content/src/main/assets/audio/recordings.json` dosyasında durur; okuyanın adı uygulamada da görünür.
 
 ## Yalnızca denetimde kullanılanlar (uygulamada ve depoda yok)
 

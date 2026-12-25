@@ -9,4 +9,16 @@
     <string name="makhraj_title">مخرج الحرف</string>
     <string name="previous_letter">الحرف السابق</string>
     <string name="next_letter">الحرف التالي</string>
+    <string name="listen_title">التعليم الصوتي</string>
+    <string name="listen_hint">اضغط على حرف، ثم استمع وردّد.</string>
+    <string name="recordings_preparing">التسجيلات قيد الإعداد.</string>
+    <string name="listen_slowly">استماع بطيء</string>
+    <string name="repeat_three_times">كرّر ثلاث مرات</string>
+    <string name="listen">استمع</string>
+    <string name="stop">إيقاف</string>
+    <string name="sound_name">اسم الحرف</string>
+    <string name="sound_sukun">بالسكون</string>
+    <string name="sound_fatha">بالفتحة</string>
+    <string name="sound_kasra">بالكسرة</string>
+    <string name="sound_damma">بالضمة</string>
 </resources>

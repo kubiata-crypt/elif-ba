@@ -11,18 +11,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.elifba.content.Clips
 import org.elifba.content.ContentLibrary
 import org.elifba.content.Lesson
 import org.elifba.content.LessonKind
 import org.elifba.content.Level
-import org.elifba.core.ui.ArabicText
+import org.elifba.core.audio.ClipAudio
 import org.elifba.core.ui.BodyText
 import org.elifba.core.ui.DraftNotice
 import org.elifba.core.ui.Heading
 import org.elifba.core.ui.LetterGrid
 import org.elifba.core.ui.LinkRow
+import org.elifba.core.ui.PlayableWord
 import org.elifba.core.ui.R as CoreUiR
 import org.elifba.core.ui.Screen
+import org.elifba.feature.letters.ListeningOptions
+import org.elifba.feature.letters.R as LettersR
+import org.elifba.feature.letters.rememberListening
 import org.elifba.feature.letters.tile
 
 /** Ekranları hazır olan seviyeler; sonrakiler kendi aşamalarında eklenir. */
@@ -59,11 +64,13 @@ fun LessonListScreen(content: ContentLibrary, onOpen: (String) -> Unit, onBack: 
 @Composable
 fun LessonScreen(
     content: ContentLibrary,
+    audio: ClipAudio,
     lessonId: String,
     onOpenLesson: (String) -> Unit,
     onOpenLetter: (String) -> Unit,
     onBack: () -> Unit,
 ) {
+    val listening = rememberListening(audio)
     val lessons = readyLevels(content).flatMap { it.lessons }
     val index = lessons.indexOfFirst { it.id == lessonId }
     val item = "lesson.$lessonId"
@@ -82,11 +89,21 @@ fun LessonScreen(
         text.body.forEach { BodyText(it) }
         if (lesson.letters.isNotEmpty()) {
             val byId = content.letters.associateBy { it.id }
-            LetterGrid(lesson.letters.map { content.tile(byId.getValue(it)) }, onOpenLetter)
+            LetterGrid(lesson.letters.map { content.tile(byId.getValue(it)) }, onOpen = onOpenLetter)
         }
         if (lesson.examples.isNotEmpty()) {
             Heading(stringResource(R.string.examples_title))
-            lesson.examples.forEach { ArabicText(content.words(it), 40.dp, Modifier.fillMaxWidth()) }
+            if (lesson.examples.any { audio.has(Clips.word(it)) }) ListeningOptions(listening)
+            for (example in lesson.examples) {
+                val clip = Clips.word(example).takeIf(audio::has)
+                PlayableWord(
+                    word = content.words(example),
+                    size = 40.dp,
+                    playLabel = stringResource(LettersR.string.listen),
+                    modifier = Modifier.fillMaxWidth(),
+                    onPlay = clip?.let { { listening.play(it) } },
+                )
+            }
         }
         lessons.getOrNull(index + 1)?.let { next ->
             Button(onClick = { onOpenLesson(next.id) }, Modifier.fillMaxWidth().heightIn(min = 60.dp)) {

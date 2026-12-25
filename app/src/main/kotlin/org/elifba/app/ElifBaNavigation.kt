@@ -23,6 +23,7 @@ import org.elifba.feature.lessons.LessonListScreen
 import org.elifba.feature.lessons.LessonScreen
 import org.elifba.feature.letters.LetterScreen
 import org.elifba.feature.letters.LettersScreen
+import org.elifba.feature.letters.ListenScreen
 
 @Serializable
 internal object HomeRoute
@@ -46,6 +47,9 @@ internal object LettersRoute
 internal data class LetterRoute(val id: String)
 
 @Serializable
+internal object ListenRoute
+
+@Serializable
 internal object LessonsRoute
 
 @Serializable
@@ -63,6 +67,7 @@ fun ElifBaNavigation(
 ) {
     val navController = rememberNavController()
     val content = rememberContent()
+    val app = LocalContext.current.applicationContext as ElifBaApp
     val onBack: () -> Unit = { navController.popBackStack(HomeRoute, inclusive = false) }
     // Sonraki harfe veya derse geçince geri tuşu yine listeye döner.
     val openLetter: (String) -> Unit = { id ->
@@ -80,6 +85,7 @@ fun ElifBaNavigation(
                         when (section) {
                             Section.START -> LessonsRoute
                             Section.LETTERS -> LettersRoute
+                            Section.AUDIO -> ListenRoute
                             Section.LANGUAGE -> LanguageRoute
                             Section.SETTINGS -> SettingsRoute
                             else -> PreparingRoute(section)
@@ -96,17 +102,20 @@ fun ElifBaNavigation(
         }
         composable<LetterRoute> { entry ->
             if (content != null) {
-                LetterScreen(content, entry.toRoute<LetterRoute>().id, openLetter) {
+                LetterScreen(content, app.audio, entry.toRoute<LetterRoute>().id, openLetter) {
                     navController.popBackStack<LetterRoute>(inclusive = true)
                 }
             }
+        }
+        composable<ListenRoute> {
+            if (content != null) ListenScreen(content, app.audio, onBack)
         }
         composable<LessonsRoute> {
             if (content != null) LessonListScreen(content, openLesson, onBack)
         }
         composable<LessonRoute> { entry ->
             if (content != null) {
-                LessonScreen(content, entry.toRoute<LessonRoute>().id, openLesson, openLetter) {
+                LessonScreen(content, app.audio, entry.toRoute<LessonRoute>().id, openLesson, openLetter) {
                     navController.popBackStack<LessonRoute>(inclusive = true)
                 }
             }
@@ -123,6 +132,7 @@ fun ElifBaNavigation(
         }
         composable<SourcesRoute> {
             SourcesScreen(
+                reader = app.recordings.reader.ifBlank { null },
                 onOpenLicense = { navController.navigate(LicenseRoute(it)) { launchSingleTop = true } },
                 onBack = { navController.popBackStack(SettingsRoute, inclusive = false) },
             )

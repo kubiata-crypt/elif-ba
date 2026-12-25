@@ -23,4 +23,5 @@
     <string name="quran_text_source">Texto del Corán: Tanzil Project</string>
     <string name="license_text">Texto de la licencia Apache 2.0</string>
     <string name="ofl_text">Texto de la licencia OFL 1.1</string>
+    <string name="recordings_source">Grabaciones: %1$s</string>
 </resources>

@@ -9,4 +9,16 @@
     <string name="makhraj_title">مخرج</string>
     <string name="previous_letter">پچھلا حرف</string>
     <string name="next_letter">اگلا حرف</string>
+    <string name="listen_title">صوتی اسباق</string>
+    <string name="listen_hint">کسی حرف کو چھوئیں، سنیں اور دہرائیں۔</string>
+    <string name="recordings_preparing">ریکارڈنگز تیار کی جا رہی ہیں۔</string>
+    <string name="listen_slowly">آہستہ سنیں</string>
+    <string name="repeat_three_times">تین بار دہرائیں</string>
+    <string name="listen">سنیں</string>
+    <string name="stop">روکیں</string>
+    <string name="sound_name">نام</string>
+    <string name="sound_sukun">سکون کے ساتھ</string>
+    <string name="sound_fatha">زبر کے ساتھ</string>
+    <string name="sound_kasra">زیر کے ساتھ</string>
+    <string name="sound_damma">پیش کے ساتھ</string>
 </resources>

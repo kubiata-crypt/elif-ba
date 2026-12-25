@@ -23,4 +23,5 @@
     <string name="quran_text_source">قرآن کا متن: Tanzil Project</string>
     <string name="license_text">Apache 2.0 لائسنس کا متن</string>
     <string name="ofl_text">OFL 1.1 لائسنس کا متن</string>
+    <string name="recordings_source">ریکارڈنگز: %1$s</string>
 </resources>

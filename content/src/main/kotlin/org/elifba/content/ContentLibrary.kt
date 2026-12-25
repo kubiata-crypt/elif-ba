@@ -1,6 +1,7 @@
 package org.elifba.content
 
 import android.content.res.AssetManager
+import kotlinx.serialization.json.Json
 
 /** Ekranların kullandığı içerik. [includeDrafts] yayın sürümünde `false` olmalıdır. */
 class ContentLibrary(
@@ -24,7 +25,7 @@ class ContentLibrary(
 }
 
 /** Dosyaları okur; ana iş parçacığında çağrılmamalıdır. */
-class ContentRepository(private val assets: AssetManager, private val includeDrafts: Boolean) {
+class ContentRepository(private val assets: AssetManager, val includeDrafts: Boolean) {
     private val quran by lazy { assets.open(QuranText.ASSET_PATH).use(QuranText::parse) }
 
     fun load(language: String): ContentLibrary {
@@ -38,6 +39,9 @@ class ContentRepository(private val assets: AssetManager, private val includeDra
         return ContentLibrary(learning, quran, includeDrafts)
     }
 
-    private fun read(name: String): String =
-        assets.open("${LearningContent.ASSET_DIR}/$name").bufferedReader().use { it.readText() }
+    fun recordings(): Recordings = Json.decodeFromString(readAsset("${Recordings.ASSET_DIR}/recordings.json"))
+
+    private fun read(name: String): String = readAsset("${LearningContent.ASSET_DIR}/$name")
+
+    private fun readAsset(path: String): String = assets.open(path).bufferedReader().use { it.readText() }
 }

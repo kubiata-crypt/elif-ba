@@ -1,5 +1,6 @@
 package org.elifba.core.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -7,6 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -16,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -56,6 +60,27 @@ fun LetterText(letter: String, size: Dp, modifier: Modifier = Modifier) {
     Text(letter, modifier, style = style)
 }
 
+/** Kaydı varsa dokununca okunan kelime; [onPlay] yoksa düz metindir. */
+@Composable
+fun PlayableWord(word: String, size: Dp, playLabel: String, modifier: Modifier = Modifier, onPlay: (() -> Unit)?) {
+    if (onPlay == null) {
+        ArabicText(word, size, modifier)
+        return
+    }
+    Row(
+        modifier = modifier.clickable(onClickLabel = playLabel, role = Role.Button, onClick = onPlay),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ArabicText(word, size, Modifier.weight(1f))
+        Icon(
+            painterResource(R.drawable.ic_play_arrow),
+            contentDescription = null,
+            modifier = Modifier.size(32.dp),
+            tint = MaterialTheme.colorScheme.primary,
+        )
+    }
+}
+
 /**
  * [size] baştan büyüktür; yazı boyutu ayarıyla en çok bir buçuk kat büyür ki kelime
  * ekrana sığsın.
@@ -76,16 +101,16 @@ private fun arabicStyle(size: Dp): TextStyle {
 /** [name], bu dilde harf adı yoksa `null`. */
 data class LetterTile(val id: String, val char: String, val name: String?)
 
-/** Harfler, dil ne olursa olsun alfabedeki gibi sağdan sola dizilir. */
+/** Harfler, dil ne olursa olsun alfabedeki gibi sağdan sola dizilir. [selectedId] vurgulanır. */
 @Composable
-fun LetterGrid(letters: List<LetterTile>, onOpen: (String) -> Unit) {
+fun LetterGrid(letters: List<LetterTile>, selectedId: String? = null, onOpen: (String) -> Unit) {
     BoxWithConstraints {
         val columns = (maxWidth / (76.dp * LocalDensity.current.fontScale)).toInt().coerceIn(2, 6)
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (row in letters.chunked(columns)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (letter in row) Tile(letter, onOpen, Modifier.weight(1f))
+                        for (letter in row) Tile(letter, letter.id == selectedId, onOpen, Modifier.weight(1f))
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
@@ -95,12 +120,12 @@ fun LetterGrid(letters: List<LetterTile>, onOpen: (String) -> Unit) {
 }
 
 @Composable
-private fun Tile(letter: LetterTile, onOpen: (String) -> Unit, modifier: Modifier) {
+private fun Tile(letter: LetterTile, selected: Boolean, onOpen: (String) -> Unit, modifier: Modifier) {
     Surface(
         onClick = { onOpen(letter.id) },
         modifier = modifier.semantics { role = Role.Button },
         shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),

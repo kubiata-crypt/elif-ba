@@ -92,24 +92,31 @@ private data class Source(val name: String, val license: String, val url: String
 
 /** Ayrıntılı liste KAYNAKLAR.md dosyasındadır; burada uygulamanın içindekiler yer alır. */
 private val SOFTWARE_SOURCES = listOf(
-    Source("AndroidX, Jetpack Compose", "Apache 2.0", "https://developer.android.com/jetpack/androidx"),
+    Source("AndroidX, Jetpack Compose, Media3", "Apache 2.0", "https://developer.android.com/jetpack/androidx"),
     Source("Kotlin", "Apache 2.0", "https://kotlinlang.org"),
     Source("Material Symbols", "Apache 2.0", "https://fonts.google.com/icons"),
     Source("Amiri, Amiri Quran", "SIL Open Font License 1.1", "https://github.com/aliftype/amiri"),
 )
 
 @Composable
-fun SourcesScreen(onOpenLicense: (License) -> Unit, onBack: () -> Unit) {
+fun SourcesScreen(reader: String?, onOpenLicense: (License) -> Unit, onBack: () -> Unit) {
     // Tanzil'in kullanım koşulu: kaynak ve bağlantı uygulamada görünmeli.
     val quran = Source(
         stringResource(R.string.quran_text_source),
         "Creative Commons Attribution 3.0",
         "https://tanzil.net",
     )
+    val recordings = reader?.let {
+        Source(
+            stringResource(R.string.recordings_source, it),
+            "Creative Commons Attribution 4.0",
+            "https://creativecommons.org/licenses/by/4.0/",
+        )
+    }
     val uriHandler = LocalUriHandler.current
     Screen(title = stringResource(R.string.sources_title), onBack = onBack) {
         Column {
-            for (source in listOf(quran) + SOFTWARE_SOURCES) {
+            for (source in listOfNotNull(quran, recordings) + SOFTWARE_SOURCES) {
                 LinkRow(source.name, "${source.license}\n${source.url.removePrefix("https://")}", icon = R.drawable.ic_open_in_new) {
                     try {
                         uriHandler.openUri(source.url)

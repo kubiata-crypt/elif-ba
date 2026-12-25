@@ -9,4 +9,16 @@
     <string name="makhraj_title">Where it is pronounced</string>
     <string name="previous_letter">Previous letter</string>
     <string name="next_letter">Next letter</string>
+    <string name="listen_title">Audio lessons</string>
+    <string name="listen_hint">Tap a letter, listen and repeat.</string>
+    <string name="recordings_preparing">Recordings are being prepared.</string>
+    <string name="listen_slowly">Listen slowly</string>
+    <string name="repeat_three_times">Repeat three times</string>
+    <string name="listen">Listen</string>
+    <string name="stop">Stop</string>
+    <string name="sound_name">Name</string>
+    <string name="sound_sukun">Without a vowel</string>
+    <string name="sound_fatha">With fatha</string>
+    <string name="sound_kasra">With kasra</string>
+    <string name="sound_damma">With damma</string>
 </resources>

@@ -9,4 +9,16 @@
     <string name="makhraj_title">Punto de articulación</string>
     <string name="previous_letter">Letra anterior</string>
     <string name="next_letter">Letra siguiente</string>
+    <string name="listen_title">Lecciones de audio</string>
+    <string name="listen_hint">Toca una letra, escucha y repite.</string>
+    <string name="recordings_preparing">Las grabaciones están en preparación.</string>
+    <string name="listen_slowly">Escuchar despacio</string>
+    <string name="repeat_three_times">Repetir tres veces</string>
+    <string name="listen">Escuchar</string>
+    <string name="stop">Detener</string>
+    <string name="sound_name">Nombre</string>
+    <string name="sound_sukun">Sin vocal</string>
+    <string name="sound_fatha">Con fatha</string>
+    <string name="sound_kasra">Con kasra</string>
+    <string name="sound_damma">Con damma</string>
 </resources>

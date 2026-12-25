@@ -98,10 +98,9 @@ class AppLaunchTest {
 
     @Test
     fun hasNoInternetAccess() {
-        assertEquals(
-            PackageManager.PERMISSION_DENIED,
-            compose.activity.checkSelfPermission(Manifest.permission.INTERNET),
-        )
+        for (permission in listOf(Manifest.permission.INTERNET, Manifest.permission.ACCESS_NETWORK_STATE)) {
+            assertEquals(PackageManager.PERMISSION_DENIED, compose.activity.checkSelfPermission(permission))
+        }
     }
 
     /** İçerik dosyaları arka planda okunur. */

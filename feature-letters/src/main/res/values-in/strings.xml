@@ -9,4 +9,16 @@
     <string name="makhraj_title">Tempat keluar huruf</string>
     <string name="previous_letter">Huruf sebelumnya</string>
     <string name="next_letter">Huruf berikutnya</string>
+    <string name="listen_title">Pelajaran audio</string>
+    <string name="listen_hint">Ketuk huruf, dengarkan, lalu tirukan.</string>
+    <string name="recordings_preparing">Rekaman sedang disiapkan.</string>
+    <string name="listen_slowly">Dengarkan perlahan</string>
+    <string name="repeat_three_times">Ulangi tiga kali</string>
+    <string name="listen">Dengarkan</string>
+    <string name="stop">Berhenti</string>
+    <string name="sound_name">Nama</string>
+    <string name="sound_sukun">Tanpa harakat</string>
+    <string name="sound_fatha">Dengan fathah</string>
+    <string name="sound_kasra">Dengan kasrah</string>
+    <string name="sound_damma">Dengan dammah</string>
 </resources>

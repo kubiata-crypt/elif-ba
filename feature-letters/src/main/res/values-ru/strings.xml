@@ -9,4 +9,16 @@
     <string name="makhraj_title">Место произношения</string>
     <string name="previous_letter">Предыдущая буква</string>
     <string name="next_letter">Следующая буква</string>
+    <string name="listen_title">Аудиоуроки</string>
+    <string name="listen_hint">Нажмите на букву, послушайте и повторите.</string>
+    <string name="recordings_preparing">Записи готовятся.</string>
+    <string name="listen_slowly">Слушать медленно</string>
+    <string name="repeat_three_times">Повторить три раза</string>
+    <string name="listen">Слушать</string>
+    <string name="stop">Стоп</string>
+    <string name="sound_name">Название</string>
+    <string name="sound_sukun">Без гласного</string>
+    <string name="sound_fatha">С фатхой</string>
+    <string name="sound_kasra">С касрой</string>
+    <string name="sound_damma">С даммой</string>
 </resources>
