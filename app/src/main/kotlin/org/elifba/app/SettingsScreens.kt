@@ -2,33 +2,26 @@ package org.elifba.app
 
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.elifba.core.data.Settings
 import org.elifba.core.data.TextSize
 import org.elifba.core.data.ThemeChoice
 import org.elifba.core.ui.BodyText
+import org.elifba.core.ui.Choice
 import org.elifba.core.ui.Heading
 import org.elifba.core.ui.LinkRow
 import org.elifba.core.ui.Screen
@@ -92,7 +85,7 @@ private data class Source(val name: String, val license: String, val url: String
 
 /** Ayrıntılı liste KAYNAKLAR.md dosyasındadır; burada uygulamanın içindekiler yer alır. */
 private val SOFTWARE_SOURCES = listOf(
-    Source("AndroidX, Jetpack Compose, Media3", "Apache 2.0", "https://developer.android.com/jetpack/androidx"),
+    Source("AndroidX, Jetpack Compose, Media3, Room", "Apache 2.0", "https://developer.android.com/jetpack/androidx"),
     Source("Kotlin", "Apache 2.0", "https://kotlinlang.org"),
     Source("Material Symbols", "Apache 2.0", "https://fonts.google.com/icons"),
     Source("Amiri, Amiri Quran", "SIL Open Font License 1.1", "https://github.com/aliftype/amiri"),
@@ -140,21 +133,5 @@ fun LicenseScreen(license: License, onBack: () -> Unit) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Text(text.trimIndent(), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium)
         }
-    }
-}
-
-@Composable
-private fun Choice(label: String, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .selectable(selected, role = Role.RadioButton, onClick = onSelect)
-            .heightIn(min = 60.dp)
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        RadioButton(selected, onClick = null)
-        BodyText(label)
     }
 }

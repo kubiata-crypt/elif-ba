@@ -3,4 +3,10 @@
     <string name="back">Zurück</string>
     <string name="draft_notice">Entwurf: noch nicht von einer Koranlehrkraft geprüft.</string>
     <string name="content_preparing">Erklärungen in dieser Sprache sind in Vorbereitung.</string>
+    <string name="level_letters">Buchstaben</string>
+    <string name="level_forms">Formen der Buchstaben</string>
+    <string name="count_of">%1$d / %2$d</string>
+    <string name="best_result">Bestes Ergebnis: %1$s</string>
+    <string name="continue_with">Weiter: %1$s</string>
+    <string name="completed">Abgeschlossen</string>
 </resources>

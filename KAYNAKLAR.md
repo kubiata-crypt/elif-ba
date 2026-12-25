@@ -20,7 +20,7 @@ Son kontrol: 25 Aralık 2026. Burada "kullanılıyor" olarak yer almayan hiçbir
 
 | Kaynak | Adres | Lisans | Atıf | Ticari | Çevrimdışı dağıtım |
 |---|---|---|---|---|---|
-| AndroidX, Jetpack Compose, Media3 | https://developer.android.com/jetpack/androidx | Apache 2.0 | Lisans metni | Evet | Evet |
+| AndroidX, Jetpack Compose, Media3, Room | https://developer.android.com/jetpack/androidx | Apache 2.0 | Lisans metni | Evet | Evet |
 | Kotlin, kotlinx.serialization | https://kotlinlang.org | Apache 2.0 | Lisans metni | Evet | Evet |
 | Material Symbols simgeleri | https://github.com/google/material-design-icons | Apache 2.0 | Lisans metni | Evet | Evet |
 

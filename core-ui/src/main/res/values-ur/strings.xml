@@ -3,4 +3,10 @@
     <string name="back">واپس</string>
     <string name="draft_notice">مسودہ: ابھی قرآن کے استاد نے جانچا نہیں۔</string>
     <string name="content_preparing">اس زبان میں وضاحتیں تیار کی جا رہی ہیں۔</string>
+    <string name="level_letters">حروف</string>
+    <string name="level_forms">حروف کی شکلیں</string>
+    <string name="count_of">%1$d / %2$d</string>
+    <string name="best_result">بہترین نتیجہ: %1$s</string>
+    <string name="continue_with">جاری رکھیں: %1$s</string>
+    <string name="completed">مکمل</string>
 </resources>

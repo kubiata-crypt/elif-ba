@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -80,7 +82,13 @@ fun Heading(text: String) {
 }
 
 @Composable
-fun LinkRow(label: String, detail: String? = null, @DrawableRes icon: Int? = null, onClick: () -> Unit) {
+fun LinkRow(
+    label: String,
+    detail: String? = null,
+    @DrawableRes icon: Int? = null,
+    iconDescription: String? = null,
+    onClick: () -> Unit,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -101,7 +109,7 @@ fun LinkRow(label: String, detail: String? = null, @DrawableRes icon: Int? = nul
             }
         }
         if (icon != null) {
-            Icon(painterResource(icon), contentDescription = null, Modifier.size(28.dp))
+            Icon(painterResource(icon), iconDescription, Modifier.size(28.dp))
         }
     }
 }
@@ -116,4 +124,29 @@ fun DraftNotice() {
             style = MaterialTheme.typography.bodyMedium,
         )
     }
+}
+
+/** Tek seçimlik listenin satırı; satırlar `selectableGroup` içinde olmalıdır. */
+@Composable
+fun Choice(label: String, selected: Boolean, onSelect: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(selected, role = Role.RadioButton, onClick = onSelect)
+            .heightIn(min = 60.dp)
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        RadioButton(selected, onClick = null)
+        BodyText(label)
+    }
+}
+
+/** Test ve ilerleme ekranlarındaki seviye adı; ders metni çevrilmemiş dillerde de vardır. */
+@Composable
+fun levelName(id: String): String = when (id) {
+    "letters" -> stringResource(R.string.level_letters)
+    "forms" -> stringResource(R.string.level_forms)
+    else -> error("Bilinmeyen seviye: $id")
 }

@@ -5,8 +5,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -21,6 +25,7 @@ import org.elifba.core.ui.ElifBaTheme
 import org.elifba.feature.lessons.LessonScreen
 import org.elifba.feature.letters.LetterScreen
 import org.elifba.feature.letters.ListenScreen
+import org.elifba.feature.quiz.QuizScreen
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -94,6 +99,22 @@ class ListeningTest {
         compose.setContent { ElifBaTheme { LessonScreen(content, audio, "forms-lam-alif", {}, {}, {}) } }
         compose.onNodeWithText(content.words("93:9:3")).performScrollTo().performClick()
         assertEquals("word.93.9.3", audio.requests.last().clips.single())
+    }
+
+    @Test
+    fun quizAsksBySoundWhenRecorded() {
+        val audio = FakeAudio()
+        compose.setContent { ElifBaTheme { QuizScreen(content, audio, "letters", {}, {}, {}, {}) } }
+        // Harf testinde her üçüncü soru dinlemedir ve kaydı kendiliğinden çalar.
+        repeat(2) {
+            compose.onAllNodes(hasClickAction() and !hasContentDescription("Geri")).onFirst().performClick()
+            compose.onNodeWithText("Devam").performScrollTo().performClick()
+        }
+        compose.onNodeWithText("Hangi harfi duydunuz?").assertIsDisplayed()
+        assertEquals(1, audio.requests.size)
+        compose.onNodeWithContentDescription("Yeniden dinle").performClick()
+        assertEquals(audio.requests[0], audio.requests[1])
+        screenshot("soru-ses")
     }
 
     @Test

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">Kemajuan saya</string>
+    <string name="today">Hari ini</string>
+    <string name="steps_today">Langkah: %1$d / %2$d</string>
+    <string name="goal_reached">Target harian Anda tercapai.</string>
+    <string name="completed_lessons">Pelajaran selesai: %1$d / %2$d</string>
+    <string name="no_test_result">Tes belum dicoba.</string>
+    <string name="level_passed">Anda lulus tes ini.</string>
+    <string name="daily_goal">Target harian</string>
+    <string name="step_explanation">Setiap pelajaran yang selesai dan setiap pertanyaan yang dijawab adalah satu langkah.</string>
+    <string name="steps_per_day">Langkah: %1$d</string>
+</resources>

@@ -3,7 +3,9 @@ package org.elifba.app
 import android.graphics.Bitmap
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -11,7 +13,9 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -20,9 +24,12 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.IntSize
 import java.io.File
+import java.text.NumberFormat
 import org.elifba.core.ui.R as CoreUiR
 import org.elifba.feature.lessons.R as LessonsR
 import org.elifba.feature.letters.R as LettersR
+import org.elifba.feature.progress.R as ProgressR
+import org.elifba.feature.quiz.R as QuizR
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -107,18 +114,82 @@ class LargeTextTest(private val language: String, private val fontScale: Float) 
         }
 
         compose.onNodeWithText("Başlarken").performClick()
-        val next = compose.activity.getString(LessonsR.string.next_lesson)
-        var pages = 0
-        do {
-            pages++
-            compose.waitForIdle()
-            assertNothingCutOff()
-            if (pages in listOf(2, 18, 19)) screenshot("ders$pages")
-            val hasNext = compose.onAllNodesWithText(next).fetchSemanticsNodes().isNotEmpty()
-            if (hasNext) compose.onNodeWithText(next).performScrollTo().performClick()
-        } while (hasNext)
-        assertEquals(19, pages)
+        assertEquals("Harf dersleri", 10, walkLessons())
+        // Seviyenin son dersinden sonra testi açılır.
+        assertNothingCutOff()
+        back()
+
+        compose.onNodeWithText("Başta, ortada, sonda").performScrollTo().performClick()
+        assertEquals("Yazılış dersleri", 9, walkLessons())
+        back()
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithContentDescription("Tamamlandı").fetchSemanticsNodes().size == 19
+        }
+        compose.onNodeWithText("Devam et: Yazılış testi").assertExists()
+        assertNothingCutOff()
+        screenshot("dersler-bitti")
     }
+
+    /** "Bitirdim" düğmesiyle teste kadar gider, ders sayısını döndürür. */
+    private fun walkLessons(): Int {
+        val next = compose.activity.getString(LessonsR.string.finish_and_continue)
+        var pages = 0
+        while (compose.onAllNodesWithText(next).fetchSemanticsNodes().isNotEmpty()) {
+            pages++
+            assertNothingCutOff()
+            compose.onNodeWithText(next).performScrollTo().performClick()
+        }
+        return pages
+    }
+
+    /** Testi baştan sona çözer; puanın ekranda görülen doğrularla ve ilerleme ekranıyla tuttuğuna bakar. */
+    @Test
+    fun quizResultReachesProgress() {
+        compose.onNodeWithText(title(Section.TESTS)).performScrollTo().performClick()
+        val forms = compose.activity.getString(CoreUiR.string.level_forms)
+        compose.waitUntil(timeoutMillis = 10_000) { compose.onAllNodesWithText(forms).fetchSemanticsNodes().isNotEmpty() }
+        assertNothingCutOff()
+        val letters = compose.onAllNodesWithText(compose.activity.getString(CoreUiR.string.level_letters))
+        assertEquals("Harf adı olmayan dilde harf testi", if (language == "tr") 1 else 0, letters.fetchSemanticsNodes().size)
+
+        compose.onNodeWithText(forms).performClick()
+        val right = compose.activity.getString(QuizR.string.right_answer)
+        var correct = 0
+        repeat(10) { number ->
+            assertNothingCutOff()
+            val option = compose.onAllNodes(isOption).onFirst().performScrollTo()
+            option.performClick()
+            assertNothingCutOff()
+            if (number < 2) screenshot("soru$number")
+            if (option.fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription) == right) correct++
+            compose.onNodeWithText(compose.activity.getString(QuizR.string.next_question)).performScrollTo().performClick()
+        }
+        compose.onNodeWithText(compose.activity.getString(QuizR.string.correct_answers, correct, 10)).assertIsDisplayed()
+        assertNothingCutOff()
+        screenshot("sonuc")
+        back()
+        back()
+
+        compose.onNodeWithText(title(Section.PROGRESS)).performScrollTo().performClick()
+        val steps = compose.activity.getString(ProgressR.string.steps_today, 10, 10)
+        val percent = NumberFormat.getPercentInstance().format(correct / 10.0)
+        val best = compose.activity.getString(CoreUiR.string.best_result, percent)
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText(steps).fetchSemanticsNodes().isNotEmpty() &&
+                compose.onAllNodesWithText(best).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertNothingCutOff()
+        screenshot("ilerleme")
+    }
+
+    private val isOption = SemanticsMatcher("cevap seçeneği") { node ->
+        val text = node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text }
+        node.config.getOrNull(SemanticsProperties.Role) == Role.Button && text != null &&
+            text != compose.activity.getString(QuizR.string.next_question)
+    }
+
+    private fun back() =
+        compose.onNodeWithContentDescription(compose.activity.getString(CoreUiR.string.back)).performScrollTo().performClick()
 
     @Test
     fun darkThemeIsReadable() {

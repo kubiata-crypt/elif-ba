@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quizzes_title">Тесты</string>
+    <string name="not_tried_yet">Ещё не пройден</string>
+    <string name="ask_letter_by_name">Где «%1$s»?</string>
+    <string name="ask_name">Как называется эта буква?</string>
+    <string name="ask_letter_by_sound">Какую букву вы слышите?</string>
+    <string name="ask_letter_by_shape">Какая это буква?</string>
+    <string name="ask_place">Где в слове пишется эта форма?</string>
+    <string name="play_again">Прослушать ещё раз</string>
+    <string name="right_answer">Верно</string>
+    <string name="wrong_answer">Неверно</string>
+    <string name="next_question">Далее</string>
+    <string name="result_title">Результат</string>
+    <string name="correct_answers">Верных ответов: %1$d / %2$d</string>
+    <string name="test_passed">Молодец, тест пройден.</string>
+    <string name="test_not_passed">Для прохождения нужно %1$s. Повторите и попробуйте снова.</string>
+    <string name="letters_to_review">Буквы для повторения</string>
+    <string name="try_again">Попробовать снова</string>
+    <string name="finish_quiz">Закончить</string>
+</resources>

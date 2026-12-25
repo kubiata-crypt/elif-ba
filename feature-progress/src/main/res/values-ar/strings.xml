@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">تقدّمي</string>
+    <string name="today">اليوم</string>
+    <string name="steps_today">الخطوات: %1$d / %2$d</string>
+    <string name="goal_reached">لقد بلغت هدفك اليومي.</string>
+    <string name="completed_lessons">الدروس المكتملة: %1$d / %2$d</string>
+    <string name="no_test_result">لم يُجرَ الاختبار بعد.</string>
+    <string name="level_passed">لقد اجتزت هذا الاختبار.</string>
+    <string name="daily_goal">الهدف اليومي</string>
+    <string name="step_explanation">كل درس تُنهيه وكل سؤال تجيب عنه خطوة واحدة.</string>
+    <string name="steps_per_day">الخطوات: %1$d</string>
+</resources>

@@ -14,6 +14,25 @@ class ContentLibrary(
 
     val levels: List<Level> = learning.levels(includeDrafts)
 
+    val passPercent: Int get() = learning.curriculum.passPercent
+
+    /** Ekranları hazır seviyeler ve bu dilde gösterilebilen dersleri. */
+    val readyLevels: List<Level> = levels.filter { it.id in READY_LEVELS }
+        .map { level -> level.copy(lessons = level.lessons.filter { text("lesson.${it.id}") != null }) }
+        .filter { it.lessons.isNotEmpty() }
+
+    /** Bitirilen dersler ile geçilen testlerin kimlikleri. [bestResults], seviyeden yüzdeye. */
+    fun finished(completedLessons: Set<String>, bestResults: Map<String, Int>): Set<String> =
+        completedLessons + readyLevels.filter { (bestResults[it.id] ?: 0) >= passPercent }
+            .flatMap { it.lessons }.filter { it.kind == LessonKind.TEST }.map { it.id }
+
+    /** Yarım kalan ders, yoksa ondan sonraki ilk bitmemiş ders; hepsi bittiyse `null`. */
+    fun nextLesson(finished: Set<String>, lastOpened: String?): Lesson? {
+        val lessons = readyLevels.flatMap { it.lessons }
+        val start = lessons.indexOfFirst { it.id == lastOpened }.coerceAtLeast(0)
+        return (lessons.drop(start) + lessons.take(start)).find { it.id !in finished }
+    }
+
     fun levelTitle(level: Level): String? = learning.text.levels[level.id]
 
     fun text(item: String): ItemText? = learning.visibleText(item, includeDrafts)
@@ -22,6 +41,11 @@ class ContentLibrary(
 
     /** [WordRef] adresindeki kelimeler, doğrulanmış metinden. */
     fun words(ref: String): String = quran.words(WordRef.parse(ref)).joinToString(" ")
+
+    companion object {
+        /** Sonraki seviyeler kendi aşamalarında eklenir. */
+        val READY_LEVELS = listOf("letters", "forms")
+    }
 }
 
 /** Dosyaları okur; ana iş parçacığında çağrılmamalıdır. */

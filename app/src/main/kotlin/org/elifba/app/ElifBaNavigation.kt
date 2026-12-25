@@ -1,11 +1,14 @@
 package org.elifba.app
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -14,6 +17,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import org.elifba.content.ContentLibrary
+import org.elifba.content.Lesson
+import org.elifba.content.LessonKind
+import org.elifba.core.data.Progress
 import org.elifba.core.data.Settings
 import org.elifba.core.data.TextSize
 import org.elifba.core.data.ThemeChoice
@@ -24,6 +30,9 @@ import org.elifba.feature.lessons.LessonScreen
 import org.elifba.feature.letters.LetterScreen
 import org.elifba.feature.letters.LettersScreen
 import org.elifba.feature.letters.ListenScreen
+import org.elifba.feature.progress.ProgressScreen
+import org.elifba.feature.quiz.QuizListScreen
+import org.elifba.feature.quiz.QuizScreen
 
 @Serializable
 internal object HomeRoute
@@ -47,6 +56,15 @@ internal object LettersRoute
 internal data class LetterRoute(val id: String)
 
 @Serializable
+internal object QuizzesRoute
+
+@Serializable
+internal data class QuizRoute(val level: String)
+
+@Serializable
+internal object ProgressRoute
+
+@Serializable
 internal object ListenRoute
 
 @Serializable
@@ -64,6 +82,7 @@ fun ElifBaNavigation(
     settings: Settings,
     onThemeChange: (ThemeChoice) -> Unit,
     onTextSizeChange: (TextSize) -> Unit,
+    onDailyGoalChange: (Int) -> Unit,
 ) {
     val navController = rememberNavController()
     val content = rememberContent()
@@ -73,9 +92,17 @@ fun ElifBaNavigation(
     val openLetter: (String) -> Unit = { id ->
         navController.navigate(LetterRoute(id)) { popUpTo<LetterRoute> { inclusive = true } }
     }
-    val openLesson: (String) -> Unit = { id ->
-        navController.navigate(LessonRoute(id)) { popUpTo<LessonRoute> { inclusive = true } }
+    val openQuiz: (String) -> Unit = { level ->
+        navController.navigate(QuizRoute(level)) { popUpTo<LessonRoute> { inclusive = true } }
     }
+    val openLesson: (Lesson) -> Unit = { lesson ->
+        when (lesson.kind) {
+            LessonKind.TEST -> openQuiz(content?.levels.orEmpty().first { lesson in it.lessons }.id)
+            LessonKind.LESSON ->
+                navController.navigate(LessonRoute(lesson.id)) { popUpTo<LessonRoute> { inclusive = true } }
+        }
+    }
+    val progress by remember { app.progress.progress }.collectAsStateWithLifecycle(initialValue = Progress())
 
     NavHost(navController, startDestination = HomeRoute) {
         composable<HomeRoute> {
@@ -86,6 +113,8 @@ fun ElifBaNavigation(
                             Section.START -> LessonsRoute
                             Section.LETTERS -> LettersRoute
                             Section.AUDIO -> ListenRoute
+                            Section.TESTS -> QuizzesRoute
+                            Section.PROGRESS -> ProgressRoute
                             Section.LANGUAGE -> LanguageRoute
                             Section.SETTINGS -> SettingsRoute
                             else -> PreparingRoute(section)
@@ -111,13 +140,49 @@ fun ElifBaNavigation(
             if (content != null) ListenScreen(content, app.audio, onBack)
         }
         composable<LessonsRoute> {
-            if (content != null) LessonListScreen(content, openLesson, onBack)
+            if (content != null) {
+                val finished = content.finished(progress.completedLessons, progress.bestResults)
+                LessonListScreen(content, finished, progress.lastOpenedLesson, openLesson, onBack)
+            }
         }
         composable<LessonRoute> { entry ->
             if (content != null) {
-                LessonScreen(content, app.audio, entry.toRoute<LessonRoute>().id, openLesson, openLetter) {
-                    navController.popBackStack<LessonRoute>(inclusive = true)
-                }
+                val id = entry.toRoute<LessonRoute>().id
+                val close: () -> Unit = { navController.popBackStack<LessonRoute>(inclusive = true) }
+                LaunchedEffect(id) { app.record { this.openLesson(id) } }
+                LessonScreen(
+                    content = content,
+                    audio = app.audio,
+                    lessonId = id,
+                    onFinish = { next ->
+                        app.record { completeLesson(id) }
+                        if (next != null) openLesson(next) else close()
+                    },
+                    onOpenLetter = openLetter,
+                    onBack = close,
+                )
+            }
+        }
+        composable<QuizzesRoute> {
+            if (content != null) QuizListScreen(content, app.audio, progress.bestResults, openQuiz, onBack)
+        }
+        composable<QuizRoute> { entry ->
+            if (content != null) {
+                val level = entry.toRoute<QuizRoute>().level
+                QuizScreen(
+                    content = content,
+                    audio = app.audio,
+                    level = level,
+                    onAnswer = { app.record { answerQuestion() } },
+                    onFinish = { percent -> app.record { finishTest(level, percent) } },
+                    onOpenLetter = openLetter,
+                    onBack = { navController.popBackStack<QuizRoute>(inclusive = true) },
+                )
+            }
+        }
+        composable<ProgressRoute> {
+            if (content != null) {
+                ProgressScreen(content, progress, settings.dailyGoal, onDailyGoalChange, openLesson, onBack)
             }
         }
         composable<LanguageRoute> { LanguageScreen(onBack) }

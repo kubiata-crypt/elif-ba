@@ -2,6 +2,7 @@
 <resources>
     <string name="lessons_title">الدروس</string>
     <string name="examples_title">أمثلة من القرآن</string>
-    <string name="next_lesson">الدرس التالي</string>
     <string name="more_levels_soon">المستويات التالية قيد الإعداد.</string>
+    <string name="finish_and_continue">أنهيت، التالي</string>
+    <string name="finish_lesson">أنهيت</string>
 </resources>

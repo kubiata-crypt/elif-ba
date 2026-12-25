@@ -3,4 +3,10 @@
     <string name="back">Back</string>
     <string name="draft_notice">Draft: not yet checked by a Quran teacher.</string>
     <string name="content_preparing">Explanations in this language are being prepared.</string>
+    <string name="level_letters">Letters</string>
+    <string name="level_forms">Letter shapes</string>
+    <string name="count_of">%1$d / %2$d</string>
+    <string name="best_result">Best result: %1$s</string>
+    <string name="continue_with">Continue: %1$s</string>
+    <string name="completed">Completed</string>
 </resources>

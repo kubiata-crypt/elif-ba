@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quizzes_title">ٹیسٹ</string>
+    <string name="not_tried_yet">ابھی نہیں کیا</string>
+    <string name="ask_letter_by_name">”%1$s“ کون سا ہے؟</string>
+    <string name="ask_name">اس حرف کا نام کیا ہے؟</string>
+    <string name="ask_letter_by_sound">آپ نے کون سا حرف سنا؟</string>
+    <string name="ask_letter_by_shape">یہ کون سا حرف ہے؟</string>
+    <string name="ask_place">یہ شکل لفظ میں کہاں آتی ہے؟</string>
+    <string name="play_again">دوبارہ سنیں</string>
+    <string name="right_answer">درست</string>
+    <string name="wrong_answer">غلط</string>
+    <string name="next_question">آگے</string>
+    <string name="result_title">نتیجہ</string>
+    <string name="correct_answers">درست جوابات: %1$d / %2$d</string>
+    <string name="test_passed">شاباش، آپ نے ٹیسٹ پاس کر لیا۔</string>
+    <string name="test_not_passed">پاس ہونے کے لیے %1$s درکار ہے۔ تھوڑا دہرائیں اور پھر کوشش کریں۔</string>
+    <string name="letters_to_review">دہرانے والے حروف</string>
+    <string name="try_again">دوبارہ کوشش کریں</string>
+    <string name="finish_quiz">ختم کریں</string>
+</resources>

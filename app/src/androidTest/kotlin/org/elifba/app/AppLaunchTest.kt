@@ -4,11 +4,15 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.view.View
 import androidx.annotation.StringRes
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -20,6 +24,8 @@ import androidx.test.filters.SdkSuppress
 import org.elifba.content.QuranText
 import org.elifba.core.ui.R as CoreUiR
 import org.elifba.feature.letters.R as LettersR
+import org.elifba.feature.progress.R as ProgressR
+import org.elifba.feature.quiz.R as QuizR
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -88,6 +94,39 @@ class AppLaunchTest {
         compose.enableAccessibilityChecks()
         openFirstLetter()
         compose.onRoot().tryPerformAccessibilityChecks()
+    }
+
+    /** Room ve ayarlar gerçek cihazda da çalışmalı; etkinlik yeniden kurulunca adım durmalı. */
+    @Test
+    fun answeredQuestionIsRemembered() {
+        val before = stepsToday()
+        open(R.string.section_tests)
+        waitForText(text(CoreUiR.string.level_forms))
+        compose.onNodeWithText(text(CoreUiR.string.level_forms)).performClick()
+        val back = text(CoreUiR.string.back)
+        compose.onAllNodes(hasClickAction() and !hasContentDescription(back)).onFirst().performScrollTo().performClick()
+        waitForText(text(QuizR.string.next_question))
+        repeat(2) { compose.onNodeWithContentDescription(back).performScrollTo().performClick() }
+
+        compose.activityRule.scenario.recreate()
+        assertEquals(before + 1, stepsToday())
+    }
+
+    private fun stepsToday(): Int {
+        open(R.string.section_progress)
+        waitForText(text(ProgressR.string.progress_title))
+        // Kayıtlar arka planda okunur.
+        Thread.sleep(1_000)
+        compose.waitForIdle()
+        val prefix = text(ProgressR.string.steps_today).substringBefore('%')
+        val line = compose.onNodeWithText(prefix, substring = true).fetchSemanticsNode()
+            .config[SemanticsProperties.Text].single().text
+        compose.onNodeWithContentDescription(text(CoreUiR.string.back)).performClick()
+        return line.removePrefix(prefix).substringBefore(' ').toInt()
+    }
+
+    private fun waitForText(text: String) = compose.waitUntil(timeoutMillis = 30_000) {
+        compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
     }
 
     @Test

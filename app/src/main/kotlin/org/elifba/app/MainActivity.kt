@@ -44,6 +44,7 @@ class MainActivity : AppCompatActivity() {
                     settings = settings,
                     onThemeChange = viewModel::setTheme,
                     onTextSizeChange = viewModel::setTextSize,
+                    onDailyGoalChange = viewModel::setDailyGoal,
                 )
             }
         }

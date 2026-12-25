@@ -26,11 +26,12 @@ class SettingsRepositoryTest {
             assertEquals(Settings(), settings.first())
             setTheme(ThemeChoice.DARK)
             setTextSize(TextSize.EXTRA_LARGE)
+            setDailyGoal(20)
         }
         firstRun.cancelAndJoin()
 
         val reopened = SettingsRepository(PreferenceDataStoreFactory.create(scope = backgroundScope) { file })
-        assertEquals(Settings(ThemeChoice.DARK, TextSize.EXTRA_LARGE), reopened.settings.first())
+        assertEquals(Settings(ThemeChoice.DARK, TextSize.EXTRA_LARGE, dailyGoal = 20), reopened.settings.first())
     }
 
     @Test

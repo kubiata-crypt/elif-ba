@@ -43,6 +43,8 @@ class ClipPlayerTest {
 
     @Test
     fun slowPlaybackTakesLonger() {
+        // İlk çalmada ses biriminin açılması bir saniyeyi bulabilir; ölçüme karışmasın.
+        val _ = playToEnd(slow = false, times = 1)
         val (_, normal) = playToEnd(slow = false, times = 1)
         val (_, slow) = playToEnd(slow = true, times = 1)
         assertTrue("Normal $normal ms, yavaş $slow ms", slow > normal + 400)

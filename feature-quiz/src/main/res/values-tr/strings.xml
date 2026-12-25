@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quizzes_title">Testler</string>
+    <string name="not_tried_yet">Henüz çözülmedi</string>
+    <string name="ask_letter_by_name">“%1$s” hangisi?</string>
+    <string name="ask_name">Bu harfin adı nedir?</string>
+    <string name="ask_letter_by_sound">Hangi harfi duydunuz?</string>
+    <string name="ask_letter_by_shape">Bu hangi harf?</string>
+    <string name="ask_place">Bu şekil kelimenin neresinde kullanılır?</string>
+    <string name="play_again">Yeniden dinle</string>
+    <string name="right_answer">Doğru</string>
+    <string name="wrong_answer">Yanlış</string>
+    <string name="next_question">Devam</string>
+    <string name="result_title">Sonuç</string>
+    <string name="correct_answers">Doğru cevap: %1$d / %2$d</string>
+    <string name="test_passed">Tebrikler, testi geçtiniz.</string>
+    <string name="test_not_passed">Geçmek için %1$s gerekir. Biraz tekrar edip yeniden deneyin.</string>
+    <string name="letters_to_review">Tekrar edilecek harfler</string>
+    <string name="try_again">Yeniden dene</string>
+    <string name="finish_quiz">Bitir</string>
+</resources>

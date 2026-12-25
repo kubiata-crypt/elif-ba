@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quizzes_title">Pruebas</string>
+    <string name="not_tried_yet">Aún sin intentar</string>
+    <string name="ask_letter_by_name">¿Cuál es «%1$s»?</string>
+    <string name="ask_name">¿Cómo se llama esta letra?</string>
+    <string name="ask_letter_by_sound">¿Qué letra oyes?</string>
+    <string name="ask_letter_by_shape">¿Qué letra es esta?</string>
+    <string name="ask_place">¿En qué parte de la palabra se usa esta forma?</string>
+    <string name="play_again">Escuchar otra vez</string>
+    <string name="right_answer">Correcto</string>
+    <string name="wrong_answer">Incorrecto</string>
+    <string name="next_question">Continuar</string>
+    <string name="result_title">Resultado</string>
+    <string name="correct_answers">Respuestas correctas: %1$d / %2$d</string>
+    <string name="test_passed">Muy bien, has superado la prueba.</string>
+    <string name="test_not_passed">Necesitas %1$s para aprobar. Repasa un poco e inténtalo de nuevo.</string>
+    <string name="letters_to_review">Letras para repasar</string>
+    <string name="try_again">Intentar de nuevo</string>
+    <string name="finish_quiz">Terminar</string>
+</resources>

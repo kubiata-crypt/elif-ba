@@ -3,4 +3,10 @@
     <string name="back">رجوع</string>
     <string name="draft_notice">مسودة: لم يراجعها معلّم القرآن بعد.</string>
     <string name="content_preparing">الشروح بهذه اللغة قيد الإعداد.</string>
+    <string name="level_letters">الحروف</string>
+    <string name="level_forms">أشكال الحروف</string>
+    <string name="count_of">%1$d / %2$d</string>
+    <string name="best_result">أفضل نتيجة: %1$s</string>
+    <string name="continue_with">تابع: %1$s</string>
+    <string name="completed">مكتمل</string>
 </resources>

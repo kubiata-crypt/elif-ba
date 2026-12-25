@@ -3,4 +3,10 @@
     <string name="back">Retour</string>
     <string name="draft_notice">Brouillon : pas encore vérifié par un enseignant du Coran.</string>
     <string name="content_preparing">Les explications dans cette langue sont en préparation.</string>
+    <string name="level_letters">Lettres</string>
+    <string name="level_forms">Formes des lettres</string>
+    <string name="count_of">%1$d / %2$d</string>
+    <string name="best_result">Meilleur résultat : %1$s</string>
+    <string name="continue_with">Continuer : %1$s</string>
+    <string name="completed">Terminé</string>
 </resources>

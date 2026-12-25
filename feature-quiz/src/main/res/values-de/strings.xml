@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quizzes_title">Tests</string>
+    <string name="not_tried_yet">Noch nicht versucht</string>
+    <string name="ask_letter_by_name">Welcher ist „%1$s“?</string>
+    <string name="ask_name">Wie heißt dieser Buchstabe?</string>
+    <string name="ask_letter_by_sound">Welchen Buchstaben hörst du?</string>
+    <string name="ask_letter_by_shape">Welcher Buchstabe ist das?</string>
+    <string name="ask_place">Wo im Wort steht diese Form?</string>
+    <string name="play_again">Noch einmal anhören</string>
+    <string name="right_answer">Richtig</string>
+    <string name="wrong_answer">Falsch</string>
+    <string name="next_question">Weiter</string>
+    <string name="result_title">Ergebnis</string>
+    <string name="correct_answers">Richtige Antworten: %1$d / %2$d</string>
+    <string name="test_passed">Gut gemacht, Test bestanden.</string>
+    <string name="test_not_passed">Zum Bestehen brauchst du %1$s. Wiederhole etwas und versuche es erneut.</string>
+    <string name="letters_to_review">Buchstaben zum Wiederholen</string>
+    <string name="try_again">Noch einmal</string>
+    <string name="finish_quiz">Beenden</string>
+</resources>

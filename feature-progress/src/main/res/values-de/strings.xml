@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_title">Mein Fortschritt</string>
+    <string name="today">Heute</string>
+    <string name="steps_today">Schritte: %1$d / %2$d</string>
+    <string name="goal_reached">Du hast dein Tagesziel erreicht.</string>
+    <string name="completed_lessons">Abgeschlossene Lektionen: %1$d / %2$d</string>
+    <string name="no_test_result">Test noch nicht versucht.</string>
+    <string name="level_passed">Diesen Test hast du bestanden.</string>
+    <string name="daily_goal">Tagesziel</string>
+    <string name="step_explanation">Jede beendete Lektion und jede beantwortete Frage ist ein Schritt.</string>
+    <string name="steps_per_day">Schritte: %1$d</string>
+</resources>

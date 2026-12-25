@@ -23,4 +23,8 @@ class MainViewModel(private val repository: SettingsRepository) : ViewModel() {
     fun setTextSize(size: TextSize) {
         viewModelScope.launch { repository.setTextSize(size) }
     }
+
+    fun setDailyGoal(steps: Int) {
+        viewModelScope.launch { repository.setDailyGoal(steps) }
+    }
 }

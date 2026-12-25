@@ -3,4 +3,10 @@
     <string name="back">Geri</string>
     <string name="draft_notice">Taslak: Kur\'an hocası henüz kontrol etmedi.</string>
     <string name="content_preparing">Bu dildeki anlatımlar hazırlanıyor.</string>
+    <string name="level_letters">Harfler</string>
+    <string name="level_forms">Harflerin yazılışı</string>
+    <string name="count_of">%1$d / %2$d</string>
+    <string name="best_result">En iyi sonuç: %1$s</string>
+    <string name="continue_with">Devam et: %1$s</string>
+    <string name="completed">Tamamlandı</string>
 </resources>

@@ -3,4 +3,10 @@
     <string name="back">Atrás</string>
     <string name="draft_notice">Borrador: aún no revisado por un profesor de Corán.</string>
     <string name="content_preparing">Las explicaciones en este idioma están en preparación.</string>
+    <string name="level_letters">Letras</string>
+    <string name="level_forms">Formas de las letras</string>
+    <string name="count_of">%1$d / %2$d</string>
+    <string name="best_result">Mejor resultado: %1$s</string>
+    <string name="continue_with">Continuar: %1$s</string>
+    <string name="completed">Completado</string>
 </resources>

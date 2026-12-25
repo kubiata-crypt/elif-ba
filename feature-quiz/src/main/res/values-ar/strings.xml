@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quizzes_title">الاختبارات</string>
+    <string name="not_tried_yet">لم يُجرَّب بعد</string>
+    <string name="ask_letter_by_name">أيّها «%1$s»؟</string>
+    <string name="ask_name">ما اسم هذا الحرف؟</string>
+    <string name="ask_letter_by_sound">أيّ حرف سمعت؟</string>
+    <string name="ask_letter_by_shape">أيّ حرف هذا؟</string>
+    <string name="ask_place">أين يأتي هذا الشكل في الكلمة؟</string>
+    <string name="play_again">استمع مرة أخرى</string>
+    <string name="right_answer">صحيح</string>
+    <string name="wrong_answer">خطأ</string>
+    <string name="next_question">متابعة</string>
+    <string name="result_title">النتيجة</string>
+    <string name="correct_answers">الإجابات الصحيحة: %1$d / %2$d</string>
+    <string name="test_passed">أحسنت، لقد اجتزت الاختبار.</string>
+    <string name="test_not_passed">تحتاج إلى %1$s للنجاح. راجع قليلًا ثم حاول مرة أخرى.</string>
+    <string name="letters_to_review">حروف للمراجعة</string>
+    <string name="try_again">حاول مرة أخرى</string>
+    <string name="finish_quiz">إنهاء</string>
+</resources>
